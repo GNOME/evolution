@@ -56,6 +56,9 @@ struct _EAddressbookViewPrivate {
 
 	GtkTargetList *copy_target_list;
 	GtkTargetList *paste_target_list;
+
+	gchar *previous_press_uid;
+	gchar *last_press_uid;
 };
 
 enum {
@@ -185,6 +188,48 @@ addressbook_view_child_activated_cb (EContactCardBox *box,
 	g_clear_object (&contact);
 }
 
+static void
+addressbook_view_got_pressed_contact_cb (GObject *source_object,
+					 GAsyncResult *result,
+					 gpointer user_data)
+{
+	EAddressbookView *view = user_data;
+	EContact *contact = NULL;
+	GError *error = NULL;
+
+	if (e_book_client_get_contact_finish (E_BOOK_CLIENT (source_object), result, &contact, &error)) {
+		addressbook_view_emit_open_contact (view, contact, FALSE);
+	} else if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED) &&
+		   !g_error_matches (error, E_BOOK_CLIENT_ERROR, E_BOOK_CLIENT_ERROR_CONTACT_NOT_FOUND)) {
+		g_warning ("%s: Failed to get contact: %s", G_STRFUNC, error ? error->message : "Unknown error");
+	}
+
+	g_clear_object (&contact);
+	g_clear_error (&error);
+	g_object_unref (view);
+}
+
+/* A refresh between the two presses of a double-click can drop the cached
+   contact, so open the contact under the first press by its UID. */
+static void
+addressbook_view_open_pressed_contact (EAddressbookView *view,
+				       EContactCardBox *box,
+				       guint child_index,
+				       const gchar *uid)
+{
+	EContact *contact;
+
+	contact = e_contact_card_box_peek_contact (box, child_index);
+	if (contact && g_strcmp0 (e_contact_get_const (contact, E_CONTACT_UID), uid) == 0) {
+		addressbook_view_emit_open_contact (view, contact, FALSE);
+	} else {
+		e_book_client_get_contact (e_addressbook_view_get_client (view), uid, NULL,
+			addressbook_view_got_pressed_contact_cb, g_object_ref (view));
+	}
+
+	g_clear_object (&contact);
+}
+
 static gboolean
 addressbook_view_card_event_cb (EContactCardBox *box,
 				guint child_index,
@@ -199,7 +244,9 @@ addressbook_view_card_event_cb (EContactCardBox *box,
 		gdk_event_get_button (event, &event_button);
 		if (event_button == GDK_BUTTON_PRIMARY) {
 			if (e_addressbook_view_get_editable (view)) {
-				if (child_index < e_contact_card_box_get_n_items (box)) {
+				if (view->priv->previous_press_uid) {
+					addressbook_view_open_pressed_contact (view, box, child_index, view->priv->previous_press_uid);
+				} else if (child_index < e_contact_card_box_get_n_items (box)) {
 					addressbook_view_child_activated_cb (box, child_index, view);
 				} else {
 					EContact *contact;
@@ -214,7 +261,17 @@ addressbook_view_card_event_cb (EContactCardBox *box,
 		break;
 	case GDK_BUTTON_PRESS:
 		gdk_event_get_button (event, &event_button);
-		if (event_button == GDK_BUTTON_SECONDARY) {
+		if (event_button == GDK_BUTTON_PRIMARY) {
+			EContact *contact;
+
+			g_free (view->priv->previous_press_uid);
+			view->priv->previous_press_uid = g_steal_pointer (&view->priv->last_press_uid);
+			contact = e_contact_card_box_peek_contact (box, child_index);
+			if (contact) {
+				view->priv->last_press_uid = e_contact_get (contact, E_CONTACT_UID);
+				g_object_unref (contact);
+			}
+		} else if (event_button == GDK_BUTTON_SECONDARY) {
 			if (child_index != G_MAXUINT && !e_contact_card_box_get_selected (box, child_index)) {
 				e_contact_card_box_set_selected_all (box, FALSE);
 				e_contact_card_box_set_selected (box, child_index, TRUE);
@@ -634,6 +691,8 @@ addressbook_view_dispose (GObject *object)
 	self->priv->search_id = 0;
 
 	g_clear_pointer (&self->priv->search_text, g_free);
+	g_clear_pointer (&self->priv->previous_press_uid, g_free);
+	g_clear_pointer (&self->priv->last_press_uid, g_free);
 	g_clear_object (&self->priv->advanced_search);
 	g_clear_pointer (&self->priv->copy_target_list, gtk_target_list_unref);
 	g_clear_pointer (&self->priv->paste_target_list, gtk_target_list_unref);
