@@ -61,6 +61,12 @@
       that the server informs other parties. When the option is not selected, <app>Evolution</app> sends an email.</p>
     </item>
     <item>
+      <p>Keep <gui>Use quick synchronization (if server supports it)</gui> selected to let <app>Evolution</app> fetch only the changes made since the previous synchronization.
+      This uses less network traffic.
+      Clear the option if your calendar does not show recent changes or if synchronization fails, because some servers claim to support quick synchronization (RFC 6578) but do not implement it correctly.
+      If the server does not support it, the option has no effect.</p>
+    </item>
+    <item>
       <p>Click <gui style="button">OK</gui>.</p>
     </item>
   </steps>
