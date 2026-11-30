@@ -2807,16 +2807,131 @@ action_mail_toggle_important_cb (EUIAction *action,
 	g_ptr_array_unref (uids);
 }
 
+static gboolean
+mail_reader_is_real_trash_folder (CamelFolder *folder)
+{
+	CamelStore *store;
+
+	g_return_val_if_fail (CAMEL_IS_FOLDER (folder), FALSE);
+
+	store = camel_folder_get_parent_store (folder);
+
+	return (camel_folder_get_flags (folder) & CAMEL_FOLDER_IS_TRASH) != 0 &&
+		(camel_store_get_flags (store) & CAMEL_STORE_VTRASH) == 0;
+}
+
+typedef struct _UndeleteFromTrashData {
+	EActivity *activity;
+	EMailSession *session;
+	CamelFolder *folder;
+	GPtrArray *uids;
+} UndeleteFromTrashData;
+
+static void
+undelete_from_trash_data_free (UndeleteFromTrashData *data)
+{
+	if (data != NULL) {
+		g_clear_object (&data->activity);
+		g_clear_object (&data->session);
+		g_clear_object (&data->folder);
+		g_clear_pointer (&data->uids, g_ptr_array_unref);
+		g_free (data);
+	}
+}
+
+static void
+mail_reader_undelete_from_trash_get_inbox_cb (GObject *source_object,
+					      GAsyncResult *result,
+					      gpointer user_data)
+{
+	UndeleteFromTrashData *data = user_data;
+	EAlertSink *alert_sink;
+	CamelFolder *inbox;
+	GError *local_error = NULL;
+	gchar *folder_uri;
+
+	alert_sink = e_activity_get_alert_sink (data->activity);
+
+	inbox = camel_store_get_inbox_folder_finish (CAMEL_STORE (source_object), result, &local_error);
+
+	/* Sanity check. */
+	g_return_if_fail (
+		((inbox != NULL) && (local_error == NULL)) ||
+		((inbox == NULL) && (local_error != NULL)));
+
+	if (e_activity_handle_cancellation (data->activity, local_error)) {
+		g_error_free (local_error);
+	} else if (local_error != NULL) {
+		e_alert_submit (alert_sink, "mail:folder-open", local_error->message, NULL);
+		g_error_free (local_error);
+	} else {
+		folder_uri = e_mail_folder_uri_from_folder (inbox);
+
+		if (folder_uri != NULL) {
+			mail_transfer_messages (data->session, data->folder, data->uids, TRUE, folder_uri, 0, NULL, NULL);
+			g_free (folder_uri);
+		}
+
+		e_activity_set_state (data->activity, E_ACTIVITY_COMPLETED);
+
+		g_clear_object (&inbox);
+	}
+
+	undelete_from_trash_data_free (data);
+}
+
 static void
 action_mail_undelete_cb (EUIAction *action,
 			 GVariant *parameter,
 			 gpointer user_data)
 {
 	EMailReader *reader = user_data;
+	UndeleteFromTrashData *data;
+	EActivity *activity;
+	GCancellable *cancellable;
+	EMailBackend *backend;
+	CamelFolder *folder;
+	GPtrArray *uids;
 	guint32 mask = CAMEL_MESSAGE_DELETED;
 	guint32 set = 0;
 
-	e_mail_reader_mark_selected (reader, mask, set);
+	folder = e_mail_reader_ref_folder (reader);
+
+	if (folder == NULL)
+		return;
+
+	if (!mail_reader_is_real_trash_folder (folder)) {
+		e_mail_reader_mark_selected (reader, mask, set);
+		g_clear_object (&folder);
+		return;
+	}
+
+	backend = e_mail_reader_get_backend (reader);
+	uids = e_mail_reader_get_selected_uids_with_collapsed_threads (reader);
+
+	if (uids == NULL || uids->len == 0) {
+		g_clear_pointer (&uids, g_ptr_array_unref);
+		g_clear_object (&folder);
+		return;
+	}
+
+	activity = e_mail_reader_new_activity (reader);
+	e_activity_set_text (activity, _("Moving messages to Inbox"));
+	cancellable = e_activity_get_cancellable (activity);
+
+	data = g_new0 (UndeleteFromTrashData, 1);
+	data->activity = g_object_ref (activity);
+	data->session = g_object_ref (e_mail_backend_get_session (backend));
+	data->folder = g_object_ref (folder);
+	data->uids = uids;
+
+	camel_store_get_inbox_folder (
+		camel_folder_get_parent_store (folder),
+		G_PRIORITY_DEFAULT, cancellable,
+		mail_reader_undelete_from_trash_get_inbox_cb, data);
+
+	g_object_unref (activity);
+	g_clear_object (&folder);
 }
 
 static void
@@ -5721,7 +5836,8 @@ mail_reader_update_actions (EMailReader *reader,
 	action = e_mail_reader_get_action (reader, "mail-show-source");
 	e_ui_action_set_sensitive (action, sensitive);
 
-	sensitive = selection_has_deleted_messages;
+	sensitive = selection_has_deleted_messages ||
+		((state & E_MAIL_READER_FOLDER_IS_REAL_TRASH) != 0 && any_messages_selected);
 	action = e_mail_reader_get_action (reader, "mail-undelete");
 	e_ui_action_set_sensitive (action, sensitive);
 
@@ -6113,6 +6229,7 @@ e_mail_reader_check_state (EMailReader *reader)
 	gboolean drafts_or_outbox = FALSE;
 	gboolean is_mailing_list;
 	gboolean is_junk_folder = FALSE;
+	gboolean is_real_trash_folder = FALSE;
 	gboolean is_vtrash_folder = FALSE;
 	guint32 state = 0;
 	guint ii;
@@ -6136,6 +6253,7 @@ e_mail_reader_check_state (EMailReader *reader)
 		folder_flags = camel_folder_get_flags (folder);
 		is_junk_folder = (folder_flags & CAMEL_FOLDER_IS_JUNK) != 0;
 		is_vtrash_folder = (camel_store_get_flags (store) & CAMEL_STORE_VTRASH) != 0 && (folder_flags & CAMEL_FOLDER_IS_TRASH) != 0;
+		is_real_trash_folder = mail_reader_is_real_trash_folder (folder);
 		drafts_or_outbox =
 			em_utils_folder_is_drafts (registry, folder) ||
 			em_utils_folder_is_outbox (registry, folder);
@@ -6270,6 +6388,8 @@ e_mail_reader_check_state (EMailReader *reader)
 		state |= E_MAIL_READER_FOLDER_IS_JUNK;
 	if (is_vtrash_folder)
 		state |= E_MAIL_READER_FOLDER_IS_VTRASH;
+	if (is_real_trash_folder)
+		state |= E_MAIL_READER_FOLDER_IS_REAL_TRASH;
 	if (has_mail_note)
 		state |= E_MAIL_READER_SELECTION_HAS_MAIL_NOTE;
 	if (has_color)
