@@ -51,7 +51,7 @@ e_settings_calendar_item_class_init (ESettingsCalendarItemClass *class)
 	object_class->constructed = settings_calendar_item_constructed;
 
 	extension_class = E_EXTENSION_CLASS (class);
-	extension_class->extensible_type = E_TYPE_CALENDAR_ITEM;
+	extension_class->extensible_type = E_TYPE_CALENDAR;
 }
 
 static void

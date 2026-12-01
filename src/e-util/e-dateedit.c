@@ -158,7 +158,7 @@ static gint on_date_popup_key_press		(GtkWidget	*widget,
 static gint on_date_popup_button_press		(GtkWidget	*widget,
 						 GdkEvent	*button_event,
 						 gpointer	 data);
-static void on_date_popup_date_selected		(ECalendarItem	*calitem,
+static void on_date_popup_date_selected		(ECalendar	*calendar,
 						 EDateEdit	*dedit);
 static void hide_date_popup			(EDateEdit	*dedit);
 static void rebuild_time_popup			(EDateEdit      *dedit);
@@ -712,14 +712,14 @@ create_children (EDateEdit *dedit)
 
 	priv->calendar = e_calendar_new ();
 	calendar = E_CALENDAR (priv->calendar);
-	gnome_canvas_item_set (
-		GNOME_CANVAS_ITEM (e_calendar_get_item (calendar)),
+	g_object_set (
+		calendar,
 		"maximum-days-selected", 1,
 		"move-selection-when-moving", FALSE,
 		NULL);
 
 	g_signal_connect (
-		e_calendar_get_item (calendar), "selection_changed",
+		calendar, "selection_changed",
 		G_CALLBACK (on_date_popup_date_selected), dedit);
 
 	gtk_box_pack_start (GTK_BOX (vbox), priv->calendar, FALSE, FALSE, 0);
@@ -1261,7 +1261,7 @@ e_date_edit_get_week_start_day (EDateEdit *dedit)
 	g_return_val_if_fail (E_IS_DATE_EDIT (dedit), 1);
 
 	g_object_get (
-		e_calendar_get_item (E_CALENDAR (dedit->priv->calendar)),
+		E_CALENDAR (dedit->priv->calendar),
 		"week-start-day", &week_start_day, NULL);
 
 	return week_start_day;
@@ -1281,8 +1281,8 @@ e_date_edit_set_week_start_day (EDateEdit *dedit,
 	g_return_if_fail (E_IS_DATE_EDIT (dedit));
 	g_return_if_fail (g_date_valid_weekday (week_start_day));
 
-	gnome_canvas_item_set (
-		GNOME_CANVAS_ITEM (e_calendar_get_item (E_CALENDAR (dedit->priv->calendar))),
+	g_object_set (
+		E_CALENDAR (dedit->priv->calendar),
 		"week-start-day", week_start_day, NULL);
 
 	g_object_notify_by_pspec (G_OBJECT (dedit), properties[PROP_WEEK_START_DAY]);
@@ -1297,7 +1297,7 @@ e_date_edit_get_show_week_numbers (EDateEdit *dedit)
 	g_return_val_if_fail (E_IS_DATE_EDIT (dedit), FALSE);
 
 	g_object_get (
-		e_calendar_get_item (E_CALENDAR (dedit->priv->calendar)),
+		E_CALENDAR (dedit->priv->calendar),
 		"show-week-numbers", &show_week_numbers, NULL);
 
 	return show_week_numbers;
@@ -1309,8 +1309,8 @@ e_date_edit_set_show_week_numbers (EDateEdit *dedit,
 {
 	g_return_if_fail (E_IS_DATE_EDIT (dedit));
 
-	gnome_canvas_item_set (
-		GNOME_CANVAS_ITEM (e_calendar_get_item (E_CALENDAR (dedit->priv->calendar))),
+	g_object_set (
+		E_CALENDAR (dedit->priv->calendar),
 		"show-week-numbers", show_week_numbers, NULL);
 
 	g_object_notify_by_pspec (G_OBJECT (dedit), properties[PROP_SHOW_WEEK_NUMBERS]);
@@ -1465,20 +1465,16 @@ e_date_edit_show_date_popup (EDateEdit *dedit,
 		clear_selection = TRUE;
 
 	if (clear_selection) {
-		e_calendar_item_set_selection (e_calendar_get_item (calendar), NULL, NULL);
+		e_calendar_set_selection_no_emit (calendar, NULL, NULL);
 	} else {
 		g_date_clear (&selected_day, 1);
 		g_date_set_dmy (
 			&selected_day, mtm.tm_mday, mtm.tm_mon + 1,
 			mtm.tm_year + 1900);
-		e_calendar_item_set_selection (
-			e_calendar_get_item (calendar),
+		e_calendar_set_selection_no_emit (
+			calendar,
 			&selected_day, NULL);
 	}
-
-	/* FIXME: Hack. Change ECalendarItem so it doesn't queue signal
-	 * emissions. */
-	e_calendar_get_item (calendar)->selection_changed = FALSE;
 
 	toplevel = gtk_widget_get_toplevel (GTK_WIDGET (dedit));
 	if (!GTK_IS_WINDOW (toplevel))
@@ -1560,14 +1556,14 @@ position_date_popup (EDateEdit *dedit)
 /* A date has been selected in the date popup, so we set the date field
  * and hide the popup. */
 static void
-on_date_popup_date_selected (ECalendarItem *calitem,
+on_date_popup_date_selected (ECalendar *calendar,
                              EDateEdit *dedit)
 {
 	GDate start_date, end_date;
 
 	hide_date_popup (dedit);
 
-	if (!e_calendar_item_get_selection (calitem, &start_date, &end_date))
+	if (!e_calendar_get_selection (calendar, &start_date, &end_date))
 		return;
 
 	e_date_edit_set_date (

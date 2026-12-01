@@ -924,11 +924,11 @@ print_month_small (GtkPrintContext *context,
 				convert_timet_to_struct_tm (
 					week_begin, zone, &tm);
 
-				/* Month in e_calendar_item_get_week_number
+				/* Month in e_calendar_get_week_number
 				 * is also zero-based. */
 				sprintf (
 					buf, "%d",
-					e_calendar_item_get_week_number (
+					e_calendar_get_week_number (
 					NULL, tm.tm_mday, tm.tm_mon,
 					tm.tm_year + 1900));
 

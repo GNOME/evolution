@@ -104,7 +104,7 @@ convert_to_local_zone (time_t tm,
 static void
 cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_shell_content,
 						       ECalModel *model,
-						       ECalendarItem *calitem,
+						       ECalendar *calendar,
 						       time_t view_start_tt,
 						       time_t view_end_tt,
 						       const GDate *view_start,
@@ -123,7 +123,7 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 
 	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
 	g_return_if_fail (E_IS_CAL_MODEL (model));
-	g_return_if_fail (E_IS_CALENDAR_ITEM (calitem));
+	g_return_if_fail (E_IS_CALENDAR (calendar));
 
 	current_view = e_cal_shell_content_get_current_calendar_view (cal_shell_content);
 	g_return_if_fail (current_view != NULL);
@@ -144,8 +144,8 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 		day_view_scrollbar_position = gtk_adjustment_get_value (adjustment);
 	}
 
-	g_signal_handler_block (calitem, cal_shell_content->priv->datepicker_range_moved_id);
-	g_signal_handler_block (calitem, cal_shell_content->priv->datepicker_selection_changed_id);
+	g_signal_handler_block (calendar, cal_shell_content->priv->datepicker_range_moved_id);
+	g_signal_handler_block (calendar, cal_shell_content->priv->datepicker_selection_changed_id);
 
 	visible_range_start = view_start_tt;
 	visible_range_end = view_end_tt;
@@ -170,7 +170,7 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 			time_to_gdate_with_zone (&new_view_start, cmp_range_start, NULL);
 			time_to_gdate_with_zone (&new_view_end, cmp_range_end, NULL);
 
-			e_calendar_item_set_selection (calitem, &new_view_start, &new_view_end);
+			e_calendar_set_selection (calendar, &new_view_start, &new_view_end);
 			e_cal_shell_content_update_filters (cal_shell_content, cal_filter, visible_range_start, visible_range_end,
 				cal_shell_content->priv->search_active);
 			e_calendar_view_set_selected_time_range (current_view, cmp_range_start, cmp_range_start);
@@ -181,7 +181,7 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 	}
 
 	if (!filters_updated) {
-		e_calendar_item_set_selection (calitem, view_start, view_end);
+		e_calendar_set_selection (calendar, view_start, view_end);
 		e_cal_shell_content_update_filters (cal_shell_content, cal_filter, view_start_tt, view_end_tt,
 			cal_shell_content->priv->search_active);
 		e_calendar_view_set_selected_time_range (current_view, view_start_tt, view_start_tt);
@@ -207,10 +207,10 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 
 	g_free (cal_filter);
 
-	g_signal_handler_unblock (calitem, cal_shell_content->priv->datepicker_range_moved_id);
-	g_signal_handler_unblock (calitem, cal_shell_content->priv->datepicker_selection_changed_id);
+	g_signal_handler_unblock (calendar, cal_shell_content->priv->datepicker_range_moved_id);
+	g_signal_handler_unblock (calendar, cal_shell_content->priv->datepicker_selection_changed_id);
 
-	if (e_calendar_item_get_date_range (calitem, &syy, &smm, &sdd, &eyy, &emm, &edd)) {
+	if (e_calendar_get_date_range (calendar, &syy, &smm, &sdd, &eyy, &emm, &edd)) {
 		GDate range_start;
 
 		g_date_set_dmy (&range_start, sdd, smm + 1, syy);
@@ -282,26 +282,25 @@ e_cal_shell_content_change_view (ECalShellContent *cal_shell_content,
 	    g_date_valid (&cal_shell_content->priv->view_end) &&
 	    g_date_compare (&cal_shell_content->priv->view_start, view_start) == 0 &&
 	    g_date_compare (&cal_shell_content->priv->view_end, view_end) == 0) {
-		ECalendarItem *calitem = e_calendar_get_item (calendar);
 
 		if (view_changed) {
 			cal_shell_content_update_model_and_current_view_times (
-				cal_shell_content, model, calitem, view_start_tt, view_end_tt, view_start, view_end);
+				cal_shell_content, model, calendar, view_start_tt, view_end_tt, view_start, view_end);
 		}
 
-		g_signal_handler_block (calitem, cal_shell_content->priv->datepicker_range_moved_id);
-		g_signal_handler_block (calitem, cal_shell_content->priv->datepicker_selection_changed_id);
+		g_signal_handler_block (calendar, cal_shell_content->priv->datepicker_range_moved_id);
+		g_signal_handler_block (calendar, cal_shell_content->priv->datepicker_selection_changed_id);
 
-		e_calendar_item_set_selection (calitem, view_start, view_end);
+		e_calendar_set_selection (calendar, view_start, view_end);
 
-		g_signal_handler_unblock (calitem, cal_shell_content->priv->datepicker_range_moved_id);
-		g_signal_handler_unblock (calitem, cal_shell_content->priv->datepicker_selection_changed_id);
+		g_signal_handler_unblock (calendar, cal_shell_content->priv->datepicker_range_moved_id);
+		g_signal_handler_unblock (calendar, cal_shell_content->priv->datepicker_selection_changed_id);
 	} else {
 		cal_shell_content->priv->view_start = *view_start;
 		cal_shell_content->priv->view_end = *view_end;
 
 		cal_shell_content_update_model_and_current_view_times (
-			cal_shell_content, model, e_calendar_get_item (calendar), view_start_tt, view_end_tt, view_start, view_end);
+			cal_shell_content, model, calendar, view_start_tt, view_end_tt, view_start, view_end);
 	}
 }
 
@@ -412,24 +411,27 @@ cal_shell_content_change_selection_in_current_view (ECalShellContent *cal_shell_
 }
 
 static void
-cal_shell_content_datepicker_selection_changed_cb (ECalendarItem *calitem,
+cal_shell_content_datepicker_selection_changed_cb (ECalendar *calendar,
 						   ECalShellContent *cal_shell_content)
 {
 	GDate sel_start, sel_end;
 	guint32 selected_days, start_julian, end_julian;
 	ICalTimezone *zone;
 	time_t sel_start_tt, sel_end_tt;
+	gint week_start_day;
 
 	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
-	g_return_if_fail (E_IS_CALENDAR_ITEM (calitem));
+	g_return_if_fail (E_IS_CALENDAR (calendar));
 
 	if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_YEAR)
 		return;
 
+	g_object_get (calendar, "week-start-day", &week_start_day, NULL);
+
 	g_date_clear (&sel_start, 1);
 	g_date_clear (&sel_end, 1);
 
-	if (!e_calendar_item_get_selection (calitem, &sel_start, &sel_end))
+	if (!e_calendar_get_selection (calendar, &sel_start, &sel_end))
 		return;
 
 	start_julian = g_date_get_julian (&sel_start);
@@ -458,7 +460,7 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendarItem *calitem,
 			sel_start = cal_shell_content->priv->view_start;
 			sel_end = cal_shell_content->priv->view_end;
 
-			e_calendar_item_set_selection (calitem, &sel_start, &sel_end);
+			e_calendar_set_selection (calendar, &sel_start, &sel_end);
 
 			cal_shell_content_change_selection_in_current_view (cal_shell_content, sel_start_tt, sel_end_tt, zone);
 			return;
@@ -491,7 +493,7 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendarItem *calitem,
 			if (cur_start_wday < sel_start_wday)
 				g_date_subtract_days (&sel_start, sel_start_wday - cur_start_wday);
 			sel_end = sel_start;
-			cal_shell_content_clamp_for_whole_weeks (calitem->week_start_day, &sel_start, &sel_end, TRUE);
+			cal_shell_content_clamp_for_whole_weeks (week_start_day, &sel_start, &sel_end, TRUE);
 
 			e_cal_shell_content_change_view (cal_shell_content, E_CAL_VIEW_KIND_WEEK, &sel_start, &sel_end, FALSE);
 		} else if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_MONTH ||
@@ -504,11 +506,11 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendarItem *calitem,
 				g_date_set_day (&sel_start, 1);
 				g_date_set_day (&sel_end, g_date_get_days_in_month (g_date_get_month (&sel_start), g_date_get_year (&sel_start)) - 1);
 			}
-			cal_shell_content_clamp_for_whole_weeks (calitem->week_start_day, &sel_start, &sel_end, cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_MONTH);
+			cal_shell_content_clamp_for_whole_weeks (week_start_day, &sel_start, &sel_end, cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_MONTH);
 
 			e_cal_shell_content_change_view (cal_shell_content, cal_shell_content->priv->current_view, &sel_start, &sel_end, FALSE);
 		} else if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WORKWEEK) {
-			cal_shell_content_clamp_for_whole_weeks (calitem->week_start_day, &sel_start, &sel_end, TRUE);
+			cal_shell_content_clamp_for_whole_weeks (week_start_day, &sel_start, &sel_end, TRUE);
 			e_cal_shell_content_change_view (cal_shell_content, E_CAL_VIEW_KIND_WEEK, &sel_start, &sel_end, FALSE);
 		} else if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_YEAR) {
 			e_cal_shell_content_change_view (cal_shell_content, cal_shell_content->priv->current_view, &sel_start, &sel_end, FALSE);
@@ -534,11 +536,11 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendarItem *calitem,
 
 		sel_start_wday = g_date_get_weekday (&sel_start);
 
-		if (sel_start_wday == calitem->week_start_day &&
+		if (sel_start_wday == week_start_day &&
 		    cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_DAY &&
 		    e_day_view_get_days_shown (E_DAY_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_DAY])) == 7) {
 			set_kind = E_CAL_VIEW_KIND_DAY;
-		} else if (sel_start_wday == calitem->week_start_day &&
+		} else if (sel_start_wday == week_start_day &&
 			   cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WORKWEEK &&
 			   e_day_view_get_days_shown (E_DAY_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_WORKWEEK])) == 7) {
 			set_kind = E_CAL_VIEW_KIND_WORKWEEK;
@@ -551,13 +553,13 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendarItem *calitem,
 			g_date_set_day (&sel_start, 1);
 			sel_end = sel_start;
 			g_date_set_day (&sel_end, g_date_get_days_in_month (g_date_get_month (&sel_start), g_date_get_year (&sel_start)));
-			cal_shell_content_clamp_for_whole_weeks (calitem->week_start_day, &sel_start, &sel_end, FALSE);
+			cal_shell_content_clamp_for_whole_weeks (week_start_day, &sel_start, &sel_end, FALSE);
 
 			e_cal_shell_content_change_view (cal_shell_content, E_CAL_VIEW_KIND_LIST, &sel_start, &sel_end, FALSE);
 		} else if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_YEAR) {
 			e_cal_shell_content_change_view (cal_shell_content, cal_shell_content->priv->current_view, &sel_start, &sel_end, FALSE);
 		} else {
-			cal_shell_content_clamp_for_whole_weeks (calitem->week_start_day, &sel_start, &sel_end,
+			cal_shell_content_clamp_for_whole_weeks (week_start_day, &sel_start, &sel_end,
 				cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_MONTH || cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WEEK);
 			e_cal_shell_content_change_view (cal_shell_content, E_CAL_VIEW_KIND_MONTH, &sel_start, &sel_end, FALSE);
 		}
@@ -565,16 +567,16 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendarItem *calitem,
 }
 
 static void
-cal_shell_content_datepicker_range_moved_cb (ECalendarItem *calitem,
+cal_shell_content_datepicker_range_moved_cb (ECalendar *calendar,
 					     ECalShellContent *cal_shell_content)
 {
 	gint start_year, start_month, start_day, end_year, end_month, end_day;
 	GDate sel_start_date, sel_end_date, range_start_date;
 
-	g_return_if_fail (E_IS_CALENDAR_ITEM (calitem));
+	g_return_if_fail (E_IS_CALENDAR (calendar));
 	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
 
-	if (!e_calendar_item_get_date_range (calitem, &start_year, &start_month, &start_day, &end_year, &end_month, &end_day))
+	if (!e_calendar_get_date_range (calendar, &start_year, &start_month, &start_day, &end_year, &end_month, &end_day))
 		return;
 
 	g_date_set_dmy (&range_start_date, start_day, start_month + 1, start_year);
@@ -606,11 +608,11 @@ cal_shell_content_datepicker_range_moved_cb (ECalendarItem *calitem,
 		g_date_add_days (&sel_end_date, view_days);
 	}
 
-	g_signal_handler_block (calitem, cal_shell_content->priv->datepicker_range_moved_id);
+	g_signal_handler_block (calendar, cal_shell_content->priv->datepicker_range_moved_id);
 
-	e_calendar_item_set_selection (calitem, &sel_start_date, &sel_end_date);
+	e_calendar_set_selection (calendar, &sel_start_date, &sel_end_date);
 
-	g_signal_handler_unblock (calitem, cal_shell_content->priv->datepicker_range_moved_id);
+	g_signal_handler_unblock (calendar, cal_shell_content->priv->datepicker_range_moved_id);
 }
 
 static gboolean
@@ -624,20 +626,19 @@ cal_shell_content_datepicker_button_press_cb (ECalendar *calendar,
 		return FALSE;
 
 	if (gdk_event_get_event_type (event) == GDK_2BUTTON_PRESS) {
-		ECalendarItem *calitem = e_calendar_get_item (calendar);
 		gdouble xwin = 0.0, ywin = 0.0;
 		GDate sel_start, sel_end;
 
 		/* Do that only if the double-click was above a day cell */
 		if (!gdk_event_get_coords (event, &xwin, &ywin) ||
-		    !e_calendar_item_convert_position_to_date (calitem, xwin, ywin, &sel_start)) {
+		    !e_calendar_convert_position_to_date (calendar, xwin, ywin, &sel_start)) {
 			return FALSE;
 		}
 
 		g_date_clear (&sel_start, 1);
 		g_date_clear (&sel_end, 1);
 
-		if (!e_calendar_item_get_selection (calitem, &sel_start, &sel_end))
+		if (!e_calendar_get_selection (calendar, &sel_start, &sel_end))
 			return FALSE;
 
 		/* Switch to a day view on a double-click */
@@ -1540,7 +1541,7 @@ cal_shell_content_view_created (ECalBaseShellContent *cal_base_shell_content)
 	g_return_if_fail (E_IS_CALENDAR (calendar));
 
 	model = e_cal_base_shell_content_get_model (E_CAL_BASE_SHELL_CONTENT (cal_shell_content));
-	e_calendar_item_set_selection (e_calendar_get_item (calendar), &date, &date);
+	e_calendar_set_selection (calendar, &date, &date);
 	e_cal_model_set_time_range (model, today, today);
 
 	/* Show everything known by default in the task and memo pads */
@@ -1552,10 +1553,10 @@ cal_shell_content_view_created (ECalBaseShellContent *cal_base_shell_content)
 		G_CALLBACK (cal_shell_content_primary_selection_changed_cb), cal_shell_content);
 
 	cal_shell_content->priv->datepicker_selection_changed_id =
-		g_signal_connect (e_calendar_get_item (calendar), "selection-changed",
+		g_signal_connect (calendar, "selection-changed",
 		G_CALLBACK (cal_shell_content_datepicker_selection_changed_cb), cal_shell_content);
 	cal_shell_content->priv->datepicker_range_moved_id =
-		g_signal_connect (e_calendar_get_item (calendar), "date-range-moved",
+		g_signal_connect (calendar, "date-range-moved",
 		G_CALLBACK (cal_shell_content_datepicker_range_moved_cb), cal_shell_content);
 
 	g_signal_connect_after (calendar, "button-press-event",
@@ -2502,7 +2503,7 @@ e_cal_shell_content_move_view_range (ECalShellContent *cal_shell_content,
 
 	calendar = e_cal_base_shell_sidebar_get_date_navigator (E_CAL_BASE_SHELL_SIDEBAR (shell_sidebar));
 	g_return_if_fail (E_IS_CALENDAR (calendar));
-	g_return_if_fail (e_calendar_get_item (calendar) != NULL);
+	g_return_if_fail (calendar != NULL);
 
 	data_model = e_cal_base_shell_content_get_data_model (E_CAL_BASE_SHELL_CONTENT (cal_shell_content));
 	zone = e_cal_data_model_get_timezone (data_model);
@@ -2528,7 +2529,7 @@ e_cal_shell_content_move_view_range (ECalShellContent *cal_shell_content,
 			}
 			g_clear_object (&tt);
 			/* one-day selection takes care of the view range move with left view kind */
-			e_calendar_item_set_selection (e_calendar_get_item (calendar), &date, &date);
+			e_calendar_set_selection (calendar, &date, &date);
 			break;
 		case E_CALENDAR_VIEW_MOVE_TO_EXACT_DAY:
 			time_to_gdate_with_zone (&date, exact_date, zone);

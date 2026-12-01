@@ -12,7 +12,7 @@
 #define __EA_CALENDAR_CELL_H__
 
 #include <atk/atkgobjectaccessible.h>
-#include <e-util/e-calendar-item.h>
+#include <e-util/e-calendar.h>
 
 G_BEGIN_DECLS
 
@@ -29,7 +29,7 @@ typedef struct _ECalendarCellClass              ECalendarCellClass;
 struct _ECalendarCell
 {
 	GObject parent;
-	ECalendarItem *calitem;
+	ECalendar *calendar;
 	gint row;
 	gint column;
 };
@@ -41,7 +41,7 @@ struct _ECalendarCellClass
 	GObjectClass parent_class;
 };
 
-ECalendarCell * e_calendar_cell_new (ECalendarItem *calitem,
+ECalendarCell * e_calendar_cell_new (ECalendar *calendar,
 				     gint row, gint column);
 
 #define EA_TYPE_CALENDAR_CELL                     (ea_calendar_cell_get_type ())

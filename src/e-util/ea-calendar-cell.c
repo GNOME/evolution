@@ -51,18 +51,18 @@ e_calendar_cell_class_init (ECalendarCellClass *class)
 }
 
 ECalendarCell *
-e_calendar_cell_new (ECalendarItem *calitem,
+e_calendar_cell_new (ECalendar *calendar,
                      gint row,
                      gint column)
 {
 	GObject *object;
 	ECalendarCell *cell;
 
-	g_return_val_if_fail (E_IS_CALENDAR_ITEM (calitem), NULL);
+	g_return_val_if_fail (E_IS_CALENDAR (calendar), NULL);
 
 	object = g_object_new (E_TYPE_CALENDAR_CELL, NULL);
 	cell = E_CALENDAR_CELL (object);
-	cell->calitem = calitem;
+	cell->calendar = calendar;
 	cell->row = row;
 	cell->column = column;
 
@@ -219,7 +219,7 @@ ea_calendar_cell_get_name (AtkObject *accessible)
 		gchar buffer[128];
 
 		cell = E_CALENDAR_CELL (g_obj);
-		if (e_calendar_item_get_date_for_cell (cell->calitem, cell->row, cell->column, &year, &month, &day))
+		if (e_calendar_get_date_for_cell (cell->calendar, cell->row, cell->column, &year, &month, &day))
 			g_snprintf (buffer, 128, "%d-%d-%d", year, month + 1, day);
 		else
 			buffer[0] = '\0';
@@ -239,7 +239,7 @@ ea_calendar_cell_get_parent (AtkObject *accessible)
 {
 	GObject *g_obj;
 	ECalendarCell *cell;
-	ECalendarItem *calitem;
+	ECalendar *calendar;
 
 	g_return_val_if_fail (EA_IS_CALENDAR_CELL (accessible), NULL);
 
@@ -249,8 +249,8 @@ ea_calendar_cell_get_parent (AtkObject *accessible)
 		return NULL;
 
 	cell = E_CALENDAR_CELL (g_obj);
-	calitem = cell->calitem;
-	return atk_gobject_accessible_for_object (G_OBJECT (calitem));
+	calendar = cell->calendar;
+	return atk_gobject_accessible_for_object (G_OBJECT (calendar));
 }
 
 static gint
@@ -307,7 +307,7 @@ component_interface_get_extents (AtkComponent *component,
 	GObject *g_obj;
 	AtkObject *atk_obj, *atk_canvas;
 	ECalendarCell *cell;
-	ECalendarItem *calitem;
+	ECalendar *calendar;
 	EaCalendarItem *ea_calitem;
 	gint year, month, day;
 	gint canvas_x, canvas_y, canvas_width, canvas_height;
@@ -322,13 +322,15 @@ component_interface_get_extents (AtkComponent *component,
 		return;
 
 	cell = E_CALENDAR_CELL (g_obj);
-	calitem = cell->calitem;
-	atk_obj = atk_gobject_accessible_for_object (G_OBJECT (calitem));
+	calendar = cell->calendar;
+	atk_obj = atk_gobject_accessible_for_object (G_OBJECT (calendar));
+	if (!EA_IS_CALENDAR_ITEM (atk_obj))
+		return;
 	ea_calitem = EA_CALENDAR_ITEM (atk_obj);
-	if (!e_calendar_item_get_date_for_cell (calitem, cell->row, cell->column, &year, &month, &day))
+	if (!e_calendar_get_date_for_cell (calendar, cell->row, cell->column, &year, &month, &day))
 		return;
 
-	if (!e_calendar_item_get_day_extents (calitem,
+	if (!e_calendar_get_day_extents (calendar,
 					      year, month, day,
 					      x, y, width, height))
 	    return;
@@ -348,24 +350,24 @@ component_interface_grab_focus (AtkComponent *component)
 	GObject *g_obj;
 	GtkWidget *toplevel;
 	AtkObject *ea_calitem;
-	ECalendarItem *calitem;
+	ECalendar *calendar;
 	EaCalendarCell *a11y;
 	gint index;
 
 	a11y = EA_CALENDAR_CELL (component);
 	ea_calitem = ea_calendar_cell_get_parent (ATK_OBJECT (a11y));
 
-	g_obj = atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (ea_calitem));
-	calitem = E_CALENDAR_ITEM (g_obj);
+	g_obj = (GObject *) gtk_accessible_get_widget (GTK_ACCESSIBLE (ea_calitem));
+	calendar = E_CALENDAR (g_obj);
 
 	index = atk_object_get_index_in_parent (ATK_OBJECT (a11y));
 
 	atk_selection_clear_selection (ATK_SELECTION (ea_calitem));
 	atk_selection_add_selection (ATK_SELECTION (ea_calitem), index);
 
-	gtk_widget_grab_focus (GTK_WIDGET (GNOME_CANVAS_ITEM (calitem)->canvas));
+	gtk_widget_grab_focus (GTK_WIDGET (calendar));
 	toplevel = gtk_widget_get_toplevel (
-		GTK_WIDGET (GNOME_CANVAS_ITEM (calitem)->canvas));
+		GTK_WIDGET (calendar));
 	if (toplevel && gtk_widget_is_toplevel (toplevel))
 		gtk_window_present (GTK_WINDOW (toplevel));
 

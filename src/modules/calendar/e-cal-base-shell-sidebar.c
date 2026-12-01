@@ -231,12 +231,12 @@ cal_base_shell_sidebar_date_navigator_scroll_event_cb (ECalBaseShellSidebar *cal
 						       GdkEventScroll *event,
 						       ECalendar *date_navigator)
 {
-	ECalendarItem *calitem;
+	ECalendar *calendar;
 	gint year = -1, month = -1;
 	GdkScrollDirection direction;
 
-	calitem = e_calendar_get_item (date_navigator);
-	e_calendar_item_get_first_month (calitem, &year, &month);
+	calendar = date_navigator;
+	e_calendar_get_first_month (calendar, &year, &month);
 	if (year == -1 || month == -1)
 		return FALSE;
 
@@ -279,7 +279,7 @@ cal_base_shell_sidebar_date_navigator_scroll_event_cb (ECalBaseShellSidebar *cal
 			g_return_val_if_reached (FALSE);
 	}
 
-	e_calendar_item_set_first_month (calitem, year, month);
+	e_calendar_set_first_month (calendar, year, month);
 
 	return TRUE;
 }
@@ -742,7 +742,7 @@ cal_base_shell_sidebar_constructed (GObject *object)
 		e_shell_view_get_state_key_file (shell_view));
 
 	if (add_navigator) {
-		ECalendarItem *calitem;
+		ECalendar *calendar;
 
 		container = cal_base_shell_sidebar->priv->paned;
 
@@ -758,9 +758,9 @@ cal_base_shell_sidebar_constructed (GObject *object)
 		gtk_widget_set_margin_top (widget, 6);
 		gtk_widget_set_margin_start (widget, 6);
 		gtk_widget_set_margin_end (widget, 6);
-		calitem = e_calendar_get_item (E_CALENDAR (widget));
-		e_calendar_item_set_days_start_week_sel (calitem, 9);
-		e_calendar_item_set_max_days_sel (calitem, 42);
+		calendar = E_CALENDAR (widget);
+		e_calendar_set_days_start_week_sel (calendar, 9);
+		e_calendar_set_max_days_sel (calendar, 42);
 		gtk_container_add (GTK_CONTAINER (container), widget);
 		cal_base_shell_sidebar->priv->date_navigator = E_CALENDAR (widget);
 		gtk_widget_show (widget);
@@ -770,8 +770,8 @@ cal_base_shell_sidebar_constructed (GObject *object)
 			container, "visible",
 			G_BINDING_SYNC_CREATE);
 
-		gnome_canvas_item_set (
-			GNOME_CANVAS_ITEM (e_calendar_get_item (cal_base_shell_sidebar->priv->date_navigator)),
+		g_object_set (
+			cal_base_shell_sidebar->priv->date_navigator,
 			"move-selection-when-moving", FALSE,
 			NULL);
 

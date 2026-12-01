@@ -167,7 +167,6 @@ src/e-util/e-attachment-view.c
 src/e-util/e-autoar-gtk-chooser.c
 src/e-util/e-book-source-config.c
 src/e-util/e-calendar.c
-src/e-util/e-calendar-item.c
 src/e-util/e-cal-source-config.c
 src/e-util/e-canvas-background.c
 src/e-util/e-canvas-vbox.c

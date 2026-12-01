@@ -63,7 +63,6 @@ set(SOURCES
 	e-bit-array.c
 	e-book-source-config.c
 	e-cal-source-config.c
-	e-calendar-item.c
 	e-calendar.c
 	e-canvas-background.c
 	e-canvas-utils.c
@@ -244,7 +243,6 @@ set(SOURCES
 	ea-calendar-cell.c
 	ea-calendar-item.c
 	ea-cell-table.c
-	ea-widgets.c
 	gal-a11y-e-text-factory.c
 	gal-a11y-e-text.c
 	gal-a11y-util.c
@@ -287,7 +285,6 @@ set(HEADERS
 	e-bit-array.h
 	e-book-source-config.h
 	e-cal-source-config.h
-	e-calendar-item.h
 	e-calendar.h
 	e-canvas-background.h
 	e-canvas-utils.h
@@ -463,7 +460,6 @@ set(HEADERS
 	ea-calendar-item.h
 	ea-cell-table.h
 	ea-factory.h
-	ea-widgets.h
 	gal-a11y-e-text-factory.h
 	gal-a11y-e-text.h
 	gal-a11y-factory.h

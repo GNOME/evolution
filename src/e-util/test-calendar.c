@@ -22,8 +22,8 @@ static GtkTargetEntry target_table[] = {
 	{ (gchar *) "E-SHORTCUT", 0, TARGET_SHORTCUT }
 };
 
-static void on_date_range_changed	(ECalendarItem *calitem);
-static void on_selection_changed	(ECalendarItem *calitem);
+static void on_date_range_changed	(ECalendar *calendar);
+static void on_selection_changed	(ECalendar *calendar);
 
 static void
 delete_event_cb (GtkWidget *widget,
@@ -40,7 +40,7 @@ main (gint argc,
 	GtkWidget *window;
 	GtkWidget *cal;
 	GtkWidget *vbox;
-	ECalendarItem *calitem;
+	ECalendar *calendar;
 
 	gtk_init (&argc, &argv);
 
@@ -56,14 +56,14 @@ main (gint argc,
 
 	cal = e_calendar_new ();
 	e_calendar_set_minimum_size (E_CALENDAR (cal), 1, 1);
-	calitem = e_calendar_get_item (E_CALENDAR (cal));
+	calendar = E_CALENDAR (cal);
 	gtk_widget_show (cal);
 
 	g_signal_connect (
-		calitem, "date_range_changed",
+		calendar, "date_range_changed",
 		G_CALLBACK (on_date_range_changed), NULL);
 	g_signal_connect (
-		calitem, "selection_changed",
+		calendar, "selection_changed",
 		G_CALLBACK (on_selection_changed), NULL);
 
 	gtk_drag_dest_set (
@@ -87,13 +87,13 @@ main (gint argc,
 }
 
 static void
-on_date_range_changed (ECalendarItem *calitem)
+on_date_range_changed (ECalendar *calendar)
 {
 	gint start_year, start_month, start_day;
 	gint end_year, end_month, end_day;
 
-	if (!e_calendar_item_get_date_range (
-		calitem,
+	if (!e_calendar_get_date_range (
+		calendar,
 		&start_year, &start_month, &start_day,
 		&end_year, &end_month, &end_day)) {
 		g_warning ("%s: Failed to get date range", G_STRFUNC);
@@ -106,20 +106,20 @@ on_date_range_changed (ECalendarItem *calitem)
 		end_day, end_month + 1, end_year);
 
 	/* These days should windowear bold. Remember month is 0 to 11. */
-	e_calendar_item_mark_day (
-		calitem, 2000, 7, 26, /* 26th Aug 2000. */
-		E_CALENDAR_ITEM_MARK_BOLD, FALSE);
-	e_calendar_item_mark_day (
-		calitem, 2000, 8, 13, /* 13th Sep 2000. */
-		E_CALENDAR_ITEM_MARK_BOLD, FALSE);
+	e_calendar_mark_day (
+		calendar, 2000, 7, 26, /* 26th Aug 2000. */
+		E_CALENDAR_MARK_BOLD, FALSE);
+	e_calendar_mark_day (
+		calendar, 2000, 8, 13, /* 13th Sep 2000. */
+		E_CALENDAR_MARK_BOLD, FALSE);
 }
 
 static void
-on_selection_changed (ECalendarItem *calitem)
+on_selection_changed (ECalendar *calendar)
 {
 	GDate start_date, end_date;
 
-	g_warn_if_fail (e_calendar_item_get_selection (calitem, &start_date, &end_date));
+	g_warn_if_fail (e_calendar_get_selection (calendar, &start_date, &end_date));
 
 	g_print (
 		"Selection changed (D/M/Y): %i/%i/%i - %i/%i/%i\n",

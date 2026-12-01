@@ -12,7 +12,8 @@
 #define __EA_CALENDAR_ITEM_H__
 
 #include <atk/atkgobjectaccessible.h>
-#include <e-util/e-calendar-item.h>
+#include <gtk/gtk-a11y.h>
+#include <e-util/e-calendar.h>
 
 G_BEGIN_DECLS
 
@@ -28,32 +29,33 @@ typedef struct _EaCalendarItemClass              EaCalendarItemClass;
 
 struct _EaCalendarItem
 {
-	AtkGObjectAccessible parent;
+	GtkContainerAccessible parent;
 };
 
 GType ea_calendar_item_get_type (void);
 
 struct _EaCalendarItemClass
 {
-	AtkGObjectAccessibleClass parent_class;
+	GtkContainerAccessibleClass parent_class;
 };
 
-AtkObject *ea_calendar_item_new (GObject *obj);
-gboolean e_calendar_item_get_day_extents (ECalendarItem *calitem,
-					  gint year, gint month, gint date,
-					  gint *x, gint *y,
-					  gint *width, gint *height);
-gboolean e_calendar_item_get_date_for_offset (ECalendarItem *calitem,
-					      gint day_offset,
-					      gint *year, gint *month,
-					      gint *day);
-gboolean e_calendar_item_get_date_for_cell (ECalendarItem *calitem,
-					      gint row,
-					      gint column,
-					      gint *year, gint *month,
-					      gint *day);
-gint e_calendar_item_get_n_days_from_week_start (ECalendarItem *calitem,
-						 gint year, gint month);
+gboolean e_calendar_get_day_extents (ECalendar *calendar,
+				     gint year, gint month, gint date,
+				     gint *x, gint *y,
+				     gint *width, gint *height);
+gboolean e_calendar_get_date_for_offset (ECalendar *calendar,
+					 gint day_offset,
+					 gint *year, gint *month,
+					 gint *day);
+gboolean e_calendar_get_date_for_cell (ECalendar *calendar,
+				       gint row,
+				       gint column,
+				       gint *year, gint *month,
+				       gint *day);
+gint e_calendar_get_n_days_from_week_start (ECalendar *calendar,
+					    gint year, gint month);
+void e_calendar_get_cell_size (ECalendar *calendar,
+			       gint *width, gint *height);
 
 G_END_DECLS
 

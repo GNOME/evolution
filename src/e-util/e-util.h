@@ -34,7 +34,6 @@
 #include <e-util/e-bit-array.h>
 #include <e-util/e-book-source-config.h>
 #include <e-util/e-cal-source-config.h>
-#include <e-util/e-calendar-item.h>
 #include <e-util/e-calendar.h>
 #include <e-util/e-canvas-background.h>
 #include <e-util/e-canvas-utils.h>

@@ -16,7 +16,6 @@
 struct _ETagCalendarPrivate
 {
 	ECalendar *calendar;	/* weak-referenced */
-	ECalendarItem *calitem;	/* weak-referenced */
 	ECalDataModel *data_model; /* not referenced, due to circular dependency */
 	gboolean recur_events_italic;
 
@@ -188,11 +187,11 @@ date_info_get_style (DateInfo *dinfo,
 
 	if (dinfo->n_transparent > 0 ||
 	    (recur_events_italic && dinfo->n_recurring > 0))
-		style |= E_CALENDAR_ITEM_MARK_ITALIC;
+		style |= E_CALENDAR_MARK_ITALIC;
 
 	if (dinfo->n_single > 0 ||
 	    (!recur_events_italic && dinfo->n_recurring > 0))
-		style |= E_CALENDAR_ITEM_MARK_BOLD;
+		style |= E_CALENDAR_MARK_BOLD;
 
 	return style;
 }
@@ -264,7 +263,7 @@ tag_calendar_date_cb (gpointer key,
 
 	decode_julian (GPOINTER_TO_UINT (key), &year, &month, &day);
 
-	e_calendar_item_mark_day (tag_calendar->priv->calitem, year, month - 1, day,
+	e_calendar_mark_day (tag_calendar->priv->calendar, year, month - 1, day,
 		date_info_get_style (dinfo, tag_calendar->priv->recur_events_italic), FALSE);
 }
 
@@ -272,9 +271,9 @@ static void
 e_tag_calendar_remark_days (ETagCalendar *tag_calendar)
 {
 	g_return_if_fail (E_IS_TAG_CALENDAR (tag_calendar));
-	g_return_if_fail (tag_calendar->priv->calitem != NULL);
+	g_return_if_fail (tag_calendar->priv->calendar != NULL);
 
-	e_calendar_item_clear_marks (tag_calendar->priv->calitem);
+	e_calendar_clear_marks (tag_calendar->priv->calendar);
 
 	g_hash_table_foreach (tag_calendar->priv->dates, tag_calendar_date_cb, tag_calendar);
 }
@@ -307,13 +306,13 @@ e_tag_calendar_date_range_changed_cb (ETagCalendar *tag_calendar)
 	g_return_if_fail (E_IS_TAG_CALENDAR (tag_calendar));
 
 	if (!tag_calendar->priv->data_model ||
-	    !tag_calendar->priv->calitem)
+	    !tag_calendar->priv->calendar)
 		return;
 
-	g_return_if_fail (E_IS_CALENDAR_ITEM (tag_calendar->priv->calitem));
+	g_return_if_fail (E_IS_CALENDAR (tag_calendar->priv->calendar));
 
-	/* This can fail on start, when the ECalendarItem wasn't updated (drawn) yet */
-	if (!e_calendar_item_get_date_range (tag_calendar->priv->calitem,
+	/* This can fail on start, when the ECalendar wasn't updated (drawn) yet */
+	if (!e_calendar_get_date_range (tag_calendar->priv->calendar,
 		&start_year, &start_month, &start_day, &end_year, &end_month, &end_day))
 		return;
 
@@ -351,7 +350,7 @@ e_tag_calendar_query_tooltip_cb (ECalendar *calendar,
 	g_return_val_if_fail (E_IS_TAG_CALENDAR (tag_calendar), FALSE);
 	g_return_val_if_fail (GTK_IS_TOOLTIP (tooltip), FALSE);
 
-	if (!e_calendar_item_convert_position_to_date (e_calendar_get_item (calendar), x, y, &date))
+	if (!e_calendar_convert_position_to_date (calendar, x, y, &date))
 		return FALSE;
 
 	julian = encode_ymd_to_julian (g_date_get_year (&date), g_date_get_month (&date), g_date_get_day (&date));
@@ -407,14 +406,14 @@ e_tag_calendar_update_by_oinfo (ETagCalendar *tag_calendar,
 				ObjectInfo *oinfo,
 				gboolean inc)
 {
-	ECalendarItem *calitem;
+	ECalendar *calendar;
 	guint32 dt, start_julian, end_julian;
 	DateInfo *dinfo;
 
-	g_return_if_fail (tag_calendar->priv->calitem != NULL);
+	g_return_if_fail (tag_calendar->priv->calendar != NULL);
 
-	calitem = tag_calendar->priv->calitem;
-	g_return_if_fail (calitem != NULL);
+	calendar = tag_calendar->priv->calendar;
+	g_return_if_fail (calendar != NULL);
 
 	if (!oinfo)
 		return;
@@ -448,7 +447,7 @@ e_tag_calendar_update_by_oinfo (ETagCalendar *tag_calendar,
 			decode_julian (dt, &year, &month, &day);
 			style = date_info_get_style (dinfo, tag_calendar->priv->recur_events_italic);
 
-			e_calendar_item_mark_day (calitem, year, month - 1, day, style, FALSE);
+			e_calendar_mark_day (calendar, year, month - 1, day, style, FALSE);
 
 			if (!style && !inc)
 				g_hash_table_remove (tag_calendar->priv->dates, GUINT_TO_POINTER (dt));
@@ -461,7 +460,7 @@ e_tag_calendar_update_component_dates (ETagCalendar *tag_calendar,
 				       ObjectInfo *old_oinfo,
 				       ObjectInfo *new_oinfo)
 {
-	g_return_if_fail (tag_calendar->priv->calitem != NULL);
+	g_return_if_fail (tag_calendar->priv->calendar != NULL);
 
 	e_tag_calendar_update_by_oinfo (tag_calendar, old_oinfo, FALSE);
 	e_tag_calendar_update_by_oinfo (tag_calendar, new_oinfo, TRUE);
@@ -594,16 +593,12 @@ e_tag_calendar_set_calendar (ETagCalendar *tag_calendar,
 {
 	g_return_if_fail (E_IS_TAG_CALENDAR (tag_calendar));
 	g_return_if_fail (E_IS_CALENDAR (calendar));
-	g_return_if_fail (e_calendar_get_item (calendar) != NULL);
 	g_return_if_fail (tag_calendar->priv->calendar == NULL);
 
 	tag_calendar->priv->calendar = calendar;
-	tag_calendar->priv->calitem = e_calendar_get_item (calendar);
 
 	g_object_weak_ref (G_OBJECT (tag_calendar->priv->calendar),
 		(GWeakNotify) g_nullify_pointer, &tag_calendar->priv->calendar);
-	g_object_weak_ref (G_OBJECT (tag_calendar->priv->calitem),
-		(GWeakNotify) g_nullify_pointer, &tag_calendar->priv->calitem);
 }
 
 static void
@@ -660,9 +655,8 @@ e_tag_calendar_constructed (GObject *object)
 	G_OBJECT_CLASS (e_tag_calendar_parent_class)->constructed (object);
 
 	g_return_if_fail (tag_calendar->priv->calendar != NULL);
-	g_return_if_fail (tag_calendar->priv->calitem != NULL);
 
-	g_signal_connect_swapped (tag_calendar->priv->calitem, "date-range-changed",
+	g_signal_connect_swapped (tag_calendar->priv->calendar, "date-range-changed",
 		G_CALLBACK (e_tag_calendar_date_range_changed_cb), tag_calendar);
 
 	g_signal_connect (tag_calendar->priv->calendar, "query-tooltip",
@@ -686,19 +680,13 @@ e_tag_calendar_dispose (GObject *object)
 	ETagCalendar *tag_calendar = E_TAG_CALENDAR (object);
 
 	if (tag_calendar->priv->calendar != NULL) {
-		g_signal_handlers_disconnect_by_func (e_calendar_get_item (tag_calendar->priv->calendar),
+		g_signal_handlers_disconnect_by_func (tag_calendar->priv->calendar,
 			G_CALLBACK (e_tag_calendar_date_range_changed_cb), tag_calendar);
 		g_signal_handlers_disconnect_by_func (tag_calendar->priv->calendar,
 			G_CALLBACK (e_tag_calendar_query_tooltip_cb), tag_calendar);
 		g_object_weak_unref (G_OBJECT (tag_calendar->priv->calendar),
 			(GWeakNotify) g_nullify_pointer, &tag_calendar->priv->calendar);
 		tag_calendar->priv->calendar = NULL;
-	}
-
-	if (tag_calendar->priv->calitem != NULL) {
-		g_object_weak_unref (G_OBJECT (tag_calendar->priv->calitem),
-			(GWeakNotify) g_nullify_pointer, &tag_calendar->priv->calitem);
-		tag_calendar->priv->calitem = NULL;
 	}
 
 	if (tag_calendar->priv->data_model)
@@ -848,16 +836,16 @@ e_tag_calendar_unsubscribe (ETagCalendar *tag_calendar,
 	e_cal_data_model_unsubscribe (data_model, E_CAL_DATA_MODEL_SUBSCRIBER (tag_calendar));
 	tag_calendar->priv->data_model = NULL;
 
-	/* calitem can be NULL during dispose of an ECalBaseShellContents */
-	if (tag_calendar->priv->calitem)
-		e_calendar_item_clear_marks (tag_calendar->priv->calitem);
+	/* calendar can be NULL during dispose of an ECalBaseShellContents */
+	if (tag_calendar->priv->calendar)
+		e_calendar_clear_marks (tag_calendar->priv->calendar);
 
 	g_hash_table_remove_all (tag_calendar->priv->objects);
 	g_hash_table_remove_all (tag_calendar->priv->dates);
 }
 
 struct calendar_tag_closure {
-	ECalendarItem *calitem;
+	ECalendar *calendar;
 	ICalTimezone *zone;
 	time_t start_time;
 	time_t end_time;
@@ -890,10 +878,10 @@ prepare_tag (ECalendar *ecal,
 	ICalTime *end_tt = NULL;
 
 	if (clear_first)
-		e_calendar_item_clear_marks (e_calendar_get_item (ecal));
+		e_calendar_clear_marks (ecal);
 
-	if (!e_calendar_item_get_date_range (
-		e_calendar_get_item (ecal),
+	if (!e_calendar_get_date_range (
+		ecal,
 		&start_year, &start_month, &start_day,
 		&end_year, &end_month, &end_day))
 		return FALSE;
@@ -912,7 +900,7 @@ prepare_tag (ECalendar *ecal,
 
 	i_cal_time_adjust (end_tt, 1, 0, 0, 0);
 
-	closure->calitem = e_calendar_get_item (ecal);
+	closure->calendar = ecal;
 
 	if (zone != NULL)
 		closure->zone = zone;
@@ -958,15 +946,15 @@ tag_calendar_cb (ICalComponent *comp,
 		if (closure->skip_transparent_events)
 			return TRUE;
 
-		style = E_CALENDAR_ITEM_MARK_ITALIC;
+		style = E_CALENDAR_MARK_ITALIC;
 	} else if (closure->recur_events_italic && e_cal_util_component_is_instance (comp)) {
-		style = E_CALENDAR_ITEM_MARK_ITALIC;
+		style = E_CALENDAR_MARK_ITALIC;
 	} else {
-		style = E_CALENDAR_ITEM_MARK_BOLD;
+		style = E_CALENDAR_MARK_BOLD;
 	}
 
-	e_calendar_item_mark_days (
-		closure->calitem,
+	e_calendar_mark_days (
+		closure->calendar,
 		i_cal_time_get_year (instance_start),
 		i_cal_time_get_month (instance_start) - 1,
 		i_cal_time_get_day (instance_start),

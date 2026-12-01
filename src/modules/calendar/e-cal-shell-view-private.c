@@ -32,7 +32,7 @@ static const gchar * files_to_check[CHECK_NB] = {
 };
 
 static struct tm
-cal_shell_view_get_current_time (ECalendarItem *calitem,
+cal_shell_view_get_current_time (ECalendar *calendar,
                                  ECalShellView *cal_shell_view)
 {
 	ECalShellContent *cal_shell_content;
@@ -524,8 +524,8 @@ e_cal_shell_view_private_constructed (ECalShellView *cal_shell_view)
 		(GHookFunc) e_cal_shell_view_update_search_filter,
 		cal_shell_view);
 
-	e_calendar_item_set_get_time_callback (
-		e_calendar_get_item (calendar), (ECalendarItemGetTimeCallback)
+	e_calendar_set_get_time_callback (
+		calendar, (ECalendarGetTimeCallback)
 		cal_shell_view_get_current_time, cal_shell_view, NULL);
 
 	priv->settings = e_util_ref_settings ("org.gnome.evolution.calendar");
@@ -1005,8 +1005,8 @@ cal_searching_check_candidates (ECalShellView *cal_shell_view)
 			GDate *dt;
 
 			dt = g_date_new_dmy (i_cal_time_get_day (tt), i_cal_time_get_month (tt), i_cal_time_get_year (tt));
-			e_calendar_item_set_selection (e_calendar_get_item (calendar), dt, dt);
-			g_signal_emit_by_name (e_calendar_get_item (calendar), "selection-changed", 0);
+			e_calendar_set_selection (calendar, dt, dt);
+			g_signal_emit_by_name (calendar, "selection-changed", 0);
 			g_date_free (dt);
 
 			cal_view = e_cal_shell_content_get_current_calendar_view (cal_shell_view->priv->cal_shell_content);

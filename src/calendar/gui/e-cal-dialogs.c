@@ -845,8 +845,8 @@ year_changed (GtkAdjustment *adj,
 	spin_button = GTK_SPIN_BUTTON (dlg->year);
 	dlg->year_val = gtk_spin_button_get_value_as_int (spin_button);
 
-	e_calendar_item_set_first_month (
-		e_calendar_get_item (dlg->ecal), dlg->year_val, dlg->month_val);
+	e_calendar_set_first_month (
+		dlg->ecal, dlg->year_val, dlg->month_val);
 }
 
 /* Callback used when a month button is toggled */
@@ -860,14 +860,14 @@ month_changed (GtkToggleButton *toggle,
 	combo_box = GTK_COMBO_BOX (dlg->month_combobox);
 	dlg->month_val = gtk_combo_box_get_active (combo_box);
 
-	e_calendar_item_set_first_month (
-		e_calendar_get_item (dlg->ecal), dlg->year_val, dlg->month_val);
+	e_calendar_set_first_month (
+		dlg->ecal, dlg->year_val, dlg->month_val);
 }
 
 /* Event handler for day groups in the month item.  A button press makes
  * the calendar jump to the selected day and destroys the Go-to dialog box. */
 static void
-ecal_event (ECalendarItem *calitem,
+ecal_event (ECalendar *calendar,
             gpointer user_data)
 {
 	GoToDialog *dlg = user_data;
@@ -876,7 +876,7 @@ ecal_event (ECalendarItem *calitem,
 	ICalTimezone *timezone;
 	time_t et;
 
-	g_warn_if_fail (e_calendar_item_get_selection (calitem, &start_date, &end_date));
+	g_warn_if_fail (e_calendar_get_selection (calendar, &start_date, &end_date));
 	timezone = e_cal_data_model_get_timezone (dlg->data_model);
 
 	i_cal_time_set_date (tt,
@@ -894,9 +894,9 @@ ecal_event (ECalendarItem *calitem,
 	gtk_dialog_response (GTK_DIALOG (dlg->dialog), GTK_RESPONSE_APPLY);
 }
 
-/* Returns the current time, for the ECalendarItem. */
+/* Returns the current time, for the ECalendar. */
 static struct tm
-get_current_time (ECalendarItem *calitem,
+get_current_time (ECalendar *calendar,
                   gpointer data)
 {
 	ICalTimezone *zone;
@@ -920,7 +920,7 @@ static void
 goto_dialog_create_widgets (GoToDialog *dlg,
 			    GtkWindow *parent)
 {
-	ECalendarItem *calitem;
+	ECalendar *calendar;
 	GtkWidget *widget;
 	GtkGrid *grid;
 	GtkComboBoxText *text_combo;
@@ -970,13 +970,13 @@ goto_dialog_create_widgets (GoToDialog *dlg,
 	dlg->ecal = E_CALENDAR (e_calendar_new ());
 	dlg->tag_calendar = e_tag_calendar_new (dlg->ecal);
 
-	calitem = e_calendar_get_item (dlg->ecal);
+	calendar = dlg->ecal;
 
-	gnome_canvas_item_set (
-		GNOME_CANVAS_ITEM (calitem),
+	g_object_set (
+		calendar,
 		"move-selection-when-moving", FALSE,
 		NULL);
-	e_calendar_item_set_display_popup (calitem, FALSE);
+	e_calendar_set_display_popup (calendar, FALSE);
 	g_object_set (G_OBJECT (dlg->ecal),
 		"hexpand", TRUE,
 		"halign", GTK_ALIGN_FILL,
@@ -986,8 +986,8 @@ goto_dialog_create_widgets (GoToDialog *dlg,
 
 	gtk_grid_attach (grid, GTK_WIDGET (dlg->ecal), 0, 1, 2, 1);
 
-	e_calendar_item_set_first_month (calitem, dlg->year_val, dlg->month_val);
-	e_calendar_item_set_get_time_callback (calitem, get_current_time, dlg, NULL);
+	e_calendar_set_first_month (calendar, dlg->year_val, dlg->month_val);
+	e_calendar_set_get_time_callback (calendar, get_current_time, dlg, NULL);
 
 	gtk_widget_show_all (GTK_WIDGET (grid));
 }
@@ -1003,6 +1003,7 @@ e_cal_dialogs_goto_run (GtkWindow *parent,
 			time_t *out_exact_date)
 {
 	GtkAdjustment *adj;
+	GDate sel_date;
 	gint response;
 
 	if (glob_dlg) {
@@ -1049,7 +1050,7 @@ e_cal_dialogs_goto_run (GtkWindow *parent,
 		G_CALLBACK (year_changed), glob_dlg);
 
 	g_signal_connect (
-		e_calendar_get_item (glob_dlg->ecal), "selection_changed",
+		glob_dlg->ecal, "selection_changed",
 		G_CALLBACK (ecal_event), glob_dlg);
 
 	gtk_combo_box_set_active (GTK_COMBO_BOX (glob_dlg->month_combobox), glob_dlg->month_val);
@@ -1059,13 +1060,11 @@ e_cal_dialogs_goto_run (GtkWindow *parent,
 
 	/* set initial selection to current day */
 
-	e_calendar_get_item (glob_dlg->ecal)->selection_set = TRUE;
-	e_calendar_get_item (glob_dlg->ecal)->selection_start_month_offset = 0;
-	e_calendar_get_item (glob_dlg->ecal)->selection_start_day = glob_dlg->day_val;
-	e_calendar_get_item (glob_dlg->ecal)->selection_end_month_offset = 0;
-	e_calendar_get_item (glob_dlg->ecal)->selection_end_day = glob_dlg->day_val;
+	g_date_clear (&sel_date, 1);
+	g_date_set_dmy (&sel_date, glob_dlg->day_val, glob_dlg->month_val + 1, glob_dlg->year_val);
+	e_calendar_set_selection_no_emit (glob_dlg->ecal, &sel_date, &sel_date);
 
-	gnome_canvas_item_grab_focus (GNOME_CANVAS_ITEM (e_calendar_get_item (glob_dlg->ecal)));
+	gtk_widget_grab_focus (GTK_WIDGET (glob_dlg->ecal));
 
 	e_tag_calendar_subscribe (glob_dlg->tag_calendar, glob_dlg->data_model);
 
