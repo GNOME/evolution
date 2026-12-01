@@ -60,7 +60,6 @@ src/calendar/calendar.error.xml
 src/calendar/gui/caltypes.xml.in
 src/calendar/gui/comp-util.c
 src/calendar/gui/ea-cal-view.c
-src/calendar/gui/ea-cal-view-event.c
 src/calendar/gui/ea-cal-day-column.c
 src/calendar/gui/ea-day-view-all-day-area.c
 src/calendar/gui/ea-month-view-week-row.c
@@ -168,8 +167,6 @@ src/e-util/e-autoar-gtk-chooser.c
 src/e-util/e-book-source-config.c
 src/e-util/e-calendar.c
 src/e-util/e-cal-source-config.c
-src/e-util/e-canvas-background.c
-src/e-util/e-canvas-vbox.c
 src/e-util/e-categories-config.c
 src/e-util/e-categories-dialog.c
 src/e-util/e-categories-editor.c
@@ -251,7 +248,6 @@ src/e-util/e-spell-dictionary.c
 src/e-util/e-spell-entry.c
 src/e-util/e-split-date-edit.c
 src/e-util/e-system.error.xml
-src/e-util/e-text.c
 src/e-util/e-timezone-dialog.c
 [type: gettext/glade]src/e-util/e-timezone-dialog.ui
 src/e-util/e-tree-view-frame.c

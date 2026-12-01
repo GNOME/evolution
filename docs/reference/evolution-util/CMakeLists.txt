@@ -18,9 +18,6 @@ set(IGNORE_HEADERS
 	ea-calendar-item.h
 	ea-cell-table.h
 	ea-factory.h
-	ea-widgets.h
-	gal-a11y-e-text-factory.h
-	gal-a11y-e-text.h
 	gal-a11y-factory.h
 	gal-a11y-util.h
 	test-html-editor-units-bugs.h

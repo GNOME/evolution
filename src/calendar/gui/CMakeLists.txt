@@ -13,7 +13,6 @@ set(DEPENDENCIES
 	evolution-mail-composer
 	evolution-shell
 	evolution-util
-	gnomecanvas
 )
 
 set(SOURCES
@@ -81,14 +80,11 @@ set(SOURCES
 	itip-utils.c
 	print.c
 	tag-calendar.c
-	ea-calendar.c
-	ea-calendar-helpers.c
 	ea-cal-day-column.c
 	ea-day-view-all-day-area.c
 	ea-month-view-week-row.c
 	ea-week-view-day-cell.c
 	ea-cal-view.c
-	ea-cal-view-event.c
 )
 
 set(HEADERS
@@ -158,14 +154,11 @@ set(HEADERS
 	itip-utils.h
 	print.h
 	tag-calendar.h
-	ea-calendar.h
-	ea-calendar-helpers.h
 	ea-cal-day-column.h
 	ea-day-view-all-day-area.h
 	ea-month-view-week-row.h
 	ea-week-view-day-cell.h
 	ea-cal-view.h
-	ea-cal-view-event.h
 )
 
 add_library(evolution-calendar SHARED

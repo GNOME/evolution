@@ -33,6 +33,11 @@ static void e_day_view_expand_day_event (EDayViewEvent    *event,
 static void e_day_view_recalc_cols_per_row (gint           rows,
 					    guint8	  *cols_per_row,
 					    guint16       *group_starts);
+static gboolean e_day_view_find_long_event_days (EDayViewEvent	*event,
+						 gint		 days_shown,
+						 time_t		*day_starts,
+						 gint		*start_day,
+						 gint		*end_day);
 
 void
 e_day_view_layout_long_events (GArray *events,
@@ -315,7 +320,7 @@ e_day_view_expand_day_event (EDayViewEvent *event,
 }
 
 /* Find the start and end days for the event. */
-gboolean
+static gboolean
 e_day_view_find_long_event_days (EDayViewEvent *event,
                                  gint days_shown,
                                  time_t *day_starts,

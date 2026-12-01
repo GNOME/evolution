@@ -7,20 +7,12 @@
 #include "evolution-config.h"
 
 #include "ea-cal-view.h"
-#include "ea-calendar-helpers.h"
 #include "e-day-view.h"
 #include "e-cal-ops.h"
 #include <glib/gi18n.h>
 
 static AtkObject * ea_cal_view_get_parent (AtkObject *accessible);
 static void ea_cal_view_real_initialize (AtkObject *accessible, gpointer data);
-
-static void ea_cal_view_event_changed_cb (ECalendarView *cal_view,
-                                          ECalendarViewEvent *event,
-                                          gpointer data);
-static void ea_cal_view_event_added_cb (ECalendarView *cal_view,
-                                        ECalendarViewEvent *event,
-                                        gpointer data);
 
 static gboolean idle_dates_changed (gpointer data);
 static void ea_cal_model_time_range_changed_cb (ECalModel *model, gint64 i64_start, gint64 i64_end, gpointer data);
@@ -96,18 +88,6 @@ ea_cal_view_real_initialize (AtkObject *accessible,
 	accessible->role = role;
 	cal_view = E_CALENDAR_VIEW (data);
 
-	/* add listener for event_changed, event_added
-	 * we don't need to listen on event_removed. When the e_text
-	 * of the event is removed, the cal_view_event will go to the state
-	 * of "defunct" (changed by weak ref callback of atkgobjectaccessible
-	 */
-	g_signal_connect (
-		cal_view, "event_changed",
-		G_CALLBACK (ea_cal_view_event_changed_cb), NULL);
-	g_signal_connect (
-		cal_view, "event_added",
-		G_CALLBACK (ea_cal_view_event_added_cb), NULL);
-
 	/* listen for date changes */
 	model = e_calendar_view_get_model (cal_view);
 
@@ -136,66 +116,6 @@ ea_cal_view_get_parent (AtkObject *accessible)
 		return NULL;
 
 	return gtk_widget_get_accessible (widget);
-}
-
-static void
-ea_cal_view_event_changed_cb (ECalendarView *cal_view,
-                              ECalendarViewEvent *event,
-                              gpointer data)
-{
-	AtkObject *atk_obj;
-	AtkObject *event_atk_obj = NULL;
-
-	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
-
-	atk_obj = gtk_widget_get_accessible (GTK_WIDGET (cal_view));
-	if (!EA_IS_CAL_VIEW (atk_obj))
-		return;
-
-	if ((E_IS_DAY_VIEW (cal_view)) && event && event->canvas_item) {
-		event_atk_obj =
-			ea_calendar_helpers_get_accessible_for (event->canvas_item);
-	}
-	if (event_atk_obj) {
-#ifdef ACC_DEBUG
-		printf ("AccDebug: event=%p changed\n", (gpointer) event);
-#endif
-		g_object_notify (G_OBJECT (event_atk_obj), "accessible-name");
-		g_signal_emit_by_name (event_atk_obj, "visible_data_changed");
-	}
-
-}
-
-static void
-ea_cal_view_event_added_cb (ECalendarView *cal_view,
-                            ECalendarViewEvent *event,
-                            gpointer data)
-{
-	AtkObject *atk_obj;
-	AtkObject *event_atk_obj = NULL;
-	gint index;
-
-	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
-
-	atk_obj = gtk_widget_get_accessible (GTK_WIDGET (cal_view));
-	if (!EA_IS_CAL_VIEW (atk_obj))
-		return;
-
-	if ((E_IS_DAY_VIEW (cal_view)) && event && event->canvas_item) {
-		event_atk_obj =
-			ea_calendar_helpers_get_accessible_for (event->canvas_item);
-	}
-	if (event_atk_obj) {
-		index = atk_object_get_index_in_parent (event_atk_obj);
-		if (index < 0)
-			return;
-#ifdef ACC_DEBUG
-		printf ("AccDebug: event=%p added\n", (gpointer) event);
-#endif
-		g_signal_emit_by_name (
-			atk_obj, "children_changed::add",
-			index, event_atk_obj, NULL);
-	}
 }
 
 static gboolean

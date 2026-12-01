@@ -1201,7 +1201,6 @@ print_day_add_event (ECalModelComponent *comp_data,
 	event.comp_data = comp_data;
 	event.start = start;
 	event.end = end;
-	event.canvas_item = NULL;
 
 	/* Calculate the start & end minute, relative to the top of the
 	 * display. */
@@ -1272,15 +1271,6 @@ print_day_details_cb (ICalComponent *comp,
 static void
 free_event_array (GArray *array)
 {
-	EDayViewEvent *event;
-	gint event_num;
-
-	for (event_num = 0; event_num < array->len; event_num++) {
-		event = &g_array_index (array, EDayViewEvent, event_num);
-		if (event->canvas_item)
-			g_object_run_dispose (G_OBJECT (event->canvas_item));
-	}
-
 	g_array_set_size (array, 0);
 }
 
@@ -2308,7 +2298,7 @@ print_week_summary (GtkPrintContext *context,
 
 	/* Layout the events. */
 	spans = e_week_view_layout_events (
-		psi.events, NULL,
+		psi.events,
 		psi.multi_week_view,
 		psi.weeks_shown,
 		psi.compress_weekend,

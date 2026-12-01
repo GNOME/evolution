@@ -10,7 +10,6 @@
 #include <glib/gi18n-lib.h>
 #include <gdk/gdkkeysyms.h>
 
-#include <libgnomecanvas/libgnomecanvas.h>
 #include <e-util/e-util.h>
 
 #include "e-weekday-chooser.h"

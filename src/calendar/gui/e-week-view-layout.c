@@ -12,7 +12,6 @@
 static void e_week_view_layout_event	(EWeekViewEvent	*event,
 					 guint8		*grid,
 					 GArray		*spans,
-					 GArray		*old_spans,
 					 gboolean	 multi_week_view,
 					 gint		 weeks_shown,
 					 gboolean	 compress_weekend,
@@ -52,7 +51,6 @@ e_week_view_event_sort_func (gconstpointer arg1,
 
 GArray *
 e_week_view_layout_events (GArray *events,
-                           GArray *old_spans,
                            gboolean multi_week_view,
                            gint weeks_shown,
                            gboolean compress_weekend,
@@ -61,8 +59,7 @@ e_week_view_layout_events (GArray *events,
                            gint *rows_per_day)
 {
 	EWeekViewEvent *event;
-	EWeekViewEventSpan *span;
-	gint num_days, day, event_num, span_num;
+	gint num_days, day, event_num;
 	guint8 *grid;
 	GArray *spans;
 
@@ -73,7 +70,7 @@ e_week_view_layout_events (GArray *events,
 	grid = g_new0 (guint8, E_WEEK_VIEW_MAX_ROWS_PER_CELL * 7
 		       * E_WEEK_VIEW_MAX_WEEKS);
 
-	/* We create a new array of spans, which will replace the old one. */
+	/* We create a new array of spans. */
 	spans = g_array_new (FALSE, FALSE, sizeof (EWeekViewEventSpan));
 
 	/* Clear the number of rows used per day. */
@@ -87,7 +84,7 @@ e_week_view_layout_events (GArray *events,
 	for (event_num = 0; event_num < events->len; event_num++) {
 		event = &g_array_index (events, EWeekViewEvent, event_num);
 		e_week_view_layout_event (
-			event, grid, spans, old_spans,
+			event, grid, spans,
 			multi_week_view,
 			weeks_shown, compress_weekend,
 			start_weekday, day_starts,
@@ -97,19 +94,6 @@ e_week_view_layout_events (GArray *events,
 	/* Free the grid. */
 	g_free (grid);
 
-	/* Destroy the old spans array, destroying any unused canvas items. */
-	if (old_spans) {
-		for (span_num = 0; span_num < old_spans->len; span_num++) {
-			span = &g_array_index (old_spans, EWeekViewEventSpan,
-					       span_num);
-			if (span->background_item)
-				g_object_run_dispose (G_OBJECT (span->background_item));
-			if (span->text_item)
-				g_object_run_dispose (G_OBJECT (span->text_item));
-		}
-		g_array_free (old_spans, TRUE);
-	}
-
 	return spans;
 }
 
@@ -117,7 +101,6 @@ static void
 e_week_view_layout_event (EWeekViewEvent *event,
                                  guint8 *grid,
                                  GArray *spans,
-                                 GArray *old_spans,
                                  gboolean multi_week_view,
                                  gint weeks_shown,
                                  gboolean compress_weekend,
@@ -126,8 +109,8 @@ e_week_view_layout_event (EWeekViewEvent *event,
                                  gint *rows_per_day)
 {
 	gint start_day, end_day, span_start_day, span_end_day, rows_per_cell;
-	gint free_row, row, day, span_num, spans_index, num_spans, days_shown;
-	EWeekViewEventSpan span, *old_span;
+	gint free_row, row, day, spans_index, num_spans, days_shown;
+	EWeekViewEventSpan span;
 
 	days_shown = multi_week_view ? weeks_shown * 7 : 7;
 	start_day = e_week_view_find_day (
@@ -149,7 +132,6 @@ e_week_view_layout_event (EWeekViewEvent *event,
 	 * is a sequence of 1 or more days displayed next to each other. */
 	span_start_day = start_day;
 	rows_per_cell = E_WEEK_VIEW_MAX_ROWS_PER_CELL;
-	span_num = 0;
 	spans_index = spans->len;
 	num_spans = 0;
 	while (span_start_day <= end_day) {
@@ -194,29 +176,15 @@ e_week_view_layout_event (EWeekViewEvent *event,
 				"  Span start:%i end:%i row:%i\n",
 				span_start_day, span_end_day, free_row);
 #endif
-			/* Add the span to the array, and try to reuse any
-			 * canvas items from the old spans. */
 			span.start_day = span_start_day;
 			span.num_days = span_end_day - span_start_day + 1;
 			span.row = free_row;
-			span.background_item = NULL;
-			span.text_item = NULL;
-			if (event->num_spans > span_num) {
-				old_span = &g_array_index (
-					old_spans, EWeekViewEventSpan,
-					event->spans_index + span_num);
-				span.background_item = old_span->background_item;
-				span.text_item = old_span->text_item;
-				old_span->background_item = NULL;
-				old_span->text_item = NULL;
-			}
 
 			g_array_append_val (spans, span);
 			num_spans++;
 		}
 
 		span_start_day = span_end_day + 1;
-		span_num++;
 	}
 
 	/* Set the event's spans. */

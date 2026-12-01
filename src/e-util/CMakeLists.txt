@@ -31,10 +31,6 @@ glib_compile_resources(${CMAKE_SOURCE_DIR}/data/ ${CMAKE_CURRENT_BINARY_DIR}/org
 
 # Main libevolution-util
 
-set(DEPENDENCIES
-	gnomecanvas
-)
-
 set(SOURCES
 	e-accounts-window.c
 	e-action-combo-box.c
@@ -64,10 +60,6 @@ set(SOURCES
 	e-book-source-config.c
 	e-cal-source-config.c
 	e-calendar.c
-	e-canvas-background.c
-	e-canvas-utils.c
-	e-canvas-vbox.c
-	e-canvas.c
 	e-categories-config.c
 	e-categories-dialog.c
 	e-categories-editor.c
@@ -211,11 +203,6 @@ set(SOURCES
 	e-split-date-edit.c
 	e-stock-request.c
 	e-supported-locales-private.h
-	e-text-event-processor-emacs-like.c
-	e-text-event-processor.c
-	e-text-model-repos.c
-	e-text-model.c
-	e-text.c
 	e-timezone-dialog.c
 	e-tree-model-generator.c
 	e-tree-view-frame.c
@@ -244,8 +231,6 @@ set(SOURCES
 	ea-calendar-cell.c
 	ea-calendar-item.c
 	ea-cell-table.c
-	gal-a11y-e-text-factory.c
-	gal-a11y-e-text.c
 	gal-a11y-util.c
 	gal-view-collection.c
 	gal-view-virtual-tree.c
@@ -287,10 +272,6 @@ set(HEADERS
 	e-book-source-config.h
 	e-cal-source-config.h
 	e-calendar.h
-	e-canvas-background.h
-	e-canvas-utils.h
-	e-canvas-vbox.h
-	e-canvas.h
 	e-categories-config.h
 	e-categories-dialog.h
 	e-categories-editor.h
@@ -429,12 +410,6 @@ set(HEADERS
 	e-spinner.h
 	e-split-date-edit.h
 	e-stock-request.h
-	e-text-event-processor-emacs-like.h
-	e-text-event-processor-types.h
-	e-text-event-processor.h
-	e-text-model-repos.h
-	e-text-model.h
-	e-text.h
 	e-timezone-dialog.h
 	e-tree-model-generator.h
 	e-tree-view-frame.h
@@ -462,8 +437,6 @@ set(HEADERS
 	ea-calendar-item.h
 	ea-cell-table.h
 	ea-factory.h
-	gal-a11y-e-text-factory.h
-	gal-a11y-e-text.h
 	gal-a11y-factory.h
 	gal-a11y-util.h
 	gal-view-collection.h
@@ -478,10 +451,6 @@ set(HEADERS
 add_library(evolution-util SHARED
 	${SOURCES}
 	${HEADERS}
-)
-
-add_dependencies(evolution-util
-	${DEPENDENCIES}
 )
 
 target_compile_definitions(evolution-util PRIVATE
@@ -541,7 +510,6 @@ target_include_directories(evolution-util PUBLIC
 )
 
 target_link_libraries(evolution-util
-	${DEPENDENCIES}
 	${AUTOAR_LDFLAGS}
 	${ENCHANT_LDFLAGS}
 	${EVOLUTION_DATA_SERVER_LDFLAGS}

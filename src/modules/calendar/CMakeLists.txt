@@ -13,7 +13,6 @@ set(extra_deps
 	evolution-calendar-importers
 	evolution-mail
 	evolution-shell
-	gnomecanvas
 )
 set(sources
 	evolution-module-calendar.c

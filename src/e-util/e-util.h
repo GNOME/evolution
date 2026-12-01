@@ -35,10 +35,6 @@
 #include <e-util/e-book-source-config.h>
 #include <e-util/e-cal-source-config.h>
 #include <e-util/e-calendar.h>
-#include <e-util/e-canvas-background.h>
-#include <e-util/e-canvas-utils.h>
-#include <e-util/e-canvas-vbox.h>
-#include <e-util/e-canvas.h>
 #include <e-util/e-categories-config.h>
 #include <e-util/e-categories-dialog.h>
 #include <e-util/e-categories-editor.h>
@@ -185,12 +181,6 @@
 #include <e-util/e-split-date-edit.h>
 #include <e-util/e-spinner.h>
 #include <e-util/e-stock-request.h>
-#include <e-util/e-text-event-processor-emacs-like.h>
-#include <e-util/e-text-event-processor-types.h>
-#include <e-util/e-text-event-processor.h>
-#include <e-util/e-text-model-repos.h>
-#include <e-util/e-text-model.h>
-#include <e-util/e-text.h>
 #include <e-util/e-timezone-dialog.h>
 #include <e-util/e-tree-model-generator.h>
 #include <e-util/e-tree-view-frame.h>

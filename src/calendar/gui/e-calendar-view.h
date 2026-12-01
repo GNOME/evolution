@@ -55,7 +55,6 @@ typedef enum {
 } ECalViewMoveDirection;
 
 #define E_CALENDAR_VIEW_EVENT_FIELDS \
-	GnomeCanvasItem *canvas_item; \
 	ECalModelComponent *comp_data; \
 	time_t start; \
 	time_t end; \

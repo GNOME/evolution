@@ -58,14 +58,6 @@
   </chapter>
 
   <chapter>
-    <title>Canvas Drawing</title>
-    <xi:include href="xml/e-canvas.xml"/>
-    <xi:include href="xml/e-canvas-background.xml"/>
-    <xi:include href="xml/e-canvas-vbox.xml"/>
-    <xi:include href="xml/e-canvas-utils.xml"/>
-  </chapter>
-
-  <chapter>
     <title>Categories</title>
     <xi:include href="xml/e-categories-dialog.xml"/>
     <xi:include href="xml/e-categories-editor.xml"/>
@@ -163,14 +155,6 @@
     <xi:include href="xml/e-client-cache.xml"/>
     <xi:include href="xml/e-client-combo-box.xml"/>
     <xi:include href="xml/e-client-selector.xml"/>
-  </chapter>
-
-  <chapter>
-    <title>Text Processing</title>
-    <xi:include href="xml/e-text.xml"/>
-    <xi:include href="xml/e-text-model.xml"/>
-    <xi:include href="xml/e-text-event-processor.xml"/>
-    <xi:include href="xml/e-text-event-processor-emacs-like.xml"/>
   </chapter>
 
   <chapter>
@@ -275,8 +259,6 @@
     <xi:include href="xml/e-spell-text-view.xml"/>
     <xi:include href="xml/e-spinner.xml"/>
     <xi:include href="xml/e-split-date-edit.xml"/>
-    <xi:include href="xml/e-text-event-processor-types.xml"/>
-    <xi:include href="xml/e-text-model-repos.xml"/>
     <xi:include href="xml/e-timezone-dialog.xml"/>
     <xi:include href="xml/e-tree-model-generator.xml"/>
     <xi:include href="xml/e-tree-view-frame.xml"/>

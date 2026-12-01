@@ -21,8 +21,6 @@ struct _EWeekViewEventSpan {
 	guint start_day : 6;
 	guint num_days : 3;
 	guint row : 7;
-	GnomeCanvasItem *background_item;
-	GnomeCanvasItem *text_item;
 };
 
 typedef struct _EWeekViewEvent EWeekViewEvent;
@@ -40,7 +38,6 @@ gint		e_week_view_event_sort_func	(gconstpointer arg1,
  * printing. */
 
 GArray *	e_week_view_layout_events	(GArray *events,
-						 GArray *old_spans,
 						 gboolean multi_week_view,
 						 gint weeks_shown,
 						 gboolean compress_weekend,

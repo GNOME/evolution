@@ -18,7 +18,6 @@
 
 #include "comp-util.h"
 #include "ea-cal-view.h"
-#include "ea-calendar.h"
 #include "e-cal-dialogs.h"
 #include "e-cal-model.h"
 #include "e-cal-ops.h"
