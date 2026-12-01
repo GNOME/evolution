@@ -352,3 +352,25 @@ e_day_view_find_long_event_days (EDayViewEvent *event,
 	return TRUE;
 }
 
+gint
+e_day_view_event_sort_func (gconstpointer arg1,
+                            gconstpointer arg2)
+{
+	EDayViewEvent *event1, *event2;
+
+	event1 = (EDayViewEvent *) arg1;
+	event2 = (EDayViewEvent *) arg2;
+
+	if (event1->start < event2->start)
+		return -1;
+	if (event1->start > event2->start)
+		return 1;
+
+	if (event1->end > event2->end)
+		return -1;
+	if (event1->end < event2->end)
+		return 1;
+
+	return 0;
+}
+

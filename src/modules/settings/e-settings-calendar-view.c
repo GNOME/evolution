@@ -8,6 +8,7 @@
 
 #include <calendar/gui/e-day-view.h>
 #include <calendar/gui/e-week-view.h>
+#include <calendar/gui/e-month-view.h>
 
 struct _ESettingsCalendarViewPrivate {
 	gint placeholder;
@@ -43,38 +44,43 @@ settings_calendar_view_constructed (GObject *object)
 		extensible, "allow-event-dnd",
 		G_SETTINGS_BIND_DEFAULT);
 
+	g_settings_bind (
+		settings, "show-event-transparency",
+		extensible, "with-transparency",
+		G_SETTINGS_BIND_GET);
+
+	g_settings_bind (
+		settings, "today-background-color",
+		extensible, "today-background-color",
+		G_SETTINGS_BIND_GET);
+
 	/*** EDayView ***/
 
 	if (E_IS_DAY_VIEW (extensible)) {
 
 		g_settings_bind (
-			settings, "show-week-numbers",
-			E_DAY_VIEW (extensible)->week_number_label, "visible",
-			G_SETTINGS_BIND_GET);
-
-		g_settings_bind (
-			settings, "draw-flat-events",
-			extensible, "draw-flat-events",
-			G_SETTINGS_BIND_GET);
-
-		g_settings_bind (
 			settings, "marcus-bains-line",
-			extensible, "marcus-bains-show-line",
+			extensible, "show-marcus-bains-line",
 			G_SETTINGS_BIND_GET);
 
 		g_settings_bind (
 			settings, "marcus-bains-color-dayview",
-			extensible, "marcus-bains-day-view-color",
+			extensible, "marcus-bains-color-dayview",
 			G_SETTINGS_BIND_GET);
 
 		g_settings_bind (
 			settings, "marcus-bains-color-timebar",
-			extensible, "marcus-bains-time-bar-color",
+			extensible, "marcus-bains-color-timebar",
 			G_SETTINGS_BIND_GET);
 
 		g_settings_bind (
-			settings, "today-background-color",
-			extensible, "today-background-color",
+			settings, "show-week-numbers",
+			extensible, "show-week-numbers",
+			G_SETTINGS_BIND_GET);
+
+		g_settings_bind (
+			settings, "show-icons-day-week-view",
+			extensible, "show-icons",
 			G_SETTINGS_BIND_GET);
 	}
 
@@ -83,18 +89,28 @@ settings_calendar_view_constructed (GObject *object)
 	if (E_IS_WEEK_VIEW (extensible)) {
 
 		g_settings_bind (
-			settings, "compress-weekend",
-			extensible, "compress-weekend",
-			G_SETTINGS_BIND_GET);
-
-		g_settings_bind (
 			settings, "week-view-days-left-to-right",
 			extensible, "days-left-to-right",
 			G_SETTINGS_BIND_GET);
 
 		g_settings_bind (
-			settings, "draw-flat-events",
-			extensible, "draw-flat-events",
+			settings, "show-event-end",
+			extensible, "show-event-end-times",
+			G_SETTINGS_BIND_GET);
+
+		g_settings_bind (
+			settings, "show-icons-day-week-view",
+			extensible, "show-icons",
+			G_SETTINGS_BIND_GET);
+	}
+
+	/*** EMonthView ***/
+
+	if (E_IS_MONTH_VIEW (extensible)) {
+
+		g_settings_bind (
+			settings, "compress-weekend",
+			extensible, "compress-weekend",
 			G_SETTINGS_BIND_GET);
 
 		g_settings_bind (
@@ -104,12 +120,7 @@ settings_calendar_view_constructed (GObject *object)
 
 		g_settings_bind (
 			settings, "show-icons-month-view",
-			extensible, "show-icons-month-view",
-			G_SETTINGS_BIND_GET);
-
-		g_settings_bind (
-			settings, "today-background-color",
-			extensible, "today-background-color",
+			extensible, "show-icons",
 			G_SETTINGS_BIND_GET);
 	}
 

@@ -9,7 +9,6 @@
 #include "ea-cal-view.h"
 #include "ea-calendar-helpers.h"
 #include "e-day-view.h"
-#include "e-week-view.h"
 #include "e-cal-ops.h"
 #include <glib/gi18n.h>
 
@@ -157,18 +156,6 @@ ea_cal_view_event_changed_cb (ECalendarView *cal_view,
 		event_atk_obj =
 			ea_calendar_helpers_get_accessible_for (event->canvas_item);
 	}
-	else if ((E_IS_WEEK_VIEW (cal_view)) && event) {
-		EWeekViewEventSpan *span;
-		EWeekViewEvent *week_view_event = (EWeekViewEvent *) event;
-		EWeekView *week_view = E_WEEK_VIEW (cal_view);
-		/* get the first span of the event */
-		span = &g_array_index (week_view->spans, EWeekViewEventSpan,
-				       week_view_event->spans_index);
-		if (span && span->text_item)
-			event_atk_obj =
-				ea_calendar_helpers_get_accessible_for (
-				span->text_item);
-	}
 	if (event_atk_obj) {
 #ifdef ACC_DEBUG
 		printf ("AccDebug: event=%p changed\n", (gpointer) event);
@@ -197,20 +184,6 @@ ea_cal_view_event_added_cb (ECalendarView *cal_view,
 	if ((E_IS_DAY_VIEW (cal_view)) && event && event->canvas_item) {
 		event_atk_obj =
 			ea_calendar_helpers_get_accessible_for (event->canvas_item);
-	}
-	else if ((E_IS_WEEK_VIEW (cal_view)) && event) {
-		EWeekViewEventSpan *span;
-		EWeekViewEvent *week_view_event = (EWeekViewEvent *) event;
-		EWeekView *week_view = E_WEEK_VIEW (cal_view);
-		/* get the first span of the event */
-		span = &g_array_index (
-			week_view->spans, EWeekViewEventSpan,
-			week_view_event->spans_index);
-		if (span && span->text_item)
-			event_atk_obj =
-				ea_calendar_helpers_get_accessible_for (
-				span->text_item);
-
 	}
 	if (event_atk_obj) {
 		index = atk_object_get_index_in_parent (event_atk_obj);

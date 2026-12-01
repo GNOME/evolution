@@ -196,19 +196,55 @@ gchar *		cal_comp_util_dup_tooltip	(ECalComponent *comp,
 						 ECalClient *client,
 						 ESourceRegistry *registry,
 						 ICalTimezone *default_zone);
+gboolean	cal_comp_util_move_component_to_datetimes
+						(GtkWindow *parent,
+						 ECalModel *model,
+						 ECalClient *client,
+						 ECalComponent *in_comp,
+						 const ECalComponentDateTime *new_dtstart,
+						 const ECalComponentDateTime *new_dtend,
+						 gboolean is_move,
+						 gboolean *out_submitted);
 gboolean	cal_comp_util_move_component_by_days
 						(GtkWindow *parent,
 						 ECalModel *model,
 						 ECalClient *client,
 						 ECalComponent *in_comp,
 						 gint days,
-						 gboolean is_move);
+						 gboolean is_move,
+						 gboolean *out_submitted);
+gboolean	cal_comp_util_move_component_by_seconds
+						(GtkWindow *parent,
+						 ECalModel *model,
+						 ECalClient *client,
+						 ECalComponent *in_comp,
+						 gint seconds,
+						 gboolean is_move,
+						 gboolean *out_submitted);
 void		cal_comp_util_add_reminder	(ECalComponent *comp,
 						 gint reminder_interval,
 						 EDurationType reminder_units);
 gchar *		cal_comp_util_dup_attach_filename
 						(ICalProperty *attach_prop,
 						 gboolean with_fallback);
+gboolean	cal_comp_util_is_whole_day	(ICalComponent *icomp,
+						 ICalTimezone *zone,
+						 ETimezoneCache *zone_cache);
+
+/* Returns a deterministic order of two components, comparing their summary,
+ * then their last-modified time, then their UIDs. */
+gint		cal_comp_util_compare_sort_order
+						(ICalComponent *icomp_a,
+						 const gchar *uid_a,
+						 ICalComponent *icomp_b,
+						 const gchar *uid_b);
+
+/* A comparator for e_cal_component_bag_set_sort_func(), sorting by
+ * the real start time of the components, then by the cal_comp_util_compare_sort_order().
+ * The user_data is the #ECalComponentBag. */
+gint		cal_comp_util_compare_bag_items	(ECalComponentBagItem *item_a,
+						 ECalComponentBagItem *item_b,
+						 gpointer user_data);
 
 typedef enum {
 	E_COMP_TO_HTML_FLAG_NONE		= 0,

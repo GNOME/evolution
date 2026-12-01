@@ -1,49 +1,33 @@
 /*
- * SPDX-FileCopyrightText: (C) 1999-2008 Novell, Inc. (www.novell.com)
+ * SPDX-FileCopyrightText: (C) 2026 Red Hat (www.redhat.com)
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
 #ifndef E_MONTH_VIEW_H
 #define E_MONTH_VIEW_H
 
-#include "e-week-view.h"
+#include <gtk/gtk.h>
+#include <libecal/libecal.h>
 
-/* Standard GObject macros */
-#define E_TYPE_MONTH_VIEW \
-	(e_month_view_get_type ())
-#define E_MONTH_VIEW(obj) \
-	(G_TYPE_CHECK_INSTANCE_CAST \
-	((obj), E_TYPE_MONTH_VIEW, EMonthView))
-#define E_MONTH_VIEW_CLASS(cls) \
-	(G_TYPE_CHECK_CLASS_CAST \
-	((obj), E_TYPE_MONTH_VIEW, EMonthViewClass))
-#define E_IS_MONTH_VIEW(obj) \
-	(G_TYPE_CHECK_INSTANCE_TYPE \
-	((obj), E_TYPE_MONTH_VIEW))
-#define E_IS_MONTH_VIEW_CLASS(cls) \
-	(G_TYPE_CHECK_CLASS_TYPE \
-	((cls), E_TYPE_MONTH_VIEW))
-#define E_MONTH_VIEW_GET_CLASS(obj) \
-	(G_TYPE_CHECK_INSTANCE_TYPE \
-	((obj), E_TYPE_MONTH_VIEW, EMonthViewClass))
+#include "e-cal-model.h"
+#include "e-calendar-view.h"
 
 G_BEGIN_DECLS
 
-typedef struct _EMonthView EMonthView;
-typedef struct _EMonthViewClass EMonthViewClass;
-typedef struct _EMonthViewPrivate EMonthViewPrivate;
+#define E_TYPE_MONTH_VIEW e_month_view_get_type ()
 
-struct _EMonthView {
-	EWeekView parent;
-	EMonthViewPrivate *priv;
-};
+G_DECLARE_FINAL_TYPE (EMonthView, e_month_view, E, MONTH_VIEW, ECalendarView)
 
-struct _EMonthViewClass {
-	EWeekViewClass parent_class;
-};
-
-GType		e_month_view_get_type		(void);
 ECalendarView *	e_month_view_new		(ECalModel *model);
+void		e_month_view_set_visible_start
+						(EMonthView *self,
+						 time_t start_time);
+void		e_month_view_set_visible_grid_start
+						(EMonthView *self,
+						 time_t grid_start_time);
+void		e_month_view_set_weeks_shown	(EMonthView *self,
+						 gint weeks_shown);
+gint		e_month_view_get_weeks_shown	(EMonthView *self);
 
 G_END_DECLS
 

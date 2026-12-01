@@ -8,9 +8,6 @@
 
 #include "ea-calendar-helpers.h"
 #include "ea-cal-view-event.h"
-#include "ea-jump-button.h"
-#include "e-day-view.h"
-#include "e-week-view.h"
 
 #include <libgnomecanvas/libgnomecanvas.h>
 
@@ -31,17 +28,13 @@ ea_calendar_helpers_get_accessible_for (GnomeCanvasItem *canvas_item)
 
 	g_obj = G_OBJECT (canvas_item);
 	/* we cannot use atk_gobject_accessible_for_object here,
-	 * EaDayViewEvent/EaWeekViewEvent cannot be created by the
+	 * EaCalViewEvent cannot be created by the
 	 * registered facotry of E_TEXT
 	 */
 	atk_obj = g_object_get_data (g_obj, "accessible-object");
 	if (!atk_obj) {
-		if (E_IS_TEXT (canvas_item)) {
-		atk_obj = ea_cal_view_event_new (g_obj);
-		}
-		else if (GNOME_IS_CANVAS_PIXBUF (canvas_item)) {
-			atk_obj = ea_jump_button_new (g_obj);
-		}
+		if (E_IS_TEXT (canvas_item))
+			atk_obj = ea_cal_view_event_new (g_obj);
 		else
 			return NULL;
 	}
@@ -67,8 +60,8 @@ ea_calendar_helpers_get_cal_view_from (GnomeCanvasItem *canvas_item)
 		(GNOME_IS_CANVAS_ITEM (canvas_item)), NULL);
 
 	/* canvas_item is the e_text for the event */
-	/* canvas_item->canvas is the ECanvas for day view */
-	/* parent of canvas_item->canvas is the EDayView or EWeekView widget */
+	/* canvas_item->canvas is the ECanvas for week view */
+	/* parent of canvas_item->canvas is the calendar view widget */
 	canvas = canvas_item->canvas;
 	view_widget = gtk_widget_get_parent (GTK_WIDGET (canvas));
 
@@ -93,8 +86,6 @@ ECalendarViewEvent *
 ea_calendar_helpers_get_cal_view_event_from (GnomeCanvasItem *canvas_item)
 {
 	ECalendarView *cal_view;
-	gboolean event_found;
-	ECalendarViewEvent *cal_view_event;
 
 	g_return_val_if_fail (E_IS_TEXT (canvas_item), NULL);
 
@@ -103,46 +94,5 @@ ea_calendar_helpers_get_cal_view_event_from (GnomeCanvasItem *canvas_item)
 	if (!cal_view)
 		return NULL;
 
-	if (E_IS_DAY_VIEW (cal_view)) {
-		gint event_day, event_num;
-		EDayViewEvent *day_view_event;
-		EDayView *day_view = E_DAY_VIEW (cal_view);
-		event_found = e_day_view_find_event_from_item (
-			day_view, canvas_item,
-			&event_day, &event_num);
-		if (!event_found)
-			return NULL;
-		if (event_day == E_DAY_VIEW_LONG_EVENT) {
-			/* a long event */
-			day_view_event = &g_array_index (day_view->long_events,
-							 EDayViewEvent, event_num);
-		}
-		else {
-			/* a main canvas event */
-			day_view_event = &g_array_index (day_view->events[event_day],
-							 EDayViewEvent, event_num);
-		}
-		cal_view_event = (ECalendarViewEvent *) day_view_event;
-	}
-	else if (E_IS_WEEK_VIEW (cal_view)) {
-		gint event_num, span_num;
-		EWeekViewEvent *week_view_event;
-		EWeekView *week_view = E_WEEK_VIEW (cal_view);
-		event_found = e_week_view_find_event_from_item (
-			week_view,
-			canvas_item,
-			&event_num,
-			&span_num);
-		if (!event_found)
-			return NULL;
-
-		week_view_event = &g_array_index (
-			week_view->events, EWeekViewEvent, event_num);
-
-		cal_view_event = (ECalendarViewEvent *) week_view_event;
-	}
-	else {
-		g_return_val_if_reached (NULL);
-	}
-	return cal_view_event;
+	g_return_val_if_reached (NULL);
 }

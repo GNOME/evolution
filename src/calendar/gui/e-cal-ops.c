@@ -107,11 +107,8 @@ basic_operation_data_free (gpointer ptr)
 
 	if (bod) {
 		if (bod->success) {
-			if (bod->create_cb && bod->uid && bod->icomp) {
+			if (bod->create_cb && bod->uid && bod->icomp)
 				bod->create_cb (bod->model, bod->client, bod->icomp, bod->uid, bod->user_data);
-				if (bod->user_data_free)
-					bod->user_data_free (bod->user_data);
-			}
 
 			if (bod->is_modify && bod->icomp && (bod->send_flags & E_CAL_OPS_SEND_FLAG_DONT_SEND) == 0) {
 				ECalDataModel *data_model = bod->data_model;
@@ -122,12 +119,12 @@ basic_operation_data_free (gpointer ptr)
 				cal_ops_manage_send_component (data_model, bod->client, bod->icomp, bod->mod, bod->send_flags);
 			}
 
-			if (bod->get_default_comp_cb && bod->icomp) {
+			if (bod->get_default_comp_cb && bod->icomp)
 				bod->get_default_comp_cb (bod->model, bod->client, bod->icomp, bod->user_data);
-				if (bod->user_data_free)
-					bod->user_data_free (bod->user_data);
-			}
 		}
+
+		if (bod->user_data_free)
+			bod->user_data_free (bod->user_data);
 
 		g_clear_object (&bod->model);
 		g_clear_object (&bod->data_model);

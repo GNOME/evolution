@@ -2263,6 +2263,14 @@ ecep_recurrence_setup_ui (ECompEditorPageRecurrence *page_recurrence)
 }
 
 static void
+ecep_recurrence_client_notify_cb (GObject *object,
+				  GParamSpec *param,
+				  gpointer user_data)
+{
+	ecep_recurrence_update_preview (E_COMP_EDITOR_PAGE_RECURRENCE (user_data));
+}
+
+static void
 ecep_recurrence_constructed (GObject *object)
 {
 	ECompEditorPageRecurrence *page_recurrence;
@@ -2562,6 +2570,10 @@ ecep_recurrence_constructed (GObject *object)
 	if (comp_editor) {
 		g_signal_connect_swapped (comp_editor, "times-changed",
 			G_CALLBACK (ecep_recurrence_update_preview), page_recurrence);
+		g_signal_connect (comp_editor, "notify::source-client",
+			G_CALLBACK (ecep_recurrence_client_notify_cb), page_recurrence);
+		g_signal_connect (comp_editor, "notify::target-client",
+			G_CALLBACK (ecep_recurrence_client_notify_cb), page_recurrence);
 		g_clear_object (&comp_editor);
 	}
 
@@ -2588,6 +2600,8 @@ ecep_recurrence_dispose (GObject *object)
 	if (comp_editor) {
 		g_signal_handlers_disconnect_by_func (comp_editor,
 			G_CALLBACK (ecep_recurrence_update_preview), page_recurrence);
+		g_signal_handlers_disconnect_by_func (comp_editor,
+			G_CALLBACK (ecep_recurrence_client_notify_cb), page_recurrence);
 		g_clear_object (&comp_editor);
 	}
 

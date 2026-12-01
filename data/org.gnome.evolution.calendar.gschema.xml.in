@@ -336,10 +336,20 @@
       <_summary>Show appointment end times in week and month views</_summary>
       <_description>Whether to display the end time of events in the week and month views</_description>
     </key>
+    <key name="show-event-transparency" type="b">
+      <default>true</default>
+      <_summary>Show appointment transparency in calendar views</_summary>
+      <_description>Whether to draw appointments marked as free with transparency in the calendar views</_description>
+    </key>
     <key name="show-icons-month-view" type="b">
       <default>false</default>
       <_summary>Show appointment icons in the month view</_summary>
       <_description>Whether to show icons of events in the month view</_description>
+    </key>
+    <key name="show-icons-day-week-view" type="b">
+      <default>true</default>
+      <_summary>Show appointment icons in the day and week views</_summary>
+      <_description>Whether to show icons of events in the day and week views</_description>
     </key>
     <key name="show-memo-preview" type="b">
       <default>true</default>
@@ -569,6 +579,11 @@
       <default>0</default>
       <_summary>Width of the event editor window</_summary>
       <_description>The editor will be opened with this width.</_description>
+    </key>
+    <key name="day-view-show-all-day-partial-days" type="b">
+      <default>true</default>
+      <_summary>Show partially-covered days of a multi-day event in the all-day area of the Day/Work Week view</_summary>
+      <_description>Whether to show a multi-day event in the all-day area of the Day/Work Week view also for the days it only partially covers, and not only for the days it covers completely</_description>
     </key>
 
     <!-- The following keys are deprecated. -->

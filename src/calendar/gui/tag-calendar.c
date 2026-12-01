@@ -8,7 +8,6 @@
 #include "evolution-config.h"
 
 #include "shell/e-shell.h"
-#include "calendar-config.h"
 #include "comp-util.h"
 #include "e-cal-data-model-subscriber.h"
 #include "tag-calendar.h"
@@ -24,6 +23,8 @@ struct _ETagCalendarPrivate
 
 	guint32 range_start_julian;
 	guint32 range_end_julian;
+
+	ICalTimezone *zone;	/* display timezone of the data model */
 };
 
 enum {
@@ -374,7 +375,8 @@ e_tag_calendar_query_tooltip_cb (ECalendar *calendar,
 }
 
 static void
-get_component_julian_range (ECalClient *client,
+get_component_julian_range (ETagCalendar *tag_calendar,
+			    ECalClient *client,
 			    ECalComponent *comp,
 			    guint32 *start_julian,
 			    guint32 *end_julian)
@@ -383,10 +385,13 @@ get_component_julian_range (ECalClient *client,
 	time_t start_tt, end_tt;
 	const ICalTimezone *zone;
 
+	g_return_if_fail (E_IS_TAG_CALENDAR (tag_calendar));
 	g_return_if_fail (client != NULL);
 	g_return_if_fail (comp != NULL);
 
-	zone = calendar_config_get_icaltimezone ();
+	zone = tag_calendar->priv->zone;
+	if (!zone)
+		return;
 
 	cal_comp_get_instance_times (client, e_cal_component_get_icalcomponent (comp),
 		zone, &instance_start, &instance_end, NULL);
@@ -480,7 +485,7 @@ e_tag_calendar_data_subscriber_component_added (ECalDataModelSubscriber *subscri
 
 	tag_calendar = E_TAG_CALENDAR (subscriber);
 
-	get_component_julian_range (client, comp, &start_julian, &end_julian);
+	get_component_julian_range (tag_calendar, client, comp, &start_julian, &end_julian);
 	if (start_julian == 0 || end_julian == 0)
 		return;
 
@@ -511,7 +516,7 @@ e_tag_calendar_data_subscriber_component_modified (ECalDataModelSubscriber *subs
 
 	tag_calendar = E_TAG_CALENDAR (subscriber);
 
-	get_component_julian_range (client, comp, &start_julian, &end_julian);
+	get_component_julian_range (tag_calendar, client, comp, &start_julian, &end_julian);
 	if (start_julian == 0 || end_julian == 0)
 		return;
 
@@ -585,6 +590,19 @@ static void
 e_tag_calendar_data_subscriber_thaw (ECalDataModelSubscriber *subscriber)
 {
 	/* Ignore freezes here */
+}
+
+static void
+e_tag_calendar_data_model_notify_timezone_cb (GObject *object,
+					      GParamSpec *pspec,
+					      gpointer user_data)
+{
+	ETagCalendar *tag_calendar = user_data;
+
+	g_return_if_fail (E_IS_TAG_CALENDAR (tag_calendar));
+
+	g_set_object (&tag_calendar->priv->zone,
+		e_cal_data_model_get_timezone (E_CAL_DATA_MODEL (object)));
 }
 
 static void
@@ -703,6 +721,7 @@ e_tag_calendar_finalize (GObject *object)
 
 	g_warn_if_fail (tag_calendar->priv->data_model == NULL);
 
+	g_clear_object (&tag_calendar->priv->zone);
 	g_hash_table_destroy (tag_calendar->priv->objects);
 	g_hash_table_destroy (tag_calendar->priv->dates);
 
@@ -820,6 +839,11 @@ e_tag_calendar_subscribe (ETagCalendar *tag_calendar,
 		e_tag_calendar_unsubscribe (tag_calendar, tag_calendar->priv->data_model);
 
 	tag_calendar->priv->data_model = data_model;
+
+	g_set_object (&tag_calendar->priv->zone, e_cal_data_model_get_timezone (data_model));
+	g_signal_connect_object (data_model, "notify::timezone",
+		G_CALLBACK (e_tag_calendar_data_model_notify_timezone_cb), tag_calendar, 0);
+
 	e_tag_calendar_date_range_changed_cb (tag_calendar);
 
 	g_object_unref (tag_calendar);
@@ -834,7 +858,13 @@ e_tag_calendar_unsubscribe (ETagCalendar *tag_calendar,
 	g_return_if_fail (tag_calendar->priv->data_model == data_model);
 
 	e_cal_data_model_unsubscribe (data_model, E_CAL_DATA_MODEL_SUBSCRIBER (tag_calendar));
+
+	g_signal_handlers_disconnect_by_func (data_model,
+		G_CALLBACK (e_tag_calendar_data_model_notify_timezone_cb), tag_calendar);
+
 	tag_calendar->priv->data_model = NULL;
+
+	g_clear_object (&tag_calendar->priv->zone);
 
 	/* calendar can be NULL during dispose of an ECalBaseShellContents */
 	if (tag_calendar->priv->calendar)
@@ -877,6 +907,8 @@ prepare_tag (ECalendar *ecal,
 	ICalTime *start_tt = NULL;
 	ICalTime *end_tt = NULL;
 
+	g_return_val_if_fail (zone != NULL, FALSE);
+
 	if (clear_first)
 		e_calendar_clear_marks (ecal);
 
@@ -901,11 +933,7 @@ prepare_tag (ECalendar *ecal,
 	i_cal_time_adjust (end_tt, 1, 0, 0, 0);
 
 	closure->calendar = ecal;
-
-	if (zone != NULL)
-		closure->zone = zone;
-	else
-		closure->zone = calendar_config_get_icaltimezone ();
+	closure->zone = zone;
 
 	closure->start_time =
 		i_cal_time_as_timet_with_zone (start_tt, closure->zone);
@@ -964,6 +992,20 @@ tag_calendar_cb (ICalComponent *comp,
 		style, TRUE);
 
 	return TRUE;
+}
+
+static ICalTimezone *
+tag_calendar_tzlookup_cb (const gchar *tzid,
+			  gpointer user_data,
+			  GCancellable *cancellable,
+			  GError **error)
+{
+	ECalClient *client = user_data;
+
+	if (client)
+		return e_cal_client_tzlookup_cb (tzid, client, cancellable, error);
+
+	return e_cal_util_guess_timezone (tzid);
 }
 
 /**
@@ -1032,7 +1074,7 @@ tag_calendar_by_comp (ECalendar *ecal,
 
 		e_cal_recur_generate_instances_sync (e_cal_component_get_icalcomponent (comp),
 			start, end, tag_calendar_cb, &closure,
-			e_cal_client_tzlookup_cb, client,
+			tag_calendar_tzlookup_cb, client,
 			display_zone, cancellable, NULL);
 
 		g_clear_object (&start);

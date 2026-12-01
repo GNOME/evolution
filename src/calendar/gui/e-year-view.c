@@ -1520,7 +1520,7 @@ year_view_month_drag_drop_cb (GtkWidget *widget,
 			for (link = drag_data; link; link = g_slist_next (link)) {
 				DragData *dd = link->data;
 				if (!cal_comp_util_move_component_by_days (parent, model,
-					dd->client, dd->comp, diff_days, is_move))
+					dd->client, dd->comp, diff_days, is_move, NULL))
 					break;
 			}
 

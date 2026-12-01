@@ -13,7 +13,9 @@
 
 #include "calendar-config.h"
 #include "comp-util.h"
+#include "e-cal-component-widget.h"
 #include "e-cal-day-column.h"
+#include "e-cal-time-column.h"
 #include "e-comp-editor.h"
 #include "e-comp-editor-page.h"
 #include "e-comp-editor-page-attachments.h"
@@ -30,6 +32,10 @@
 #define ICalPropertyClassenum ICalProperty_Class
 #endif
 
+#define ALL_DAY_MAX_HEIGHT 120
+#define ALL_DAY_ROW_SPACING 2
+#define ZONE_NAME_LABEL_MARGIN 2
+
 struct _ECompEditorEventPrivate {
 	ECompEditorPage *page_general;
 	ECompEditorPropertyPart *dtstart;
@@ -39,8 +45,15 @@ struct _ECompEditorEventPrivate {
 	ECompEditorPropertyPart *transparency;
 	ECompEditorPropertyPart *description;
 	GtkWidget *all_day_check;
+	ECalTimeColumn *time_column;
 	ECalDayColumn *day_column;
+	GtkWidget *zone_name_label;
+	GtkWidget *second_zone_name_label;
 	GtkAdjustment *day_column_vadjustment; /* owned */
+
+	ECalComponentBag *all_day_bag;
+	GtkWidget *all_day_widget;
+	GtkWidget *all_day_box;
 
 	gpointer in_the_past_alert;
 	gpointer insensitive_info_alert;
@@ -859,7 +872,7 @@ ece_event_update_day_agenda (ECompEditor *comp_editor)
 		if (scroll_to_hour > 1)
 			scroll_to_hour--;
 
-		yy = e_cal_day_column_time_to_y (self->priv->day_column, scroll_to_hour, 0);
+		yy = e_cal_time_column_time_to_y (self->priv->time_column, scroll_to_hour, 0);
 		gtk_adjustment_set_value (self->priv->day_column_vadjustment, yy);
 	}
 }
@@ -888,6 +901,8 @@ e_comp_editor_event_day_column_timezone_notify_cb (GObject *object,
 {
 	ECompEditorEvent *self = user_data;
 
+	e_cal_component_bag_set_timezone (self->priv->all_day_bag, e_cal_day_column_get_timezone (self->priv->day_column));
+
 	if (gtk_widget_get_visible (GTK_WIDGET (object)))
 		ece_event_update_day_agenda (E_COMP_EDITOR (self));
 	else
@@ -913,21 +928,10 @@ e_comp_editor_event_day_column_layout_idle_cb (gpointer user_data)
 	self->priv->day_column_layout_id = 0;
 
 	if (self->priv->day_column_vadjustment && gtk_widget_get_visible (GTK_WIDGET (self))) {
-		GtkWidget *vscrollbar;
-		GtkWidget *scolled_window;
-		gint prefer_width;
+		gint prefer_width = gtk_widget_get_allocated_width (GTK_WIDGET (self->priv->day_column));
 
-		scolled_window = gtk_widget_get_ancestor (GTK_WIDGET (self->priv->day_column), GTK_TYPE_SCROLLED_WINDOW);
-
-		if (scolled_window) {
-			prefer_width = gtk_widget_get_allocated_width (scolled_window) - 15;
-
-			vscrollbar = gtk_scrolled_window_get_vscrollbar (GTK_SCROLLED_WINDOW (scolled_window));
-			if (vscrollbar && gtk_widget_get_visible (vscrollbar))
-				prefer_width -= gtk_widget_get_allocated_width (vscrollbar);
-
+		if (prefer_width > 0)
 			e_cal_day_column_layout_for_width (self->priv->day_column, prefer_width);
-		}
 	}
 
 	return G_SOURCE_REMOVE;
@@ -948,6 +952,192 @@ e_comp_editor_event_day_column_scrolled_size_allocate_cb (GtkWidget *widget,
 		self->priv->day_column_scrolled_last_height = rectangle->height;
 		self->priv->day_column_layout_id = g_idle_add (e_comp_editor_event_day_column_layout_idle_cb, self);
 	}
+}
+
+static gboolean
+e_comp_editor_event_transform_zone_name_to_visible_cb (GBinding *binding,
+						       const GValue *from_value,
+						       GValue *to_value,
+						       gpointer user_data)
+{
+	const gchar *name = g_value_get_string (from_value);
+
+	g_value_set_boolean (to_value, name && *name);
+
+	return TRUE;
+}
+
+static void
+e_comp_editor_event_time_column_layout_changed_cb (ECalTimeColumn *time_column,
+						   gpointer user_data)
+{
+	ECompEditorEvent *self = user_data;
+	gint time_width = e_cal_time_column_get_time_width (time_column);
+	gint label_width = MAX (0, time_width - 2 * ZONE_NAME_LABEL_MARGIN);
+
+	gtk_widget_set_size_request (self->priv->zone_name_label, label_width, -1);
+	gtk_widget_set_size_request (self->priv->second_zone_name_label, label_width, -1);
+	e_ellipsized_label_set_max_natural_width (E_ELLIPSIZED_LABEL (self->priv->zone_name_label), label_width);
+	e_ellipsized_label_set_max_natural_width (E_ELLIPSIZED_LABEL (self->priv->second_zone_name_label), label_width);
+}
+
+static gboolean
+e_comp_editor_event_all_day_area_draw_cb (GtkWidget *widget,
+					  cairo_t *cr,
+					  gpointer user_data)
+{
+	GdkRGBA bg_rgba, dark_rgba;
+	gint width, height;
+
+	width = gtk_widget_get_allocated_width (widget);
+	height = gtk_widget_get_allocated_height (widget);
+
+	e_utils_get_theme_color (widget, "theme_bg_color", E_UTILS_DEFAULT_THEME_BG_COLOR, &bg_rgba);
+	e_utils_shade_color (&bg_rgba, &dark_rgba, E_UTILS_DARKNESS_MULT);
+
+	cairo_save (cr);
+	gdk_cairo_set_source_rgba (cr, &dark_rgba);
+	cairo_rectangle (cr, 0, 0, width, height);
+	cairo_fill (cr);
+	cairo_restore (cr);
+
+	return FALSE;
+}
+
+static void
+ece_event_all_day_bag_added_cb (ECalComponentBag *bag,
+				ECalComponentBagItem *item,
+				gpointer user_data)
+{
+	ECompEditorEvent *self = user_data;
+	ESourceRegistry *registry;
+	GtkWidget *widget;
+
+	registry = e_shell_get_registry (e_shell_get_default ());
+	widget = g_object_ref_sink (e_cal_component_widget_new (item->client, item->comp, registry));
+	e_cal_component_widget_set_time_visible (E_CAL_COMPONENT_WIDGET (widget), FALSE);
+	gtk_widget_set_can_focus (widget, FALSE);
+	g_object_set (widget,
+		"valign", GTK_ALIGN_START,
+		"vexpand", FALSE,
+		NULL);
+	gtk_widget_show (widget);
+
+	e_cal_component_bag_item_set_user_data (item, widget, (GBoxedCopyFunc) g_object_ref, (GBoxedFreeFunc) g_object_unref);
+
+	gtk_box_pack_start (GTK_BOX (self->priv->all_day_box), widget, FALSE, FALSE, 0);
+	gtk_box_reorder_child (GTK_BOX (self->priv->all_day_box), widget, (gint) item->span_index);
+}
+
+static void
+ece_event_all_day_bag_removed_cb (ECalComponentBag *bag,
+				  GPtrArray *items, /* ECalComponentBagItem * */
+				  gpointer user_data)
+{
+	guint ii;
+
+	for (ii = 0; ii < items->len; ii++) {
+		ECalComponentBagItem *item = g_ptr_array_index (items, ii);
+		GtkWidget *widget = item->user_data;
+
+		g_clear_pointer (&widget, gtk_widget_destroy);
+	}
+}
+
+static void
+ece_event_all_day_bag_item_changed_cb (ECalComponentBag *bag,
+				       ECalComponentBagItem *item,
+				       gpointer user_data)
+{
+	ECompEditorEvent *self = user_data;
+	GtkWidget *widget = item->user_data;
+
+	if (!widget)
+		return;
+
+	e_cal_component_widget_update_component (E_CAL_COMPONENT_WIDGET (widget), item->client, item->comp);
+	gtk_box_reorder_child (GTK_BOX (self->priv->all_day_box), widget, (gint) item->span_index);
+}
+
+static void
+ece_event_all_day_bag_span_changed_cb (ECalComponentBag *bag,
+				       GPtrArray *items, /* ECalComponentBagItem * */
+				       gpointer user_data)
+{
+	ECompEditorEvent *self = user_data;
+	guint ii;
+
+	for (ii = 0; ii < items->len; ii++) {
+		ECalComponentBagItem *item = g_ptr_array_index (items, ii);
+		GtkWidget *widget = item->user_data;
+
+		if (widget)
+			gtk_box_reorder_child (GTK_BOX (self->priv->all_day_box), widget, (gint) item->span_index);
+	}
+}
+
+static void
+ece_event_all_day_bag_notify_n_items_cb (ECalComponentBag *bag,
+					 GParamSpec *param,
+					 gpointer user_data)
+{
+	ECompEditorEvent *self = user_data;
+	guint nn_items;
+	gint bottom_margin = 0;
+
+	nn_items = e_cal_component_bag_get_n_items (bag);
+
+	gtk_widget_set_visible (self->priv->all_day_widget, nn_items > 0);
+
+	if (nn_items > 0) {
+		GList *children;
+
+		children = gtk_container_get_children (GTK_CONTAINER (self->priv->all_day_box));
+
+		if (children) {
+			gint row_height = 0;
+
+			gtk_widget_get_preferred_height (GTK_WIDGET (children->data), NULL, &row_height);
+			bottom_margin = row_height / 2;
+			g_list_free (children);
+		}
+	}
+
+	gtk_widget_set_margin_bottom (self->priv->all_day_box, bottom_margin);
+}
+
+static void
+ece_event_range_model_component_added_cb (ECalRangeModel *range_model,
+					  ECalClient *client,
+					  ECalComponent *comp,
+					  gpointer user_data)
+{
+	ECompEditorEvent *self = user_data;
+	ICalTimezone *zone;
+
+	zone = e_cal_day_column_get_timezone (self->priv->day_column);
+
+	if (cal_comp_util_is_whole_day (e_cal_component_get_icalcomponent (comp), zone, E_TIMEZONE_CACHE (client))) {
+		e_cal_component_bag_add (self->priv->all_day_bag, client, comp);
+	} else {
+		gchar *rid;
+
+		rid = e_cal_component_get_recurid_as_string (comp);
+		e_cal_component_bag_remove (self->priv->all_day_bag, client, e_cal_component_get_uid (comp), rid);
+		g_free (rid);
+	}
+}
+
+static void
+ece_event_range_model_component_removed_cb (ECalRangeModel *range_model,
+					    ECalClient *client,
+					    const gchar *uid,
+					    const gchar *rid,
+					    gpointer user_data)
+{
+	ECompEditorEvent *self = user_data;
+
+	e_cal_component_bag_remove (self->priv->all_day_bag, client, uid, rid);
 }
 
 static void
@@ -1111,7 +1301,7 @@ ece_event_setup_ui (ECompEditorEvent *event_editor)
 
 	g_settings_bind (
 		settings, "time-divisions",
-		event_editor->priv->day_column, "time-division-minutes",
+		event_editor->priv->time_column, "time-division-minutes",
 		G_SETTINGS_BIND_DEFAULT);
 
 	action = e_comp_editor_get_action (comp_editor, "all-day-event");
@@ -1129,7 +1319,7 @@ ece_event_setup_ui (ECompEditorEvent *event_editor)
 
 	g_settings_bind (
 		settings, "use-24hour-format",
-		event_editor->priv->day_column, "use-24hour-format",
+		event_editor->priv->time_column, "use-24hour-format",
 		G_SETTINGS_BIND_GET | G_SETTINGS_BIND_NO_SENSITIVITY);
 }
 
@@ -1145,7 +1335,9 @@ e_comp_editor_event_constructed (GObject *object)
 	EMeetingStore *meeting_store;
 	ENameSelector *name_selector;
 	EUIManager *ui_manager;
-	GtkWidget *widget, *paned, *scrolled_window, *timezone_entry, *day_column_box, *day_column_separator, *all_day_widget;
+	GtkWidget *widget, *paned, *timezone_entry, *day_column_grid, *day_column_separator, *all_day_widget;
+	GtkWidget *corner_box;
+	GtkWidget *time_column_scrolled, *day_column_scrolled;
 	GSettings *settings;
 
 	G_OBJECT_CLASS (e_comp_editor_event_parent_class)->constructed (object);
@@ -1262,8 +1454,50 @@ e_comp_editor_event_constructed (GObject *object)
 	e_signal_connect_notify_swapped (event_editor->priv->all_day_check, "notify::active",
 		G_CALLBACK (ece_event_all_day_toggled_cb), event_editor);
 
-	scrolled_window = gtk_scrolled_window_new (NULL, NULL);
-	g_object_set (scrolled_window,
+	event_editor->priv->day_column_vadjustment = g_object_ref_sink (gtk_adjustment_new (0, 0, 0, 1, 1, 1));
+
+	event_editor->priv->time_column = e_cal_time_column_new ();
+	g_object_set (event_editor->priv->time_column,
+		"visible", TRUE,
+		"can-focus", FALSE,
+		NULL);
+	e_binding_bind_property (timezone_entry, "timezone",
+		event_editor->priv->time_column, "timezone",
+		G_BINDING_SYNC_CREATE);
+
+	event_editor->priv->day_column = e_cal_day_column_new (e_shell_get_client_cache (e_shell_get_default ()), E_ALERT_SINK (event_editor),
+		event_editor->priv->time_column,
+		e_comp_editor_event_source_filter_cb, NULL);
+	widget = GTK_WIDGET (event_editor->priv->day_column);
+	g_object_set (widget,
+		"visible", TRUE,
+		"halign", GTK_ALIGN_FILL,
+		"hexpand", TRUE,
+		"valign", GTK_ALIGN_FILL,
+		"vexpand", TRUE,
+		"can-focus", FALSE,
+		NULL);
+	e_binding_bind_property (timezone_entry, "timezone",
+		widget, "timezone",
+		G_BINDING_SYNC_CREATE);
+	e_signal_connect_notify_object (widget, "notify::timezone",
+		G_CALLBACK (e_comp_editor_event_day_column_timezone_notify_cb), event_editor, 0);
+
+	time_column_scrolled = gtk_scrolled_window_new (NULL, event_editor->priv->day_column_vadjustment);
+	g_object_set (time_column_scrolled,
+		"visible", TRUE,
+		"can-focus", FALSE,
+		"halign", GTK_ALIGN_FILL,
+		"valign", GTK_ALIGN_FILL,
+		"vexpand", TRUE,
+		"shadow-type", GTK_SHADOW_NONE,
+		"hscrollbar-policy", GTK_POLICY_NEVER,
+		"vscrollbar-policy", GTK_POLICY_EXTERNAL,
+		NULL);
+	gtk_container_add (GTK_CONTAINER (time_column_scrolled), GTK_WIDGET (event_editor->priv->time_column));
+
+	day_column_scrolled = gtk_scrolled_window_new (NULL, event_editor->priv->day_column_vadjustment);
+	g_object_set (day_column_scrolled,
 		"visible", TRUE,
 		"halign", GTK_ALIGN_FILL,
 		"hexpand", TRUE,
@@ -1277,37 +1511,106 @@ e_comp_editor_event_constructed (GObject *object)
 		"propagate-natural-height", FALSE,
 		"min-content-width", 128,
 		NULL);
-
-	event_editor->priv->day_column = e_cal_day_column_new (e_shell_get_client_cache (e_shell_get_default ()), E_ALERT_SINK (event_editor),
-		e_comp_editor_event_source_filter_cb, NULL);
-	widget = GTK_WIDGET (event_editor->priv->day_column);
-	g_object_set (widget,
-		"visible", TRUE,
-		"halign", GTK_ALIGN_FILL,
-		"hexpand", TRUE,
-		"valign", GTK_ALIGN_FILL,
-		"vexpand", TRUE,
-		"can-focus", FALSE,
-		"show-time", TRUE,
-		NULL);
-	e_binding_bind_property (timezone_entry, "timezone",
-		widget, "timezone",
-		G_BINDING_SYNC_CREATE);
-	e_signal_connect_notify_object (widget, "notify::timezone",
-		G_CALLBACK (e_comp_editor_event_day_column_timezone_notify_cb), event_editor, 0);
-
-	gtk_container_add (GTK_CONTAINER (scrolled_window), widget);
+	gtk_container_add (GTK_CONTAINER (day_column_scrolled), widget);
 
 	e_binding_bind_property (widget, "visible",
-		scrolled_window, "visible",
+		event_editor->priv->time_column, "visible",
+		G_BINDING_SYNC_CREATE);
+	e_binding_bind_property (widget, "visible",
+		time_column_scrolled, "visible",
+		G_BINDING_SYNC_CREATE);
+	e_binding_bind_property (widget, "visible",
+		day_column_scrolled, "visible",
 		G_BINDING_SYNC_CREATE);
 
-	event_editor->priv->day_column_vadjustment = g_object_ref (gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (scrolled_window)));
-
-	g_signal_connect (scrolled_window, "size-allocate",
+	g_signal_connect (day_column_scrolled, "size-allocate",
 		G_CALLBACK (e_comp_editor_event_day_column_scrolled_size_allocate_cb), event_editor);
 
-	all_day_widget = e_cal_day_column_get_all_day_widget (event_editor->priv->day_column);
+	event_editor->priv->all_day_bag = e_cal_component_bag_new ();
+	e_cal_component_bag_set_timezone (event_editor->priv->all_day_bag, e_cal_day_column_get_timezone (event_editor->priv->day_column));
+	g_signal_connect (event_editor->priv->all_day_bag, "added",
+		G_CALLBACK (ece_event_all_day_bag_added_cb), event_editor);
+	g_signal_connect (event_editor->priv->all_day_bag, "removed",
+		G_CALLBACK (ece_event_all_day_bag_removed_cb), event_editor);
+	g_signal_connect (event_editor->priv->all_day_bag, "item-changed",
+		G_CALLBACK (ece_event_all_day_bag_item_changed_cb), event_editor);
+	g_signal_connect (event_editor->priv->all_day_bag, "span-changed",
+		G_CALLBACK (ece_event_all_day_bag_span_changed_cb), event_editor);
+
+	event_editor->priv->all_day_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, ALL_DAY_ROW_SPACING);
+	gtk_widget_show (event_editor->priv->all_day_box);
+
+	all_day_widget = gtk_scrolled_window_new (NULL, NULL);
+	g_object_set (all_day_widget,
+		"visible", FALSE,
+		"halign", GTK_ALIGN_FILL,
+		"hexpand", TRUE,
+		"shadow-type", GTK_SHADOW_NONE,
+		"hscrollbar-policy", GTK_POLICY_NEVER,
+		"vscrollbar-policy", GTK_POLICY_AUTOMATIC,
+		NULL);
+	gtk_scrolled_window_set_propagate_natural_height (GTK_SCROLLED_WINDOW (all_day_widget), TRUE);
+	gtk_scrolled_window_set_max_content_height (GTK_SCROLLED_WINDOW (all_day_widget), ALL_DAY_MAX_HEIGHT);
+	gtk_container_add (GTK_CONTAINER (all_day_widget), event_editor->priv->all_day_box);
+	g_signal_connect (all_day_widget, "draw",
+		G_CALLBACK (e_comp_editor_event_all_day_area_draw_cb), NULL);
+
+	event_editor->priv->all_day_widget = all_day_widget;
+	g_signal_connect (event_editor->priv->all_day_bag, "notify::n-items",
+		G_CALLBACK (ece_event_all_day_bag_notify_n_items_cb), event_editor);
+
+	g_signal_connect_object (e_cal_day_column_get_range_model (event_editor->priv->day_column), "component-added",
+		G_CALLBACK (ece_event_range_model_component_added_cb), event_editor, 0);
+	g_signal_connect_object (e_cal_day_column_get_range_model (event_editor->priv->day_column), "component-modified",
+		G_CALLBACK (ece_event_range_model_component_added_cb), event_editor, 0);
+	g_signal_connect_object (e_cal_day_column_get_range_model (event_editor->priv->day_column), "component-removed",
+		G_CALLBACK (ece_event_range_model_component_removed_cb), event_editor, 0);
+
+	corner_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);
+	gtk_widget_set_visible (corner_box, TRUE);
+
+	event_editor->priv->zone_name_label = e_ellipsized_label_new (NULL);
+	g_object_set (event_editor->priv->zone_name_label,
+		"visible", TRUE,
+		"wrap", FALSE,
+		"xalign", 0.0,
+		"valign", GTK_ALIGN_END,
+		"margin-start", ZONE_NAME_LABEL_MARGIN,
+		"margin-end", ZONE_NAME_LABEL_MARGIN,
+		NULL);
+	gtk_box_pack_start (GTK_BOX (corner_box), event_editor->priv->zone_name_label, FALSE, FALSE, 0);
+
+	event_editor->priv->second_zone_name_label = e_ellipsized_label_new (NULL);
+	g_object_set (event_editor->priv->second_zone_name_label,
+		"wrap", FALSE,
+		"xalign", 0.0,
+		"valign", GTK_ALIGN_END,
+		"margin-start", ZONE_NAME_LABEL_MARGIN,
+		"margin-end", ZONE_NAME_LABEL_MARGIN,
+		NULL);
+	gtk_box_pack_start (GTK_BOX (corner_box), event_editor->priv->second_zone_name_label, FALSE, FALSE, 0);
+
+	e_binding_bind_property (event_editor->priv->time_column, "zone-name",
+		event_editor->priv->zone_name_label, "label",
+		G_BINDING_SYNC_CREATE);
+	e_binding_bind_property (event_editor->priv->time_column, "zone-full-name",
+		event_editor->priv->zone_name_label, "tooltip-text",
+		G_BINDING_SYNC_CREATE);
+	e_binding_bind_property (event_editor->priv->time_column, "second-zone-name",
+		event_editor->priv->second_zone_name_label, "label",
+		G_BINDING_SYNC_CREATE);
+	e_binding_bind_property (event_editor->priv->time_column, "second-zone-full-name",
+		event_editor->priv->second_zone_name_label, "tooltip-text",
+		G_BINDING_SYNC_CREATE);
+	e_binding_bind_property_full (event_editor->priv->time_column, "second-zone-name",
+		event_editor->priv->second_zone_name_label, "visible",
+		G_BINDING_SYNC_CREATE,
+		e_comp_editor_event_transform_zone_name_to_visible_cb,
+		NULL, NULL, NULL);
+
+	g_signal_connect_object (event_editor->priv->time_column, "layout-changed",
+		G_CALLBACK (e_comp_editor_event_time_column_layout_changed_cb), event_editor, 0);
+	e_comp_editor_event_time_column_layout_changed_cb (event_editor->priv->time_column, event_editor);
 
 	day_column_separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
 	g_object_set (day_column_separator,
@@ -1318,16 +1621,21 @@ e_comp_editor_event_constructed (GObject *object)
 		day_column_separator, "visible",
 		G_BINDING_SYNC_CREATE);
 
-	day_column_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
-	gtk_widget_set_visible (day_column_box, TRUE);
-	gtk_box_pack_start (GTK_BOX (day_column_box), all_day_widget, FALSE, FALSE, 0);
-	gtk_box_pack_start (GTK_BOX (day_column_box), day_column_separator, FALSE, FALSE, 0);
-	gtk_box_pack_start (GTK_BOX (day_column_box), scrolled_window, TRUE, TRUE, 0);
+	day_column_grid = gtk_grid_new ();
+	g_object_set (day_column_grid,
+		"visible", TRUE,
+		"margin", 2,
+		NULL);
+	gtk_grid_attach (GTK_GRID (day_column_grid), corner_box, 0, 0, 1, 1);
+	gtk_grid_attach (GTK_GRID (day_column_grid), all_day_widget, 1, 0, 1, 1);
+	gtk_grid_attach (GTK_GRID (day_column_grid), day_column_separator, 0, 1, 2, 1);
+	gtk_grid_attach (GTK_GRID (day_column_grid), time_column_scrolled, 0, 2, 1, 1);
+	gtk_grid_attach (GTK_GRID (day_column_grid), day_column_scrolled, 1, 2, 1, 1);
 
 	paned = gtk_paned_new (GTK_ORIENTATION_HORIZONTAL);
 	gtk_widget_set_visible (paned, TRUE);
 	gtk_paned_pack1 (GTK_PANED (paned), GTK_WIDGET (page), TRUE, FALSE);
-	gtk_paned_pack2 (GTK_PANED (paned), day_column_box, FALSE, FALSE);
+	gtk_paned_pack2 (GTK_PANED (paned), day_column_grid, FALSE, FALSE);
 
 	e_comp_editor_add_encapsulated_page (comp_editor, C_("ECompEditorPage", "General"), page, paned);
 
@@ -1395,6 +1703,7 @@ e_comp_editor_event_dispose (GObject *object)
 	ECompEditorEvent *self = E_COMP_EDITOR_EVENT (object);
 
 	g_clear_object (&self->priv->day_column_vadjustment);
+	g_clear_object (&self->priv->all_day_bag);
 
 	if (self->priv->day_column_layout_id) {
 		g_source_remove (self->priv->day_column_layout_id);

@@ -28,6 +28,28 @@ static gint e_week_view_find_span_end	(gboolean	 multi_week_view,
 					 GDateWeekday	 display_start_day,
 					 gint		 day);
 
+gint
+e_week_view_event_sort_func (gconstpointer arg1,
+                             gconstpointer arg2)
+{
+	EWeekViewEvent *event1, *event2;
+
+	event1 = (EWeekViewEvent *) arg1;
+	event2 = (EWeekViewEvent *) arg2;
+
+	if (event1->start < event2->start)
+		return -1;
+	if (event1->start > event2->start)
+		return 1;
+
+	if (event1->end > event2->end)
+		return -1;
+	if (event1->end < event2->end)
+		return 1;
+
+	return 0;
+}
+
 GArray *
 e_week_view_layout_events (GArray *events,
                            GArray *old_spans,

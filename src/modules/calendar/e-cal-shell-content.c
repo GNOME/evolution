@@ -111,10 +111,8 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 						       const GDate *view_end)
 {
 	ECalendarView *current_view;
-	EDayView *day_view = NULL;
-	gint day_view_selection_start_day = -1, day_view_selection_end_day = -1;
-	gint day_view_selection_start_row = -1, day_view_selection_end_row = -1;
-	gdouble day_view_scrollbar_position = 0.0;
+	gboolean day_view_has_selection = FALSE;
+	time_t day_view_selection_start = 0, day_view_selection_end = 0;
 	gint syy, smm, sdd, eyy, emm, edd;
 	time_t visible_range_start, visible_range_end;
 	gboolean filters_updated = FALSE;
@@ -132,16 +130,8 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 	cal_filter = e_cal_data_model_dup_filter (e_cal_model_get_data_model (model));
 
 	if (E_IS_DAY_VIEW (current_view)) {
-		GtkAdjustment *adjustment;
-
-		day_view = E_DAY_VIEW (current_view);
-		day_view_selection_start_day = day_view->selection_start_day;
-		day_view_selection_end_day = day_view->selection_end_day;
-		day_view_selection_start_row = day_view->selection_start_row;
-		day_view_selection_end_row = day_view->selection_end_row;
-
-		adjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (day_view->main_canvas));
-		day_view_scrollbar_position = gtk_adjustment_get_value (adjustment);
+		day_view_has_selection = e_calendar_view_get_selected_time_range (
+			current_view, &day_view_selection_start, &day_view_selection_end);
 	}
 
 	g_signal_handler_block (calendar, cal_shell_content->priv->datepicker_range_moved_id);
@@ -187,20 +177,9 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 		e_calendar_view_set_selected_time_range (current_view, view_start_tt, view_start_tt);
 	}
 
-	if (day_view && day_view_selection_start_day != -1 && day_view_selection_end_day != -1 &&
-	    day_view_selection_start_row != -1 && day_view_selection_end_row != -1) {
-		GtkAdjustment *adjustment;
-
-		day_view->selection_start_day = day_view_selection_start_day;
-		day_view->selection_end_day = day_view_selection_end_day;
-		day_view->selection_start_row = day_view_selection_start_row;
-		day_view->selection_end_row = day_view_selection_end_row;
-
-		/* This is better than e_day_view_ensure_rows_visible(), because it keeps both
-		   selection and the exact scrollbar position in the main canvas, which may not
-		   always correspond to each other. */
-		adjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (day_view->main_canvas));
-		gtk_adjustment_set_value (adjustment, day_view_scrollbar_position);
+	if (day_view_has_selection) {
+		e_calendar_view_set_selected_time_range (
+			current_view, day_view_selection_start, day_view_selection_end);
 	}
 
 	gtk_widget_queue_draw (GTK_WIDGET (current_view));
@@ -218,6 +197,31 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 		cal_shell_content->priv->view_start_range_day_offset =
 			g_date_get_julian (&cal_shell_content->priv->view_start) - g_date_get_julian (&range_start);
 	}
+}
+
+static gint
+cal_shell_content_count_work_days (ECalModel *model)
+{
+	GDateWeekday weekday = G_DATE_MONDAY;
+	gint count = 0, ii;
+
+	for (ii = 0; ii < 7; ii++, weekday = e_weekday_get_next (weekday)) {
+		if (e_cal_model_get_work_day (model, weekday))
+			count++;
+	}
+
+	return count > 0 ? count : 7;
+}
+
+static gint
+cal_shell_content_get_work_week_span_days (ECalModel *model)
+{
+	GDateWeekday work_day_first = e_cal_model_get_work_day_first (model);
+
+	if (work_day_first == G_DATE_BAD_WEEKDAY)
+		return 7;
+
+	return e_weekday_get_days_between (work_day_first, e_cal_model_get_work_day_last (model)) + 1;
 }
 
 static void
@@ -264,17 +268,29 @@ e_cal_shell_content_change_view (ECalShellContent *cal_shell_content,
 
 	selected_days = g_date_get_julian (view_end) - g_date_get_julian (view_start) + 1;
 
-	if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_DAY) {
+	if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_DAY ||
+	    cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WORKWEEK) {
 		EDayView *day_view;
 
-		day_view = E_DAY_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_DAY]);
-		e_day_view_set_days_shown (day_view, selected_days);
-	} else if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_MONTH) {
-		EWeekView *month_view;
+		day_view = E_DAY_VIEW (cal_shell_content->priv->views[cal_shell_content->priv->current_view]);
 
-		month_view = E_WEEK_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_MONTH]);
-		e_week_view_set_first_day_shown (month_view, view_start);
-		e_week_view_set_weeks_shown (month_view, selected_days / 7);
+		if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WORKWEEK)
+			e_day_view_set_days_shown (day_view, cal_shell_content_count_work_days (model));
+		else
+			e_day_view_set_days_shown (day_view, selected_days);
+
+		e_day_view_set_visible_start (day_view, view_start_tt);
+	} else if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_MONTH) {
+		e_month_view_set_weeks_shown (
+			E_MONTH_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_MONTH]),
+			selected_days / 7);
+		e_month_view_set_visible_grid_start (
+			E_MONTH_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_MONTH]),
+			view_start_tt);
+	} else if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WEEK) {
+		e_week_view_set_visible_start (
+			E_WEEK_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_WEEK]),
+			view_start_tt);
 	}
 
 	if (!force_change &&
@@ -416,6 +432,7 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendar *calendar,
 {
 	GDate sel_start, sel_end;
 	guint32 selected_days, start_julian, end_julian;
+	ECalModel *model;
 	ICalTimezone *zone;
 	time_t sel_start_tt, sel_end_tt;
 	gint week_start_day;
@@ -445,7 +462,8 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendar *calendar,
 		return;
 	}
 
-	zone = e_cal_model_get_timezone (e_cal_base_shell_content_get_model (E_CAL_BASE_SHELL_CONTENT (cal_shell_content)));
+	model = e_cal_base_shell_content_get_model (E_CAL_BASE_SHELL_CONTENT (cal_shell_content));
+	zone = e_cal_model_get_timezone (model);
 	sel_start_tt = cal_comp_gdate_to_timet (&sel_start, zone);
 	sel_end_tt = cal_comp_gdate_to_timet (&sel_end, zone);
 
@@ -484,7 +502,7 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendar *calendar,
 			if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_DAY)
 				g_date_add_days (&sel_end, e_day_view_get_days_shown (E_DAY_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_DAY])) - 1);
 			else
-				g_date_add_days (&sel_end, e_day_view_get_days_shown (E_DAY_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_WORKWEEK])) - 1);
+				g_date_add_days (&sel_end, cal_shell_content_get_work_week_span_days (model) - 1);
 
 			e_cal_shell_content_change_view (cal_shell_content, cal_shell_content->priv->current_view, &sel_start, &sel_end, FALSE);
 		} else if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WEEK &&
@@ -500,7 +518,10 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendar *calendar,
 			   cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_LIST) {
 			sel_end = sel_start;
 			if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_MONTH) {
-				g_date_add_days (&sel_end, 7 * e_week_view_get_weeks_shown (E_WEEK_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_MONTH])));
+				gint weeks_shown = e_month_view_get_weeks_shown (
+					E_MONTH_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_MONTH]));
+
+				g_date_add_days (&sel_end, 7 * weeks_shown);
 			} else {
 				/* whole month */
 				g_date_set_day (&sel_start, 1);
@@ -522,11 +543,11 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendar *calendar,
 	} else if (selected_days < 7) {
 		GDateWeekday first_work_wday;
 
-		first_work_wday = e_cal_model_get_work_day_first (e_cal_base_shell_content_get_model (E_CAL_BASE_SHELL_CONTENT (cal_shell_content)));
+		first_work_wday = e_cal_model_get_work_day_first (model);
 
 		if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WORKWEEK &&
 		    first_work_wday == g_date_get_weekday (&sel_start) &&
-		    selected_days == e_day_view_get_days_shown (E_DAY_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_WORKWEEK])))
+		    selected_days == cal_shell_content_get_work_week_span_days (model))
 			e_cal_shell_content_change_view (cal_shell_content, E_CAL_VIEW_KIND_WORKWEEK, &sel_start, &sel_end, FALSE);
 		else
 			e_cal_shell_content_change_view (cal_shell_content, E_CAL_VIEW_KIND_DAY, &sel_start, &sel_end, FALSE);
@@ -542,7 +563,7 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendar *calendar,
 			set_kind = E_CAL_VIEW_KIND_DAY;
 		} else if (sel_start_wday == week_start_day &&
 			   cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WORKWEEK &&
-			   e_day_view_get_days_shown (E_DAY_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_WORKWEEK])) == 7) {
+			   cal_shell_content_get_work_week_span_days (model) == 7) {
 			set_kind = E_CAL_VIEW_KIND_WORKWEEK;
 		}
 
@@ -689,7 +710,7 @@ cal_shell_content_current_view_id_changed_cb (ECalShellContent *cal_shell_conten
 			}
 
 			sel_end = sel_start;
-			g_date_add_days (&sel_end, e_day_view_get_days_shown (E_DAY_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_WORKWEEK])) - 1);
+			g_date_add_days (&sel_end, cal_shell_content_get_work_week_span_days (model) - 1);
 			break;
 		case E_CAL_VIEW_KIND_WEEK:
 			sel_end = sel_start;
@@ -1168,113 +1189,14 @@ cal_shell_content_focus_search_results (EShellContent *shell_content)
 }
 
 static void
-update_adjustment (ECalShellContent *cal_shell_content,
-                   GtkAdjustment *adjustment,
-                   EWeekView *week_view,
-		   gboolean move_by_week)
-{
-	GDate start_date, end_date;
-	GDate first_day_shown;
-	ECalModel *model;
-	gint week_offset;
-	ICalTime *start_tt = NULL;
-	ICalTimezone *timezone;
-	time_t lower;
-	guint32 old_first_day_julian, new_first_day_julian;
-	gdouble value;
-
-	e_week_view_get_first_day_shown (week_view, &first_day_shown);
-
-	/* If we don't have a valid date set yet, just return. */
-	if (!g_date_valid (&first_day_shown))
-		return;
-
-	value = gtk_adjustment_get_value (adjustment);
-
-	/* Determine the first date shown. */
-	start_date = week_view->base_date;
-	week_offset = floor (value + 0.5);
-
-	if (week_offset > 0)
-		g_date_add_days (&start_date, week_offset * 7);
-	else
-		g_date_subtract_days (&start_date, week_offset * (-7));
-
-	/* Convert the old & new first days shown to julian values. */
-	old_first_day_julian = g_date_get_julian (&first_day_shown);
-	new_first_day_julian = g_date_get_julian (&start_date);
-
-	/* If we are already showing the date, just return. */
-	if (old_first_day_julian == new_first_day_julian)
-		return;
-
-	/* Convert it to a time_t. */
-	start_tt = i_cal_time_new_null_time ();
-	i_cal_time_set_date (start_tt,
-		g_date_get_year (&start_date),
-		g_date_get_month (&start_date),
-		g_date_get_day (&start_date));
-
-	model = e_cal_base_shell_content_get_model (E_CAL_BASE_SHELL_CONTENT (cal_shell_content));
-	timezone = e_cal_model_get_timezone (model);
-	lower = i_cal_time_as_timet_with_zone (start_tt, timezone);
-	g_clear_object (&start_tt);
-
-	end_date = start_date;
-	if (move_by_week) {
-		g_date_add_days (&end_date, 7 - 1);
-	} else {
-		g_date_add_days (&end_date, 7 * e_week_view_get_weeks_shown (week_view) - 1);
-	}
-
-	e_week_view_set_update_base_date (week_view, FALSE);
-	e_cal_shell_content_change_view (cal_shell_content, cal_shell_content->priv->current_view, &start_date, &end_date, FALSE);
-	e_calendar_view_set_selected_time_range (E_CALENDAR_VIEW (week_view), lower, lower);
-	e_week_view_set_update_base_date (week_view, TRUE);
-}
-
-static void
-week_view_adjustment_changed_cb (GtkAdjustment *adjustment,
-				 ECalShellContent *cal_shell_content)
-{
-	ECalendarView *view;
-
-	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
-
-	view = cal_shell_content->priv->views[E_CAL_VIEW_KIND_WEEK];
-	update_adjustment (cal_shell_content, adjustment, E_WEEK_VIEW (view), TRUE);
-}
-
-static void
-month_view_adjustment_changed_cb (GtkAdjustment *adjustment,
-				  ECalShellContent *cal_shell_content)
-{
-	ECalendarView *view;
-
-	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
-
-	view = cal_shell_content->priv->views[E_CAL_VIEW_KIND_MONTH];
-	update_adjustment (cal_shell_content, adjustment, E_WEEK_VIEW (view), FALSE);
-}
-
-static void
 cal_shell_content_notify_work_day_cb (ECalModel *model,
 				      GParamSpec *param,
 				      ECalShellContent *cal_shell_content)
 {
-	GDateWeekday work_day_first, work_day_last;
-
 	g_return_if_fail (E_IS_CAL_MODEL (model));
 	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
 
 	if (cal_shell_content->priv->current_view != E_CAL_VIEW_KIND_WORKWEEK)
-		return;
-
-	work_day_first = e_cal_model_get_work_day_first (model);
-	work_day_last = e_cal_model_get_work_day_last (model);
-
-	if (work_day_first == g_date_get_weekday (&cal_shell_content->priv->view_start) &&
-	    work_day_last == g_date_get_weekday (&cal_shell_content->priv->view_end))
 		return;
 
 	cal_shell_content->priv->previous_selected_start_time = -1;
@@ -1314,6 +1236,54 @@ cal_shell_content_move_view_range_cb (ECalendarView *cal_view,
 		return;
 
 	e_cal_shell_content_move_view_range (cal_shell_content, move_type, (time_t) exact_date);
+}
+
+static void
+cal_shell_content_visible_time_range_changed_cb (ECalendarView *cal_view,
+						 ECalShellContent *cal_shell_content)
+{
+	EShellSidebar *shell_sidebar;
+	EShellView *shell_view;
+	ECalendar *calendar;
+	ECalModel *model;
+	ICalTimezone *zone;
+	time_t range_start, range_end;
+	GDate start_date, end_date;
+
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
+
+	if (!cal_view->in_focus)
+		return;
+
+	if (!e_calendar_view_get_visible_time_range (cal_view, &range_start, &range_end))
+		return;
+
+	model = e_calendar_view_get_model (cal_view);
+	zone = e_cal_model_get_timezone (model);
+
+	shell_view = e_shell_content_get_shell_view (E_SHELL_CONTENT (cal_shell_content));
+	shell_sidebar = e_shell_view_get_shell_sidebar (shell_view);
+	g_return_if_fail (E_IS_CAL_BASE_SHELL_SIDEBAR (shell_sidebar));
+
+	calendar = e_cal_base_shell_sidebar_get_date_navigator (E_CAL_BASE_SHELL_SIDEBAR (shell_sidebar));
+	g_return_if_fail (E_IS_CALENDAR (calendar));
+
+	time_to_gdate_with_zone (&start_date, range_start, zone);
+	time_to_gdate_with_zone (&end_date, range_end - 1, zone);
+
+	cal_shell_content->priv->view_start = start_date;
+	cal_shell_content->priv->view_end = end_date;
+
+	e_cal_model_set_time_range (model, range_start, range_end - 1);
+
+	g_signal_handler_block (calendar, cal_shell_content->priv->datepicker_range_moved_id);
+	g_signal_handler_block (calendar, cal_shell_content->priv->datepicker_selection_changed_id);
+
+	e_calendar_set_selection (calendar, &start_date, &end_date);
+
+	g_signal_handler_unblock (calendar, cal_shell_content->priv->datepicker_range_moved_id);
+	g_signal_handler_unblock (calendar, cal_shell_content->priv->datepicker_selection_changed_id);
 }
 
 static void
@@ -1635,7 +1605,6 @@ e_cal_shell_content_create_calendar_views (ECalShellContent *cal_shell_content)
 	EShellView *shell_view;
 	ECalModel *model;
 	ECalendarView *calendar_view;
-	GtkAdjustment *adjustment;
 	GSettings *settings;
 	time_t today;
 	gint ii;
@@ -1654,8 +1623,8 @@ e_cal_shell_content_create_calendar_views (ECalShellContent *cal_shell_content)
 
 	/* Work Week View */
 	calendar_view = e_day_view_new (model);
-	e_day_view_set_work_week_view (E_DAY_VIEW (calendar_view), TRUE);
-	e_day_view_set_days_shown (E_DAY_VIEW (calendar_view), 5);
+	e_day_view_set_skip_non_working_days (E_DAY_VIEW (calendar_view), TRUE);
+	e_day_view_set_days_shown (E_DAY_VIEW (calendar_view), cal_shell_content_count_work_days (model));
 	cal_shell_content->priv->views[E_CAL_VIEW_KIND_WORKWEEK] = calendar_view;
 	g_object_ref_sink (calendar_view);
 
@@ -1664,24 +1633,10 @@ e_cal_shell_content_create_calendar_views (ECalShellContent *cal_shell_content)
 	cal_shell_content->priv->views[E_CAL_VIEW_KIND_WEEK] = calendar_view;
 	g_object_ref_sink (calendar_view);
 
-	adjustment = gtk_range_get_adjustment (
-		GTK_RANGE (E_WEEK_VIEW (calendar_view)->vscrollbar));
-	g_signal_connect (
-		adjustment, "value-changed",
-		G_CALLBACK (week_view_adjustment_changed_cb), cal_shell_content);
-
 	/* Month View */
 	calendar_view = e_month_view_new (model);
-	e_week_view_set_multi_week_view (E_WEEK_VIEW (calendar_view), TRUE);
-	e_week_view_set_weeks_shown (E_WEEK_VIEW (calendar_view), 6);
 	cal_shell_content->priv->views[E_CAL_VIEW_KIND_MONTH] = calendar_view;
 	g_object_ref_sink (calendar_view);
-
-	adjustment = gtk_range_get_adjustment (
-		GTK_RANGE (E_WEEK_VIEW (calendar_view)->vscrollbar));
-	g_signal_connect (
-		adjustment, "value-changed",
-		G_CALLBACK (month_view_adjustment_changed_cb), cal_shell_content);
 
 	/* Year View */
 	calendar_view = e_year_view_new (model);
@@ -1710,6 +1665,10 @@ e_cal_shell_content_create_calendar_views (ECalShellContent *cal_shell_content)
 		g_signal_connect (
 			calendar_view, "move-view-range",
 			G_CALLBACK (cal_shell_content_move_view_range_cb), cal_shell_content);
+
+		g_signal_connect (
+			calendar_view, "visible-time-range-changed",
+			G_CALLBACK (cal_shell_content_visible_time_range_changed_cb), cal_shell_content);
 
 		gtk_notebook_append_page (
 			GTK_NOTEBOOK (cal_shell_content->priv->calendar_notebook),

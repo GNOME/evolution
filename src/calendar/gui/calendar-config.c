@@ -431,10 +431,15 @@ calendar_config_select_day_second_zone (GtkWidget *parent)
 		const gchar *location = NULL;
 
 		zone = e_timezone_dialog_get_timezone (tzdlg);
-		if (zone == i_cal_timezone_get_utc_timezone ()) {
-			location = "UTC";
-		} else if (zone) {
+		if (zone) {
 			location = i_cal_timezone_get_location (zone);
+
+			if (!location || !*location) {
+				const gchar *tzid = i_cal_timezone_get_tzid (zone);
+
+				if (tzid && g_ascii_strcasecmp (tzid, "UTC") == 0)
+					location = "UTC";
+			}
 		}
 
 		calendar_config_set_day_second_zone (location);

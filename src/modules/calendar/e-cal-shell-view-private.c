@@ -52,7 +52,7 @@ cal_shell_view_get_current_time (ECalendar *calendar,
 	return tm;
 }
 
-static void
+static GtkWidget *
 cal_shell_view_popup_event_cb (EShellView *shell_view,
                                GdkEvent *button_event)
 {
@@ -73,7 +73,7 @@ cal_shell_view_popup_event_cb (EShellView *shell_view,
 	else
 		widget_path = "calendar-event-popup";
 
-	e_cal_base_shell_view_show_popup_menu (shell_view, widget_path, button_event, NULL);
+	return e_cal_base_shell_view_show_popup_menu (shell_view, widget_path, button_event, NULL);
 }
 
 static gboolean

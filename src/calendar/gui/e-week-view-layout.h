@@ -7,9 +7,34 @@
 #ifndef _E_WEEK_VIEW_LAYOUT_H_
 #define _E_WEEK_VIEW_LAYOUT_H_
 
-#include "e-week-view.h"
+#include <gtk/gtk.h>
+
+#include "e-calendar-view.h"
 
 G_BEGIN_DECLS
+
+#define E_WEEK_VIEW_MAX_WEEKS 6
+#define E_WEEK_VIEW_MAX_ROWS_PER_CELL 127
+
+typedef struct _EWeekViewEventSpan EWeekViewEventSpan;
+struct _EWeekViewEventSpan {
+	guint start_day : 6;
+	guint num_days : 3;
+	guint row : 7;
+	GnomeCanvasItem *background_item;
+	GnomeCanvasItem *text_item;
+};
+
+typedef struct _EWeekViewEvent EWeekViewEvent;
+struct _EWeekViewEvent {
+	E_CALENDAR_VIEW_EVENT_FIELDS
+
+	gint spans_index;
+	guint8 num_spans;
+};
+
+gint		e_week_view_event_sort_func	(gconstpointer arg1,
+						 gconstpointer arg2);
 
 /* I've split these functions away from EWeekView so we can use them for
  * printing. */

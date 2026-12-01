@@ -99,6 +99,7 @@ set(SOURCES
 	e-dialog-utils.c
 	e-dialog-widgets.c
 	e-ellipsized-combo-box-text.c
+	e-ellipsized-label.c
 	e-emoticon-chooser-menu.c
 	e-emoticon-chooser.c
 	e-emoticon.c
@@ -321,6 +322,7 @@ set(HEADERS
 	e-dialog-utils.h
 	e-dialog-widgets.h
 	e-ellipsized-combo-box-text.h
+	e-ellipsized-label.h
 	e-emoticon-chooser-menu.h
 	e-emoticon-chooser.h
 	e-emoticon.h

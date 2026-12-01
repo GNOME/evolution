@@ -47,6 +47,16 @@ struct _ECalendarViewPrivate {
 
 	gboolean allow_direct_summary_edit;
 	gboolean allow_event_dnd;
+	gboolean show_icons;
+	gboolean with_transparency;
+
+	gchar *today_background_color;
+
+	ECalendarViewThemeColors theme_colors;
+	gboolean theme_colors_valid;
+
+	guint pending_edit_source_id;
+	ECalComponentWidget *pending_edit_widget;
 };
 
 enum {
@@ -56,6 +66,9 @@ enum {
 	PROP_IS_EDITING,
 	PROP_ALLOW_DIRECT_SUMMARY_EDIT,
 	PROP_ALLOW_EVENT_DND,
+	PROP_SHOW_ICONS,
+	PROP_WITH_TRANSPARENCY,
+	PROP_TODAY_BACKGROUND_COLOR,
 	N_PROPS,
 
 	PROP_COPY_TARGET_LIST,
@@ -70,6 +83,7 @@ enum {
 	POPUP_EVENT,
 	SELECTION_CHANGED,
 	SELECTED_TIME_CHANGED,
+	VISIBLE_TIME_RANGE_CHANGED,
 	TIMEZONE_CHANGED,
 	EVENT_CHANGED,
 	EVENT_ADDED,
@@ -87,17 +101,44 @@ G_DEFINE_ABSTRACT_TYPE_WITH_CODE (ECalendarView, e_calendar_view, GTK_TYPE_GRID,
 	G_IMPLEMENT_INTERFACE (E_TYPE_EXTENSIBLE, NULL)
 	G_IMPLEMENT_INTERFACE (E_TYPE_SELECTABLE, calendar_view_selectable_init));
 
-ECalendarViewSelectionData *
-e_calendar_view_selection_data_new (ECalClient *client,
-				    ICalComponent *icalcomp)
+static ECalendarViewSelectionData *
+selection_data_new_take (ECalClient *client,
+			 ICalComponent *icalcomp,
+			 gchar *uid,
+			 gchar *rid)
 {
 	ECalendarViewSelectionData *sel_data;
 
 	sel_data = g_slice_new0 (ECalendarViewSelectionData);
 	sel_data->client = g_object_ref (client);
-	sel_data->icalcomp = g_object_ref (icalcomp);
+	sel_data->icalcomp = icalcomp ? g_object_ref (icalcomp) : NULL;
+	sel_data->uid = uid;
+	sel_data->rid = rid;
 
 	return sel_data;
+}
+
+ECalendarViewSelectionData *
+e_calendar_view_selection_data_new (ECalClient *client,
+				    ICalComponent *icalcomp)
+{
+	g_return_val_if_fail (E_IS_CAL_CLIENT (client), NULL);
+	g_return_val_if_fail (icalcomp != NULL, NULL);
+
+	return selection_data_new_take (client, icalcomp,
+		g_strdup (i_cal_component_get_uid (icalcomp)),
+		e_cal_util_component_get_recurid_as_string (icalcomp));
+}
+
+ECalendarViewSelectionData *
+e_calendar_view_selection_data_new_full (ECalClient *client,
+					 ICalComponent *icalcomp,
+					 const gchar *uid,
+					 const gchar *rid)
+{
+	g_return_val_if_fail (E_IS_CAL_CLIENT (client), NULL);
+
+	return selection_data_new_take (client, icalcomp, g_strdup (uid), g_strdup (rid));
 }
 
 void
@@ -108,8 +149,41 @@ e_calendar_view_selection_data_free (gpointer ptr)
 	if (sel_data) {
 		g_clear_object (&sel_data->client);
 		g_clear_object (&sel_data->icalcomp);
+		g_free (sel_data->uid);
+		g_free (sel_data->rid);
 		g_slice_free (ECalendarViewSelectionData, sel_data);
 	}
+}
+
+guint
+e_calendar_view_selection_data_hash (gconstpointer ptr)
+{
+	const ECalendarViewSelectionData *sel_data = ptr;
+
+	if (!sel_data)
+		return 0;
+
+	return g_direct_hash (sel_data->client) ^
+		(sel_data->uid ? g_str_hash (sel_data->uid) : 0) ^
+		((sel_data->rid && *sel_data->rid) ? g_str_hash (sel_data->rid) : 0);
+}
+
+gboolean
+e_calendar_view_selection_data_equal (gconstpointer ptr1,
+				      gconstpointer ptr2)
+{
+	const ECalendarViewSelectionData *sel_data1 = ptr1;
+	const ECalendarViewSelectionData *sel_data2 = ptr2;
+
+	if (sel_data1 == sel_data2)
+		return TRUE;
+
+	if (!sel_data1 || !sel_data2)
+		return FALSE;
+
+	return sel_data1->client == sel_data2->client &&
+		e_util_strcmp0 (sel_data1->uid, sel_data2->uid) == 0 &&
+		e_util_strcmp0 (sel_data1->rid, sel_data2->rid) == 0;
 }
 
 static void
@@ -182,6 +256,24 @@ calendar_view_set_property (GObject *object,
 				E_CALENDAR_VIEW (object),
 				g_value_get_boolean (value));
 			return;
+
+		case PROP_SHOW_ICONS:
+			e_calendar_view_set_show_icons (
+				E_CALENDAR_VIEW (object),
+				g_value_get_boolean (value));
+			return;
+
+		case PROP_WITH_TRANSPARENCY:
+			e_calendar_view_set_with_transparency (
+				E_CALENDAR_VIEW (object),
+				g_value_get_boolean (value));
+			return;
+
+		case PROP_TODAY_BACKGROUND_COLOR:
+			e_calendar_view_set_today_background_color (
+				E_CALENDAR_VIEW (object),
+				g_value_get_string (value));
+			return;
 	}
 
 	G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
@@ -229,6 +321,18 @@ calendar_view_get_property (GObject *object,
 		case PROP_ALLOW_EVENT_DND:
 			g_value_set_boolean (value, e_calendar_view_get_allow_event_dnd (E_CALENDAR_VIEW (object)));
 			return;
+
+		case PROP_SHOW_ICONS:
+			g_value_set_boolean (value, e_calendar_view_get_show_icons (E_CALENDAR_VIEW (object)));
+			return;
+
+		case PROP_WITH_TRANSPARENCY:
+			g_value_set_boolean (value, e_calendar_view_get_with_transparency (E_CALENDAR_VIEW (object)));
+			return;
+
+		case PROP_TODAY_BACKGROUND_COLOR:
+			g_value_set_string (value, e_calendar_view_get_today_background_color (E_CALENDAR_VIEW (object)));
+			return;
 	}
 
 	G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
@@ -239,6 +343,8 @@ calendar_view_dispose (GObject *object)
 {
 	ECalendarView *self = E_CALENDAR_VIEW (object);
 
+	e_calendar_view_cancel_pending_editing (self);
+
 	if (self->priv->model != NULL) {
 		g_signal_handlers_disconnect_matched (
 			self->priv->model, G_SIGNAL_MATCH_DATA,
@@ -248,6 +354,7 @@ calendar_view_dispose (GObject *object)
 
 	g_clear_pointer (&self->priv->copy_target_list, gtk_target_list_unref);
 	g_clear_pointer (&self->priv->paste_target_list, gtk_target_list_unref);
+	g_clear_pointer (&self->priv->today_background_color, g_free);
 
 	if (self->priv->selected_cut_list) {
 		g_slist_free_full (self->priv->selected_cut_list, e_calendar_view_selection_data_free);
@@ -268,6 +375,16 @@ calendar_view_constructed (GObject *object)
 	 * the GType accurately.  See GInstanceInitFunc documentation
 	 * for details of the problem. */
 	e_extensible_load_extensions (E_EXTENSIBLE (object));
+}
+
+static void
+calendar_view_style_updated (GtkWidget *widget)
+{
+	ECalendarView *self = E_CALENDAR_VIEW (widget);
+
+	GTK_WIDGET_CLASS (e_calendar_view_parent_class)->style_updated (widget);
+
+	self->priv->theme_colors_valid = FALSE;
 }
 
 static void
@@ -338,6 +455,12 @@ calendar_view_update_actions (ESelectable *selectable,
 	action = e_focus_tracker_get_delete_selection_action (focus_tracker);
 	sensitive = (n_selected > 0) && sources_are_editable && !recurring && !is_editing;
 	tooltip = _("Delete selected events");
+	e_ui_action_set_sensitive (action, sensitive);
+	e_ui_action_set_tooltip (action, tooltip);
+
+	action = e_focus_tracker_get_select_all_action (focus_tracker);
+	sensitive = !is_editing;
+	tooltip = _("Select all events");
 	e_ui_action_set_sensitive (action, sensitive);
 	e_ui_action_set_tooltip (action, tooltip);
 }
@@ -1143,6 +1266,7 @@ e_calendar_view_class_init (ECalendarViewClass *class)
 
 	class->selection_changed = NULL;
 	class->selected_time_changed = NULL;
+	class->visible_time_range_changed = NULL;
 	class->event_changed = NULL;
 	class->event_added = NULL;
 
@@ -1206,6 +1330,25 @@ e_calendar_view_class_init (ECalendarViewClass *class)
 			TRUE,
 			G_PARAM_READWRITE | G_PARAM_CONSTRUCT | G_PARAM_STATIC_STRINGS);
 
+	properties[PROP_SHOW_ICONS] =
+		g_param_spec_boolean (
+			"show-icons", NULL, NULL,
+			FALSE,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+	properties[PROP_WITH_TRANSPARENCY] =
+		g_param_spec_boolean (
+			"with-transparency", NULL, NULL,
+			TRUE,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+	properties[PROP_TODAY_BACKGROUND_COLOR] =
+		g_param_spec_string (
+			"today-background-color", NULL, NULL,
+			NULL,
+			G_PARAM_READWRITE |
+			G_PARAM_STATIC_STRINGS);
+
 	g_object_class_install_properties (object_class, N_PROPS, properties);
 
 	signals[POPUP_EVENT] = g_signal_new (
@@ -1214,8 +1357,8 @@ e_calendar_view_class_init (ECalendarViewClass *class)
 		G_SIGNAL_RUN_FIRST,
 		G_STRUCT_OFFSET (ECalendarViewClass, popup_event),
 		NULL, NULL,
-		g_cclosure_marshal_VOID__BOXED,
-		G_TYPE_NONE, 1,
+		NULL,
+		GTK_TYPE_WIDGET, 1,
 		GDK_TYPE_EVENT | G_SIGNAL_TYPE_STATIC_SCOPE);
 
 	signals[SELECTION_CHANGED] = g_signal_new (
@@ -1232,6 +1375,15 @@ e_calendar_view_class_init (ECalendarViewClass *class)
 		G_TYPE_FROM_CLASS (class),
 		G_SIGNAL_RUN_LAST,
 		G_STRUCT_OFFSET (ECalendarViewClass, selected_time_changed),
+		NULL, NULL,
+		g_cclosure_marshal_VOID__VOID,
+		G_TYPE_NONE, 0);
+
+	signals[VISIBLE_TIME_RANGE_CHANGED] = g_signal_new (
+		"visible-time-range-changed",
+		G_TYPE_FROM_CLASS (class),
+		G_SIGNAL_RUN_LAST,
+		G_STRUCT_OFFSET (ECalendarViewClass, visible_time_range_changed),
 		NULL, NULL,
 		g_cclosure_marshal_VOID__VOID,
 		G_TYPE_NONE, 0);
@@ -1282,7 +1434,7 @@ e_calendar_view_class_init (ECalendarViewClass *class)
 		G_SIGNAL_RUN_LAST,
 		G_STRUCT_OFFSET (ECalendarViewClass, move_view_range),
 		NULL, NULL,
-		NULL, /* default marshal */
+		NULL,
 		G_TYPE_NONE, 2, G_TYPE_INT, G_TYPE_INT64);
 
 	/* Key bindings */
@@ -1294,6 +1446,7 @@ e_calendar_view_class_init (ECalendarViewClass *class)
 
 	/* init the accessibility support for e_day_view */
 	widget_class = GTK_WIDGET_CLASS (class);
+	widget_class->style_updated = calendar_view_style_updated;
 	gtk_widget_class_set_accessible_type (widget_class, EA_TYPE_CAL_VIEW);
 }
 
@@ -1316,6 +1469,18 @@ e_calendar_view_init (ECalendarView *calendar_view)
 	calendar_view->priv->paste_target_list = target_list;
 
 	calendar_view->priv->allow_event_dnd = TRUE;
+	calendar_view->priv->with_transparency = TRUE;
+}
+
+static void
+calendar_view_selectable_select_all (ESelectable *selectable)
+{
+	ECalendarViewClass *cal_view_class;
+
+	cal_view_class = E_CALENDAR_VIEW_GET_CLASS (selectable);
+
+	if (cal_view_class->select_all)
+		cal_view_class->select_all (E_CALENDAR_VIEW (selectable));
 }
 
 static void
@@ -1326,16 +1491,20 @@ calendar_view_selectable_init (ESelectableInterface *iface)
 	iface->copy_clipboard = calendar_view_copy_clipboard;
 	iface->paste_clipboard = calendar_view_paste_clipboard;
 	iface->delete_selection = calendar_view_delete_selection;
+	iface->select_all = calendar_view_selectable_select_all;
 }
 
-void
+GtkWidget *
 e_calendar_view_popup_event (ECalendarView *calendar_view,
                              GdkEvent *button_event)
 {
-	g_return_if_fail (E_IS_CALENDAR_VIEW (calendar_view));
-	g_return_if_fail (button_event != NULL);
+	GtkWidget *menu = NULL;
 
-	g_signal_emit (calendar_view, signals[POPUP_EVENT], 0, button_event);
+	g_return_val_if_fail (E_IS_CALENDAR_VIEW (calendar_view), NULL);
+
+	g_signal_emit (calendar_view, signals[POPUP_EVENT], 0, button_event, &menu);
+
+	return menu;
 }
 
 ECalModel *
@@ -1498,6 +1667,14 @@ e_calendar_view_precalc_visible_time_range (ECalendarView *cal_view,
 		return;
 
 	class->precalc_visible_time_range (cal_view, in_start_time, in_end_time, out_start_time, out_end_time);
+}
+
+void
+e_calendar_view_visible_time_range_changed (ECalendarView *cal_view)
+{
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+
+	g_signal_emit (cal_view, signals[VISIBLE_TIME_RANGE_CHANGED], 0);
 }
 
 void
@@ -1865,9 +2042,93 @@ draw_curved_rectangle (cairo_t *cr,
 	cairo_close_path (cr);
 }
 
+static gboolean
+e_calendar_view_scrollbar_button_press_cb (GtkWidget *widget,
+					   GdkEventButton *event)
+{
+	GtkAdjustment *adjustment;
+	gdouble value, page_size;
+	gint slider_start, slider_end;
+
+	if (event->button != GDK_BUTTON_PRIMARY ||
+	    (event->state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK | GDK_MOD1_MASK | GDK_SUPER_MASK)) != 0)
+		return GDK_EVENT_PROPAGATE;
+
+	gtk_range_get_slider_range (GTK_RANGE (widget), &slider_start, &slider_end);
+
+	if (event->y >= slider_start && event->y <= slider_end)
+		return GDK_EVENT_PROPAGATE;
+
+	if (!gtk_widget_has_focus (widget))
+		gtk_widget_grab_focus (widget);
+
+	adjustment = gtk_range_get_adjustment (GTK_RANGE (widget));
+	page_size = gtk_adjustment_get_page_size (adjustment);
+	value = gtk_adjustment_get_value (adjustment);
+
+	if (event->y < slider_start)
+		value -= page_size;
+	else
+		value += page_size;
+
+	gtk_adjustment_set_value (adjustment, value);
+
+	return GDK_EVENT_STOP;
+}
+
+/**
+ * e_calendar_view_setup_scrollbar_paging:
+ * @scrollbar: a #GtkScrollbar
+ *
+ * Makes @scrollbar move by the currently visible page when its trough
+ * is clicked, instead of jumping to the clicked position. The latter is
+ * the default behaviour when the "gtk-primary-button-warps-slider" setting
+ * is enabled, which cannot be overridden per widget.
+ *
+ * Since: 3.64
+ **/
+void
+e_calendar_view_setup_scrollbar_paging (GtkScrollbar *scrollbar)
+{
+	g_return_if_fail (GTK_IS_SCROLLBAR (scrollbar));
+
+	g_signal_connect (scrollbar, "button-press-event",
+		G_CALLBACK (e_calendar_view_scrollbar_button_press_cb), NULL);
+}
+
+/**
+ * e_calendar_view_scrollbar_needs_recenter:
+ * @scrollbar: a #GtkScrollbar
+ *
+ * Checks whether the slider of @scrollbar got near either of the range
+ * limits, in which case it should be moved back to the middle of the range.
+ *
+ * Returns: %TRUE when the slider should be recentered, %FALSE otherwise
+ *
+ * Since: 3.64
+ **/
+gboolean
+e_calendar_view_scrollbar_needs_recenter (GtkScrollbar *scrollbar)
+{
+	GtkAdjustment *adjustment;
+	gdouble lower, upper, page_size, value, threshold;
+
+	g_return_val_if_fail (GTK_IS_SCROLLBAR (scrollbar), FALSE);
+
+	adjustment = gtk_range_get_adjustment (GTK_RANGE (scrollbar));
+	lower = gtk_adjustment_get_lower (adjustment);
+	upper = gtk_adjustment_get_upper (adjustment);
+	page_size = gtk_adjustment_get_page_size (adjustment);
+	value = gtk_adjustment_get_value (adjustment);
+	threshold = (upper - lower - page_size) / 20.0;
+
+	return value - lower <= threshold ||
+		upper - page_size - value <= threshold;
+}
+
 /* returns either light or dark yellow, based on the base_background,
  * which is the default background color */
-GdkRGBA
+static GdkRGBA
 get_today_background (const GdkRGBA base_background)
 {
 	GdkRGBA res = base_background;
@@ -1887,6 +2148,86 @@ get_today_background (const GdkRGBA base_background)
 	}
 
 	return res;
+}
+
+const gchar *
+e_calendar_view_get_today_background_color (ECalendarView *cal_view)
+{
+	g_return_val_if_fail (E_IS_CALENDAR_VIEW (cal_view), NULL);
+
+	return cal_view->priv->today_background_color;
+}
+
+void
+e_calendar_view_set_today_background_color (ECalendarView *cal_view,
+					    const gchar *color)
+{
+	GdkRGBA rgba;
+
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+
+	if (g_strcmp0 (color, cal_view->priv->today_background_color) == 0)
+		return;
+
+	if (color && gdk_rgba_parse (&rgba, color)) {
+		g_free (cal_view->priv->today_background_color);
+		cal_view->priv->today_background_color = g_strdup (color);
+	} else if (cal_view->priv->today_background_color) {
+		g_free (cal_view->priv->today_background_color);
+		cal_view->priv->today_background_color = NULL;
+	} else {
+		return;
+	}
+
+	cal_view->priv->theme_colors_valid = FALSE;
+
+	gtk_widget_queue_draw (GTK_WIDGET (cal_view));
+
+	g_object_notify_by_pspec (G_OBJECT (cal_view), properties[PROP_TODAY_BACKGROUND_COLOR]);
+}
+
+/**
+ * e_calendar_view_get_theme_colors:
+ * @cal_view: an #ECalendarView
+ * @out_colors: an #ECalendarViewThemeColors to fill
+ *
+ * Fetches the theme colors commonly needed by the #ECalendarView
+ * descendants, so none of them has to query the current theme colors
+ * on its own.
+ *
+ * Since: 3.64
+ **/
+void
+e_calendar_view_get_theme_colors (ECalendarView *cal_view,
+				  ECalendarViewThemeColors *out_colors)
+{
+	ECalendarViewThemeColors *theme_colors;
+	GtkWidget *widget;
+
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+	g_return_if_fail (out_colors != NULL);
+
+	theme_colors = &cal_view->priv->theme_colors;
+
+	if (!cal_view->priv->theme_colors_valid) {
+		widget = GTK_WIDGET (cal_view);
+
+		e_utils_get_theme_color (widget, "theme_base_color", E_UTILS_DEFAULT_THEME_BASE_COLOR, &theme_colors->base);
+		e_utils_get_theme_color (widget, "theme_bg_color", E_UTILS_DEFAULT_THEME_BG_COLOR, &theme_colors->background);
+		e_utils_get_theme_color (widget, "theme_selected_bg_color", E_UTILS_DEFAULT_THEME_SELECTED_BG_COLOR, &theme_colors->selected);
+		e_utils_get_theme_color (widget, "theme_unfocused_selected_bg_color,theme_selected_bg_color", E_UTILS_DEFAULT_THEME_UNFOCUSED_SELECTED_BG_COLOR, &theme_colors->selected_unfocused);
+
+		e_utils_shade_color (&theme_colors->background, &theme_colors->dark, E_UTILS_DARKNESS_MULT);
+		e_utils_shade_color (&theme_colors->background, &theme_colors->light, E_UTILS_LIGHTNESS_MULT);
+
+		if (!cal_view->priv->today_background_color ||
+		    !gdk_rgba_parse (&theme_colors->today, cal_view->priv->today_background_color))
+			theme_colors->today = get_today_background (theme_colors->base);
+
+		cal_view->priv->theme_colors_valid = TRUE;
+	}
+
+	*out_colors = *theme_colors;
 }
 
 gboolean
@@ -2002,6 +2343,329 @@ e_calendar_view_set_allow_direct_summary_edit (ECalendarView *cal_view,
 	g_object_notify_by_pspec (G_OBJECT (cal_view), properties[PROP_ALLOW_DIRECT_SUMMARY_EDIT]);
 }
 
+void
+e_calendar_view_cancel_pending_editing (ECalendarView *cal_view)
+{
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+
+	if (cal_view->priv->pending_edit_source_id) {
+		g_source_remove (cal_view->priv->pending_edit_source_id);
+		cal_view->priv->pending_edit_source_id = 0;
+	}
+
+	if (cal_view->priv->pending_edit_widget) {
+		g_object_remove_weak_pointer (G_OBJECT (cal_view->priv->pending_edit_widget), (gpointer *) &cal_view->priv->pending_edit_widget);
+		cal_view->priv->pending_edit_widget = NULL;
+	}
+}
+
+static gboolean
+calendar_view_begin_editing_timeout_cb (gpointer user_data)
+{
+	ECalendarView *self = user_data;
+	ECalComponentWidget *comp_widget = self->priv->pending_edit_widget;
+
+	self->priv->pending_edit_source_id = 0;
+
+	if (comp_widget) {
+		g_object_remove_weak_pointer (G_OBJECT (comp_widget), (gpointer *) &self->priv->pending_edit_widget);
+		self->priv->pending_edit_widget = NULL;
+
+		if (gtk_widget_has_focus (GTK_WIDGET (comp_widget)))
+			e_cal_component_widget_begin_editing (comp_widget);
+	}
+
+	return G_SOURCE_REMOVE;
+}
+
+gboolean
+e_calendar_view_is_edit_candidate (ECalendarView *cal_view,
+				   ECalComponentWidget *comp_widget,
+				   GdkEventButton *event)
+{
+	g_return_val_if_fail (E_IS_CALENDAR_VIEW (cal_view), FALSE);
+	g_return_val_if_fail (E_IS_CAL_COMPONENT_WIDGET (comp_widget), FALSE);
+
+	if (event->type != GDK_BUTTON_PRESS)
+		return FALSE;
+
+	if ((event->state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK)) != 0)
+		return FALSE;
+
+	if (!gtk_widget_has_focus (GTK_WIDGET (comp_widget)))
+		return FALSE;
+
+	if (!e_cal_component_widget_get_editable (comp_widget) ||
+	    e_cal_component_widget_get_saving (comp_widget))
+		return FALSE;
+
+	return TRUE;
+}
+
+void
+e_calendar_view_arm_begin_editing (ECalendarView *cal_view,
+				   ECalComponentWidget *comp_widget)
+{
+	guint double_click_time = 0;
+
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+	g_return_if_fail (E_IS_CAL_COMPONENT_WIDGET (comp_widget));
+
+	if (!gtk_widget_has_focus (GTK_WIDGET (comp_widget)))
+		return;
+
+	if (!e_cal_component_widget_get_editable (comp_widget) ||
+	    e_cal_component_widget_get_saving (comp_widget))
+		return;
+
+	e_calendar_view_cancel_pending_editing (cal_view);
+
+	g_object_get (gtk_widget_get_settings (GTK_WIDGET (cal_view)), "gtk-double-click-time", &double_click_time, NULL);
+
+	cal_view->priv->pending_edit_widget = comp_widget;
+	g_object_add_weak_pointer (G_OBJECT (comp_widget), (gpointer *) &cal_view->priv->pending_edit_widget);
+	cal_view->priv->pending_edit_source_id = g_timeout_add (double_click_time, calendar_view_begin_editing_timeout_cb, cal_view);
+}
+
+void
+e_calendar_view_commit_summary_edit (ECalendarView *cal_view,
+				     ECalClient *client,
+				     ECalComponent *comp,
+				     const gchar *new_summary)
+{
+	ICalComponent *icomp;
+	ICalProperty *prop;
+	ECalObjModType mod = E_CAL_OBJ_MOD_ALL;
+	GtkWidget *toplevel;
+
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+
+	icomp = e_cal_component_get_icalcomponent (comp);
+
+	toplevel = gtk_widget_get_toplevel (GTK_WIDGET (cal_view));
+	if (!GTK_IS_WINDOW (toplevel))
+		toplevel = NULL;
+
+	if (!e_cal_dialogs_recur_icalcomp (client, icomp, &mod, GTK_WINDOW (toplevel), FALSE))
+		return;
+
+	prop = i_cal_component_get_first_property (icomp, I_CAL_SUMMARY_PROPERTY);
+	if (prop) {
+		i_cal_property_set_summary (prop, new_summary);
+		g_object_unref (prop);
+	} else {
+		prop = i_cal_property_new_summary (new_summary);
+		i_cal_component_take_property (icomp, prop);
+	}
+
+	e_cal_ops_modify_component (e_cal_model_get_data_model (e_calendar_view_get_model (cal_view)),
+		client, icomp, mod, E_CAL_OPS_SEND_FLAG_DONT_SEND);
+
+	e_cal_component_widget_set_saving_for_component (GTK_WIDGET (cal_view), client, comp, TRUE);
+}
+
+static struct {
+	ECalendarView *source_view;
+	GPtrArray *events;
+	time_t from_day_start;
+	gboolean allow_same_view;
+} dnd_session;
+
+static void
+e_calendar_view_dnd_session_clear (ECalendarView *source_view)
+{
+	if (!source_view || dnd_session.source_view != source_view)
+		return;
+
+	g_object_remove_weak_pointer (G_OBJECT (source_view), (gpointer *) &dnd_session.source_view);
+	dnd_session.source_view = NULL;
+	g_clear_pointer (&dnd_session.events, g_ptr_array_unref);
+	dnd_session.from_day_start = 0;
+	dnd_session.allow_same_view = FALSE;
+}
+
+/**
+ * e_calendar_view_dnd_session_begin:
+ * @source_view: an #ECalendarView starting the drag
+ * @events: (element-type ECalendarViewDndEvent): dragged events
+ * @from_day_start: start of the day the events were grabbed at
+ *
+ * Publishes the dragged events, so that other views, possibly
+ * in other windows, can accept the drop.
+ *
+ * Since: 3.64
+ **/
+void
+e_calendar_view_dnd_session_begin (ECalendarView *source_view,
+				   GPtrArray *events,
+				   time_t from_day_start)
+{
+	g_return_if_fail (E_IS_CALENDAR_VIEW (source_view));
+	g_return_if_fail (events != NULL);
+
+	e_calendar_view_dnd_session_clear (dnd_session.source_view);
+
+	dnd_session.source_view = source_view;
+	dnd_session.events = g_ptr_array_ref (events);
+	dnd_session.from_day_start = from_day_start;
+	dnd_session.allow_same_view = FALSE;
+
+	g_object_add_weak_pointer (G_OBJECT (source_view), (gpointer *) &dnd_session.source_view);
+}
+
+/**
+ * e_calendar_view_dnd_session_begin_from_popover:
+ * @source_view: an #ECalendarView owning the popover the drag starts in
+ * @events: (element-type ECalendarViewDndEvent): dragged events
+ * @from_day_start: start of the day the events were grabbed at
+ *
+ * Like e_calendar_view_dnd_session_begin(), but the drag does not originate
+ * in the view itself, thus the @source_view can accept the drop too.
+ *
+ * Since: 3.64
+ **/
+void
+e_calendar_view_dnd_session_begin_from_popover (ECalendarView *source_view,
+						GPtrArray *events,
+						time_t from_day_start)
+{
+	e_calendar_view_dnd_session_begin (source_view, events, from_day_start);
+
+	dnd_session.allow_same_view = TRUE;
+}
+
+/**
+ * e_calendar_view_dnd_session_end:
+ * @source_view: (nullable): an #ECalendarView
+ *
+ * Ends the session started by @source_view, if any.
+ *
+ * Since: 3.64
+ **/
+void
+e_calendar_view_dnd_session_end (ECalendarView *source_view)
+{
+	if (dnd_session.allow_same_view)
+		return;
+
+	e_calendar_view_dnd_session_clear (source_view);
+}
+
+/**
+ * e_calendar_view_dnd_session_end_from_popover:
+ * @source_view: (nullable): an #ECalendarView
+ *
+ * Ends the session started by e_calendar_view_dnd_session_begin_from_popover().
+ *
+ * Since: 3.64
+ **/
+void
+e_calendar_view_dnd_session_end_from_popover (ECalendarView *source_view)
+{
+	e_calendar_view_dnd_session_clear (source_view);
+}
+
+/**
+ * e_calendar_view_dnd_session_ref_foreign_events:
+ * @target_view: an #ECalendarView
+ * @out_from_day_start: (out): start of the day the events were grabbed at
+ *
+ * Returns: (transfer full) (nullable): the events being dragged from a view
+ *    other than @target_view, or %NULL when there is no such drag
+ *
+ * Since: 3.64
+ **/
+GPtrArray *
+e_calendar_view_dnd_session_ref_foreign_events (ECalendarView *target_view,
+						time_t *out_from_day_start)
+{
+	if (!dnd_session.source_view || !dnd_session.events ||
+	    (dnd_session.source_view == target_view && !dnd_session.allow_same_view))
+		return NULL;
+
+	*out_from_day_start = dnd_session.from_day_start;
+
+	return g_ptr_array_ref (dnd_session.events);
+}
+
+static void
+calendar_view_drag_data_received_cb (GtkWidget *widget,
+				     GdkDragContext *context,
+				     gint xx,
+				     gint yy,
+				     GtkSelectionData *selection_data,
+				     guint info,
+				     guint drag_time,
+				     ECalendarView *cal_view)
+{
+	ECalModel *model;
+	const gchar *ics;
+	gchar *data;
+
+	data = e_selection_data_get_calendar (selection_data);
+	if (!data)
+		return;
+
+	ics = g_strstr_len (data, -1, "BEGIN:VCALENDAR");
+	if (!ics)
+		ics = g_strstr_len (data, -1, "BEGIN:VEVENT");
+
+	if (ics) {
+		model = e_calendar_view_get_model (cal_view);
+
+		if (model)
+			e_cal_ops_paste_components (model, ics);
+	}
+
+	g_free (data);
+}
+
+/**
+ * e_calendar_view_add_calendar_drop_target:
+ * @cal_view: an #ECalendarView
+ * @widget: a #GtkWidget registered as a drag destination by @cal_view
+ *
+ * Makes @widget accept iCalendar data from other applications, pasting
+ * dropped components into the default source of the view's model.
+ *
+ * Since: 3.64
+ **/
+void
+e_calendar_view_add_calendar_drop_target (ECalendarView *cal_view,
+					  GtkWidget *widget)
+{
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+	g_return_if_fail (GTK_IS_WIDGET (widget));
+
+	e_drag_dest_add_calendar_targets (widget);
+
+	g_signal_connect (widget, "drag-data-received",
+		G_CALLBACK (calendar_view_drag_data_received_cb), cal_view);
+}
+
+/**
+ * e_calendar_view_drag_target_is_calendar:
+ * @widget: a #GtkWidget registered as a drag destination
+ * @context: a #GdkDragContext
+ *
+ * Returns: %TRUE when the drag offers iCalendar data accepted by @widget
+ *
+ * Since: 3.64
+ **/
+gboolean
+e_calendar_view_drag_target_is_calendar (GtkWidget *widget,
+					 GdkDragContext *context)
+{
+	GdkAtom target;
+
+	g_return_val_if_fail (GTK_IS_WIDGET (widget), FALSE);
+	g_return_val_if_fail (GDK_IS_DRAG_CONTEXT (context), FALSE);
+
+	target = gtk_drag_dest_find_target (widget, context, NULL);
+
+	return target != GDK_NONE && e_targets_include_calendar (&target, 1);
+}
+
 gboolean
 e_calendar_view_get_allow_event_dnd (ECalendarView *cal_view)
 {
@@ -2022,4 +2686,48 @@ e_calendar_view_set_allow_event_dnd (ECalendarView *cal_view,
 	cal_view->priv->allow_event_dnd = allow;
 
 	g_object_notify_by_pspec (G_OBJECT (cal_view), properties[PROP_ALLOW_EVENT_DND]);
+}
+
+gboolean
+e_calendar_view_get_show_icons (ECalendarView *cal_view)
+{
+	g_return_val_if_fail (E_IS_CALENDAR_VIEW (cal_view), FALSE);
+
+	return cal_view->priv->show_icons;
+}
+
+void
+e_calendar_view_set_show_icons (ECalendarView *cal_view,
+				gboolean show_icons)
+{
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+
+	if ((cal_view->priv->show_icons ? 1 : 0) == (show_icons ? 1 : 0))
+		return;
+
+	cal_view->priv->show_icons = show_icons != FALSE;
+
+	g_object_notify_by_pspec (G_OBJECT (cal_view), properties[PROP_SHOW_ICONS]);
+}
+
+gboolean
+e_calendar_view_get_with_transparency (ECalendarView *cal_view)
+{
+	g_return_val_if_fail (E_IS_CALENDAR_VIEW (cal_view), FALSE);
+
+	return cal_view->priv->with_transparency;
+}
+
+void
+e_calendar_view_set_with_transparency (ECalendarView *cal_view,
+				       gboolean with_transparency)
+{
+	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
+
+	if ((cal_view->priv->with_transparency ? 1 : 0) == (with_transparency ? 1 : 0))
+		return;
+
+	cal_view->priv->with_transparency = with_transparency != FALSE;
+
+	g_object_notify_by_pspec (G_OBJECT (cal_view), properties[PROP_WITH_TRANSPARENCY]);
 }

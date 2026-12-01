@@ -38,6 +38,9 @@ set(SOURCES
 	e-cal-table-list-base.c
 	e-cal-table-memos.c
 	e-cal-table-tasks.c
+	e-cal-time-column.c
+	e-cal-view-slider.c
+	e-cal-view-tween.c
 	e-calendar-view.c
 	e-comp-editor.c
 	e-comp-editor-event.c
@@ -53,10 +56,8 @@ set(SOURCES
 	e-comp-editor-task.c
 	e-date-time-list.c
 	e-day-view.c
+	e-day-view-all-day-area.c
 	e-day-view-layout.c
-	e-day-view-main-item.c
-	e-day-view-time-item.c
-	e-day-view-top-item.c
 	e-estimated-duration-entry.c
 	e-meeting-attendee.c
 	e-meeting-list-view.c
@@ -65,14 +66,15 @@ set(SOURCES
 	e-meeting-time-sel-item.c
 	e-meeting-utils.c
 	e-month-view.c
+	e-month-view-common.c
+	e-month-view-week-row.c
 	e-select-names-editable.c
 	e-select-names-renderer.c
 	e-to-do-pane.c
 	e-week-view.c
-	e-week-view-event-item.c
+	e-week-view-day-cell.c
+	e-week-view-day-popover.c
 	e-week-view-layout.c
-	e-week-view-main-item.c
-	e-week-view-titles-item.c
 	e-weekday-chooser.c
 	e-timezone-entry.c
 	e-year-view.c
@@ -81,15 +83,12 @@ set(SOURCES
 	tag-calendar.c
 	ea-calendar.c
 	ea-calendar-helpers.c
+	ea-cal-day-column.c
+	ea-day-view-all-day-area.c
+	ea-month-view-week-row.c
+	ea-week-view-day-cell.c
 	ea-cal-view.c
 	ea-cal-view-event.c
-	ea-day-view.c
-	ea-day-view-main-item.c
-	ea-day-view-cell.c
-	ea-week-view.c
-	ea-week-view-main-item.c
-	ea-week-view-cell.c
-	ea-jump-button.c
 )
 
 set(HEADERS
@@ -115,6 +114,9 @@ set(HEADERS
 	e-cal-table-list-base.h
 	e-cal-table-memos.h
 	e-cal-table-tasks.h
+	e-cal-time-column.h
+	e-cal-view-slider.h
+	e-cal-view-tween.h
 	e-calendar-view.h
 	e-comp-editor.h
 	e-comp-editor-event.h
@@ -130,10 +132,8 @@ set(HEADERS
 	e-comp-editor-task.h
 	e-estimated-duration-entry.h
 	e-date-time-list.h
+	e-day-view-all-day-area.h
 	e-day-view-layout.h
-	e-day-view-main-item.h
-	e-day-view-time-item.h
-	e-day-view-top-item.h
 	e-day-view.h
 	e-meeting-attendee.h
 	e-meeting-list-view.h
@@ -143,13 +143,14 @@ set(HEADERS
 	e-meeting-types.h
 	e-meeting-utils.h
 	e-month-view.h
+	e-month-view-common.h
+	e-month-view-week-row.h
 	e-select-names-editable.h
 	e-select-names-renderer.h
 	e-to-do-pane.h
-	e-week-view-event-item.h
+	e-week-view-day-cell.h
+	e-week-view-day-popover.h
 	e-week-view-layout.h
-	e-week-view-main-item.h
-	e-week-view-titles-item.h
 	e-week-view.h
 	e-weekday-chooser.h
 	e-timezone-entry.h
@@ -159,15 +160,12 @@ set(HEADERS
 	tag-calendar.h
 	ea-calendar.h
 	ea-calendar-helpers.h
+	ea-cal-day-column.h
+	ea-day-view-all-day-area.h
+	ea-month-view-week-row.h
+	ea-week-view-day-cell.h
 	ea-cal-view.h
 	ea-cal-view-event.h
-	ea-day-view.h
-	ea-day-view-main-item.h
-	ea-day-view-cell.h
-	ea-week-view.h
-	ea-week-view-main-item.h
-	ea-week-view-cell.h
-	ea-jump-button.h
 )
 
 add_library(evolution-calendar SHARED

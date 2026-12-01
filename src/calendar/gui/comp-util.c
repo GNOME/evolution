@@ -2416,27 +2416,40 @@ cal_comp_util_dup_tooltip (ECalComponent *comp,
 	return g_string_free (tooltip, FALSE);
 }
 
-/* moves the @comp by @days days, preserving its time and duration */
+/**
+ * cal_comp_util_move_component_to_datetimes:
+ *
+ * Replaces 'dtstart'/'dtend' of the @in_comp with @new_dtstart/@new_dtend,
+ * honoring the same attendee-notification and recurrence-detach rules as
+ * cal_comp_util_move_component_by_days() / cal_comp_util_move_component_by_seconds().
+ * When @out_submitted is not %NULL, it is set to whether the original component
+ * was submitted for modification, which means its change will be reported
+ * later by the data model.
+ **/
 gboolean
-cal_comp_util_move_component_by_days (GtkWindow *parent,
-				      ECalModel *model,
-				      ECalClient *client,
-				      ECalComponent *in_comp,
-				      gint days,
-				      gboolean is_move)
+cal_comp_util_move_component_to_datetimes (GtkWindow *parent,
+					   ECalModel *model,
+					   ECalClient *client,
+					   ECalComponent *in_comp,
+					   const ECalComponentDateTime *new_dtstart,
+					   const ECalComponentDateTime *new_dtend,
+					   gboolean is_move,
+					   gboolean *out_submitted)
 {
-	ECalComponentDateTime *datetime;
 	ECalComponent *comp_copy;
 	ESourceRegistry *registry;
-	ICalTime *itt;
 	GtkResponseType send = GTK_RESPONSE_NO;
 	gboolean only_new_attendees = FALSE;
 	gboolean strip_alarms = TRUE;
 
+	if (out_submitted)
+		*out_submitted = FALSE;
+
 	g_return_val_if_fail (E_IS_CAL_MODEL (model), FALSE);
 	g_return_val_if_fail (E_IS_CAL_CLIENT (client), FALSE);
 	g_return_val_if_fail (E_IS_CAL_COMPONENT (in_comp), FALSE);
-	g_return_val_if_fail (days != 0, FALSE);
+	g_return_val_if_fail (new_dtstart != NULL, FALSE);
+	g_return_val_if_fail (new_dtend != NULL, FALSE);
 
 	/* Silently skip requests for read-only clients */
 	if (e_client_is_readonly (E_CLIENT (client)))
@@ -2460,17 +2473,8 @@ cal_comp_util_move_component_by_days (GtkWindow *parent,
 
 	comp_copy = e_cal_component_clone (in_comp);
 
-	datetime = e_cal_component_get_dtstart (comp_copy);
-	itt = e_cal_component_datetime_get_value (datetime);
-	i_cal_time_adjust (itt, days, 0, 0, 0);
-	cal_comp_set_dtstart_with_oldzone (client, comp_copy, datetime);
-	e_cal_component_datetime_free (datetime);
-
-	datetime = e_cal_component_get_dtend (comp_copy);
-	itt = e_cal_component_datetime_get_value (datetime);
-	i_cal_time_adjust (itt, days, 0, 0, 0);
-	cal_comp_set_dtend_with_oldzone (client, comp_copy, datetime);
-	e_cal_component_datetime_free (datetime);
+	cal_comp_set_dtstart_with_oldzone (client, comp_copy, new_dtstart);
+	cal_comp_set_dtend_with_oldzone (client, comp_copy, new_dtend);
 
 	e_cal_component_commit_sequence (comp_copy);
 
@@ -2499,6 +2503,9 @@ cal_comp_util_move_component_by_days (GtkWindow *parent,
 			(send == GTK_RESPONSE_YES ? E_CAL_OPS_SEND_FLAG_SEND : E_CAL_OPS_SEND_FLAG_DONT_SEND) |
 			(strip_alarms ? E_CAL_OPS_SEND_FLAG_STRIP_ALARMS : 0) |
 			(only_new_attendees ? E_CAL_OPS_SEND_FLAG_ONLY_NEW_ATTENDEES : 0));
+
+		if (out_submitted)
+			*out_submitted = TRUE;
 	} else {
 		gchar *new_uid;
 
@@ -2528,6 +2535,66 @@ cal_comp_util_move_component_by_days (GtkWindow *parent,
 	g_clear_object (&comp_copy);
 
 	return TRUE;
+}
+
+/* moves the @comp by @days days and @seconds seconds, preserving its duration */
+static gboolean
+cal_comp_util_move_component_by_offset (GtkWindow *parent,
+					ECalModel *model,
+					ECalClient *client,
+					ECalComponent *in_comp,
+					gint days,
+					gint seconds,
+					gboolean is_move,
+					gboolean *out_submitted)
+{
+	ECalComponentDateTime *dtstart, *dtend;
+	gboolean success;
+
+	g_return_val_if_fail (E_IS_CAL_COMPONENT (in_comp), FALSE);
+
+	dtstart = e_cal_component_get_dtstart (in_comp);
+	i_cal_time_adjust (e_cal_component_datetime_get_value (dtstart), days, 0, 0, seconds);
+
+	dtend = e_cal_component_get_dtend (in_comp);
+	i_cal_time_adjust (e_cal_component_datetime_get_value (dtend), days, 0, 0, seconds);
+
+	success = cal_comp_util_move_component_to_datetimes (parent, model, client, in_comp, dtstart, dtend, is_move, out_submitted);
+
+	e_cal_component_datetime_free (dtstart);
+	e_cal_component_datetime_free (dtend);
+
+	return success;
+}
+
+/* moves the @comp by @days days, preserving its time and duration */
+gboolean
+cal_comp_util_move_component_by_days (GtkWindow *parent,
+				      ECalModel *model,
+				      ECalClient *client,
+				      ECalComponent *in_comp,
+				      gint days,
+				      gboolean is_move,
+				      gboolean *out_submitted)
+{
+	g_return_val_if_fail (days != 0, FALSE);
+
+	return cal_comp_util_move_component_by_offset (parent, model, client, in_comp, days, 0, is_move, out_submitted);
+}
+
+/* moves the @comp by @seconds seconds, preserving its duration */
+gboolean
+cal_comp_util_move_component_by_seconds (GtkWindow *parent,
+					 ECalModel *model,
+					 ECalClient *client,
+					 ECalComponent *in_comp,
+					 gint seconds,
+					 gboolean is_move,
+					 gboolean *out_submitted)
+{
+	g_return_val_if_fail (seconds != 0, FALSE);
+
+	return cal_comp_util_move_component_by_offset (parent, model, client, in_comp, 0, seconds, is_move, out_submitted);
 }
 
 gchar *
@@ -2607,6 +2674,192 @@ cal_comp_util_dup_attach_filename (ICalProperty *attach_prop,
 		filename = g_strdup (_("attachment.dat"));
 
 	return filename;
+}
+
+/**
+ * cal_comp_util_is_whole_day:
+ * @icomp: an #ICalComponent
+ * @zone: an #ICalTimezone to check the whole day claim in
+ * @zone_cache: an #ETimezoneCache to use to read the @icomp's time zones
+ *
+ * Checks whether the @icomp is an all-day event, which it is when its
+ * DTSTART uses a DATE value, or when its start and end times are
+ * midnight-to-midnight in the @zone.
+ *
+ * Returns: whether the @icomp spans whole day(s) in the @zone
+ *
+ * Since: 3.64
+ **/
+gboolean
+cal_comp_util_is_whole_day (ICalComponent *icomp,
+			    ICalTimezone *zone,
+			    ETimezoneCache *zone_cache)
+{
+	ICalTime *itt_start = NULL;
+	time_t start, end;
+	gboolean res;
+
+	g_return_val_if_fail (I_CAL_IS_COMPONENT (icomp), FALSE);
+
+	start = e_cal_util_comp_time_to_zone (icomp, I_CAL_DTSTART_PROPERTY, zone, NULL, zone_cache, &itt_start);
+	if (start <= (time_t) 0) {
+		g_clear_object (&itt_start);
+		return FALSE;
+	}
+
+	if (itt_start && i_cal_time_is_date (itt_start)) {
+		g_clear_object (&itt_start);
+		return TRUE;
+	}
+
+	end = e_cal_util_comp_time_to_zone (icomp, I_CAL_DTEND_PROPERTY, zone, NULL, zone_cache, NULL);
+	if (end <= (time_t) 0)
+		end = e_cal_util_comp_time_to_zone (icomp, I_CAL_DUE_PROPERTY, zone, NULL, zone_cache, NULL);
+
+	res = end > start &&
+		time_day_begin_with_zone (start, zone) == start &&
+		time_day_begin_with_zone (end, zone) == end;
+
+	g_clear_object (&itt_start);
+
+	return res;
+}
+
+static gint
+cal_comp_util_compare_lastmodified (ICalComponent *icomp_a,
+				    ICalComponent *icomp_b)
+{
+	ICalProperty *prop_a, *prop_b;
+	ICalTime *lastmod_a = NULL, *lastmod_b = NULL;
+	gint result = 0;
+
+	prop_a = icomp_a ? i_cal_component_get_first_property (icomp_a, I_CAL_LASTMODIFIED_PROPERTY) : NULL;
+	prop_b = icomp_b ? i_cal_component_get_first_property (icomp_b, I_CAL_LASTMODIFIED_PROPERTY) : NULL;
+
+	if (prop_a)
+		lastmod_a = i_cal_property_get_lastmodified (prop_a);
+	if (prop_b)
+		lastmod_b = i_cal_property_get_lastmodified (prop_b);
+
+	if (lastmod_a && lastmod_b)
+		result = i_cal_time_compare (lastmod_a, lastmod_b);
+	else if (lastmod_a)
+		result = 1;
+	else if (lastmod_b)
+		result = -1;
+
+	g_clear_object (&lastmod_a);
+	g_clear_object (&lastmod_b);
+	g_clear_object (&prop_a);
+	g_clear_object (&prop_b);
+
+	return result;
+}
+
+/**
+ * cal_comp_util_compare_sort_order:
+ * @icomp_a: (nullable): an #ICalComponent
+ * @uid_a: (nullable): a UID of the @icomp_a
+ * @icomp_b: (nullable): an #ICalComponent
+ * @uid_b: (nullable): a UID of the @icomp_b
+ *
+ * Compares the two components by their summary, then by their last-modified
+ * time, then by their UIDs.
+ *
+ * It's meant to provide a deterministic order of components which have
+ * the same display time.
+ *
+ * Returns: a negative value when @icomp_a should come before @icomp_b,
+ *    a positive value when @icomp_a should come after @icomp_b, and zero
+ *    when the components are equal in all the compared properties
+ *
+ * Since: 3.64
+ **/
+gint
+cal_comp_util_compare_sort_order (ICalComponent *icomp_a,
+				  const gchar *uid_a,
+				  ICalComponent *icomp_b,
+				  const gchar *uid_b)
+{
+	const gchar *summary_a, *summary_b;
+	gint result;
+
+	summary_a = icomp_a ? i_cal_component_get_summary (icomp_a) : NULL;
+	summary_b = icomp_b ? i_cal_component_get_summary (icomp_b) : NULL;
+
+	if (summary_a && summary_b)
+		result = g_utf8_collate (summary_a, summary_b);
+	else if (summary_a)
+		result = 1;
+	else if (summary_b)
+		result = -1;
+	else
+		result = 0;
+
+	if (result == 0)
+		result = cal_comp_util_compare_lastmodified (icomp_a, icomp_b);
+
+	if (result == 0)
+		result = g_strcmp0 (uid_a, uid_b);
+
+	return result;
+}
+
+/**
+ * cal_comp_util_compare_bag_items:
+ * @item_a: an #ECalComponentBagItem
+ * @item_b: an #ECalComponentBagItem
+ * @user_data: an #ECalComponentBag
+ *
+ * A comparator for e_cal_component_bag_set_sort_func(), sorting
+ * the items by the real start time of their components, then by
+ * the cal_comp_util_compare_sort_order().
+ *
+ * A component with an all-day DATE start time sorts by the midnight
+ * of that date, thus before timed components of the same day.
+ *
+ * Returns: a negative value when @item_a should be placed before @item_b,
+ *    a positive value when @item_a should be placed after @item_b, and zero
+ *    when the items are equal in all the compared properties
+ *
+ * Since: 3.64
+ **/
+gint
+cal_comp_util_compare_bag_items (ECalComponentBagItem *item_a,
+				 ECalComponentBagItem *item_b,
+				 gpointer user_data)
+{
+	ECalComponentBag *bag = user_data;
+	ICalTimezone *zone;
+	ICalComponent *icalcomp_a, *icalcomp_b;
+	time_t start_a = 0, start_b = 0;
+
+	g_return_val_if_fail (item_a != NULL, 0);
+	g_return_val_if_fail (item_b != NULL, 0);
+
+	zone = bag ? e_cal_component_bag_get_timezone (bag) : NULL;
+
+	icalcomp_a = item_a->comp ? e_cal_component_get_icalcomponent (item_a->comp) : NULL;
+	icalcomp_b = item_b->comp ? e_cal_component_get_icalcomponent (item_b->comp) : NULL;
+
+	if (icalcomp_a) {
+		start_a = e_cal_util_comp_time_to_zone (icalcomp_a, I_CAL_DTSTART_PROPERTY, zone, NULL,
+			E_TIMEZONE_CACHE (item_a->client), NULL);
+		if (start_a <= (time_t) 0)
+			start_a = 0;
+	}
+
+	if (icalcomp_b) {
+		start_b = e_cal_util_comp_time_to_zone (icalcomp_b, I_CAL_DTSTART_PROPERTY, zone, NULL,
+			E_TIMEZONE_CACHE (item_b->client), NULL);
+		if (start_b <= (time_t) 0)
+			start_b = 0;
+	}
+
+	if (start_a != start_b)
+		return start_a < start_b ? -1 : 1;
+
+	return cal_comp_util_compare_sort_order (icalcomp_a, item_a->uid, icalcomp_b, item_b->uid);
 }
 
 /* Converts a time_t to a string, relative to the specified timezone */

@@ -12,8 +12,6 @@
 
 #include "ea-cal-view-event.h"
 #include "ea-calendar-helpers.h"
-#include "ea-day-view.h"
-#include "ea-week-view.h"
 
 static void	atk_component_interface_init	(AtkComponentIface *iface);
 static void	atk_action_interface_init	(AtkActionIface *iface);
@@ -112,42 +110,7 @@ ea_cal_view_event_new (GObject *obj)
 	if (!cal_view)
 		return NULL;
 
-	if (E_IS_WEEK_VIEW (cal_view)) {
-		gint event_num, span_num;
-		EWeekViewEvent *week_view_event;
-		EWeekViewEventSpan *event_span;
-		EWeekView *week_view = E_WEEK_VIEW (cal_view);
-
-		/* for week view, we need to check if a atkobject exists for
-		 * the first span of the same event
-		 */
-		if (!e_week_view_find_event_from_item (week_view,
-						       GNOME_CANVAS_ITEM (obj),
-						       &event_num,
-						       &span_num))
-			return NULL;
-
-		if (!is_array_index_in_bounds (week_view->events, event_num))
-			return NULL;
-
-		week_view_event = &g_array_index (week_view->events,
-						  EWeekViewEvent,
-						  event_num);
-
-		if (!is_array_index_in_bounds (
-			week_view->spans, week_view_event->spans_index))
-			return NULL;
-
-		/* get the first span */
-		event_span = &g_array_index (week_view->spans,
-					     EWeekViewEventSpan,
-					     week_view_event->spans_index);
-		target_obj = G_OBJECT (event_span->text_item);
-		atk_obj = g_object_get_data (target_obj, "accessible-object");
-
-	}
-	else
-		target_obj = obj;
+	target_obj = obj;
 
 	if (!atk_obj) {
 		static AtkRole event_role = ATK_ROLE_INVALID;
@@ -303,55 +266,7 @@ ea_cal_view_event_get_index_in_parent (AtkObject *accessible)
 	if (!cal_view_event)
 		return -1;
 
-	if (E_IS_DAY_VIEW (cal_view)) {
-		EDayView *day_view = E_DAY_VIEW (cal_view);
-		EDayViewEvent *day_view_event;
-		gint day, event_num, num_before;
-		gint days_shown;
-
-		days_shown = e_day_view_get_days_shown (day_view);
-
-		/* the long event comes first in the order */
-		for (event_num = day_view->long_events->len - 1; event_num >= 0;
-		     --event_num) {
-			day_view_event = &g_array_index (day_view->long_events,
-							 EDayViewEvent, event_num);
-			if (cal_view_event == (ECalendarViewEvent *) day_view_event)
-				return event_num;
-
-		}
-		num_before = day_view->long_events->len;
-
-		for (day = 0; day < days_shown; ++day) {
-			for (event_num = day_view->events[day]->len - 1; event_num >= 0;
-			     --event_num) {
-				day_view_event = &g_array_index (day_view->events[day],
-							EDayViewEvent, event_num);
-				if (cal_view_event == (ECalendarViewEvent *) day_view_event)
-					return num_before + event_num;
-			}
-			num_before += day_view->events[day]->len;
-		}
-	}
-	else if (E_IS_WEEK_VIEW (cal_view)) {
-		AtkObject *atk_parent, *atk_child;
-		gint index = 0;
-
-		atk_parent = atk_object_get_parent (accessible);
-		while ((atk_child = atk_object_ref_accessible_child (atk_parent,
-								     index)) != NULL) {
-			if (atk_child == accessible) {
-				g_object_unref (atk_child);
-				return index;
-			}
-			g_object_unref (atk_child);
-			++index;
-		}
-	}
-	else {
-		g_return_val_if_reached (-1);
-	}
-	return -1;
+	g_return_val_if_reached (-1);
 }
 
 static AtkStateSet *
@@ -385,100 +300,18 @@ ea_cal_view_get_extents (AtkComponent *component,
                          AtkCoordType coord_type)
 {
 	GObject *g_obj;
-	GnomeCanvasItem *canvas_item;
-	gint x_window, y_window;
-	gint scroll_x, scroll_y;
-	ECalendarView *cal_view;
-	gint item_x, item_y, item_w, item_h;
-	GtkWidget *canvas = NULL;
-	GdkWindow *window;
 
 	g_return_if_fail (EA_IS_CAL_VIEW_EVENT (component));
 
 	g_obj = atk_gobject_accessible_get_object (ATK_GOBJECT_ACCESSIBLE (component));
 	if (!g_obj)
-		/* defunct object*/
 		return;
 	g_return_if_fail (E_IS_TEXT (g_obj));
 
-	canvas_item = GNOME_CANVAS_ITEM (g_obj);
-	cal_view = ea_calendar_helpers_get_cal_view_from (canvas_item);
-	if (!cal_view)
-		return;
-
-	if (E_IS_DAY_VIEW (cal_view)) {
-		gint day, event_num;
-
-		if (!e_day_view_find_event_from_item (E_DAY_VIEW (cal_view),
-						      canvas_item,
-						      &day, &event_num))
-			return;
-		if (day == E_DAY_VIEW_LONG_EVENT) {
-			gint start_day, end_day;
-			if (!e_day_view_get_long_event_position (E_DAY_VIEW (cal_view),
-								 event_num,
-								 &start_day,
-								 &end_day,
-								 &item_x,
-								 &item_y,
-								 &item_w,
-								 &item_h))
-				return;
-			canvas = E_DAY_VIEW (cal_view)->top_canvas;
-		}
-		else {
-			if (!e_day_view_get_event_position (E_DAY_VIEW (cal_view), day,
-							    event_num,
-							    &item_x, &item_y,
-							    &item_w, &item_h))
-
-				return;
-			canvas = E_DAY_VIEW (cal_view)->main_canvas;
-		}
-	}
-	else if (E_IS_WEEK_VIEW (cal_view)) {
-		gint event_num, span_num;
-		if (!e_week_view_find_event_from_item (E_WEEK_VIEW (cal_view),
-						       canvas_item, &event_num,
-						       &span_num))
-			return;
-
-		if (!e_week_view_get_span_position (E_WEEK_VIEW (cal_view),
-						    event_num, span_num,
-						    &item_x, &item_y, &item_w))
-			return;
-		item_h = E_WEEK_VIEW_ICON_HEIGHT;
-		canvas = E_WEEK_VIEW (cal_view)->main_canvas;
-	}
-	else
-		return;
-
-	if (!canvas)
-		return;
-
-	window = gtk_widget_get_window (canvas);
-	gdk_window_get_origin (window, &x_window, &y_window);
-	gnome_canvas_get_scroll_offsets (GNOME_CANVAS (canvas), &scroll_x, &scroll_y);
-
-	*x = item_x + x_window - scroll_x;
-	*y = item_y + y_window - scroll_y;
-	*width = item_w;
-	*height = item_h;
-
-	if (coord_type == ATK_XY_WINDOW) {
-		gint x_toplevel, y_toplevel;
-
-		window = gtk_widget_get_window (GTK_WIDGET (cal_view));
-		window = gdk_window_get_toplevel (window);
-		gdk_window_get_origin (window, &x_toplevel, &y_toplevel);
-
-		*x -= x_toplevel;
-		*y -= y_toplevel;
-	}
-
-#ifdef ACC_DEBUG
-	printf ("Event Bounds (%d, %d, %d, %d)\n", *x, *y, *width, *height);
-#endif
+	*x = 0;
+	*y = 0;
+	*width = 0;
+	*height = 0;
 }
 
 #define CAL_VIEW_EVENT_ACTION_NUM 1

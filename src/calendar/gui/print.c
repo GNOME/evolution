@@ -21,10 +21,9 @@
 
 #include "comp-util.h"
 #include "e-cal-model.h"
-#include "e-day-view.h"
 #include "e-day-view-layout.h"
 #include "itip-utils.h"
-#include "e-week-view.h"
+#include "e-month-view.h"
 #include "e-week-view-layout.h"
 
 #if !ICAL_CHECK_VERSION(3, 99, 99)
@@ -2403,20 +2402,8 @@ print_month_summary (GtkPrintContext *context,
 	date = 0;
 	weeks = 6;
 	if (print_view_type == E_PRINT_VIEW_MONTH) {
-		EWeekView *week_view;
-		GDate first_day_shown;
-		gboolean multi_week_view;
-		gint weeks_shown;
-
-		week_view = E_WEEK_VIEW (calendar_view);
-		weeks_shown = e_week_view_get_weeks_shown (week_view);
-		multi_week_view = e_week_view_get_multi_week_view (week_view);
-		e_week_view_get_first_day_shown (week_view, &first_day_shown);
-
-		if (multi_week_view) {
-			weeks = weeks_shown;
-			date = whence;
-		}
+		weeks = e_month_view_get_weeks_shown (E_MONTH_VIEW (calendar_view));
+		date = whence;
 	}
 
 	/* Find the start of the month, and then the start of the week on
@@ -3561,10 +3548,9 @@ print_calendar (ECalendarView *cal_view,
 	g_return_if_fail (E_IS_CALENDAR_VIEW (cal_view));
 
 	if (print_view_type == E_PRINT_VIEW_MONTH) {
-		EWeekView *week_view = E_WEEK_VIEW (cal_view);
+		time_t grid_end;
 
-		if (e_week_view_get_multi_week_view (week_view))
-			start = week_view->day_starts[0];
+		e_calendar_view_get_visible_time_range (cal_view, &start, &grid_end);
 	}
 
 	pci = g_slice_new0 (PrintCalItem);

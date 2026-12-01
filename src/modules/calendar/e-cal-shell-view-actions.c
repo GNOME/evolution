@@ -222,7 +222,11 @@ cal_shell_view_actions_print_or_preview (ECalShellView *cal_shell_view,
 
 		tasks_model = e_cal_table_list_base_get_model (E_CAL_TABLE_LIST_BASE (e_cal_shell_content_get_task_table (cal_shell_content)));
 
-		g_warn_if_fail (e_calendar_view_get_selected_time_range (cal_view, &start, &end));
+		if (!e_calendar_view_get_selected_time_range (cal_view, &start, &end) &&
+		    !e_calendar_view_get_visible_time_range (cal_view, &start, &end)) {
+			g_warn_if_reached ();
+			return;
+		}
 
 		print_calendar (cal_view, tasks_model, print_view_type, print_action, start);
 	}

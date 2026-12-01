@@ -1134,9 +1134,21 @@ calendar_preferences_construct (ECalendarPreferences *prefs,
 		widget, "active",
 		G_SETTINGS_BIND_DEFAULT);
 
+	widget = e_builder_get_widget (prefs->priv->builder, "show_event_transparency");
+	g_settings_bind (
+		settings, "show-event-transparency",
+		widget, "active",
+		G_SETTINGS_BIND_DEFAULT);
+
 	widget = e_builder_get_widget (prefs->priv->builder, "show_icons_month_view");
 	g_settings_bind (
 		settings, "show-icons-month-view",
+		widget, "active",
+		G_SETTINGS_BIND_DEFAULT);
+
+	widget = e_builder_get_widget (prefs->priv->builder, "show_icons_day_week_view");
+	g_settings_bind (
+		settings, "show-icons-day-week-view",
 		widget, "active",
 		G_SETTINGS_BIND_DEFAULT);
 
