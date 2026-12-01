@@ -51,8 +51,7 @@ struct _ECalShellContentPrivate {
 	ECalViewKind current_view;
 	ECalendarView *views[E_CAL_VIEW_KIND_LAST];
 	GDate view_start, view_end;
-	guint32 view_start_range_day_offset;
-	GDate last_range_start; /* because "date-range-changed" can be emit with no real change */
+	GDate last_range_start;
 
 	time_t previous_selected_start_time;
 	time_t previous_selected_end_time;
@@ -113,7 +112,6 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 	ECalendarView *current_view;
 	gboolean day_view_has_selection = FALSE;
 	time_t day_view_selection_start = 0, day_view_selection_end = 0;
-	gint syy, smm, sdd, eyy, emm, edd;
 	time_t visible_range_start, visible_range_end;
 	gboolean filters_updated = FALSE;
 	ICalTimezone *zone;
@@ -188,15 +186,6 @@ cal_shell_content_update_model_and_current_view_times (ECalShellContent *cal_she
 
 	g_signal_handler_unblock (calendar, cal_shell_content->priv->datepicker_range_moved_id);
 	g_signal_handler_unblock (calendar, cal_shell_content->priv->datepicker_selection_changed_id);
-
-	if (e_calendar_get_date_range (calendar, &syy, &smm, &sdd, &eyy, &emm, &edd)) {
-		GDate range_start;
-
-		g_date_set_dmy (&range_start, sdd, smm + 1, syy);
-
-		cal_shell_content->priv->view_start_range_day_offset =
-			g_date_get_julian (&cal_shell_content->priv->view_start) - g_date_get_julian (&range_start);
-	}
 }
 
 static gint
@@ -588,11 +577,28 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendar *calendar,
 }
 
 static void
+cal_shell_content_datepicker_range_changed_cb (ECalendar *calendar,
+					       ECalShellContent *cal_shell_content)
+{
+	gint start_year, start_month, start_day, end_year, end_month, end_day;
+
+	g_return_if_fail (E_IS_CALENDAR (calendar));
+	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
+
+	if (!e_calendar_get_date_range (calendar, &start_year, &start_month, &start_day, &end_year, &end_month, &end_day))
+		return;
+
+	g_date_set_dmy (&cal_shell_content->priv->last_range_start,
+		start_day, start_month + 1, start_year);
+}
+
+static void
 cal_shell_content_datepicker_range_moved_cb (ECalendar *calendar,
 					     ECalShellContent *cal_shell_content)
 {
 	gint start_year, start_month, start_day, end_year, end_month, end_day;
 	GDate sel_start_date, sel_end_date, range_start_date;
+	gint days_diff;
 
 	g_return_if_fail (E_IS_CALENDAR (calendar));
 	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
@@ -602,32 +608,32 @@ cal_shell_content_datepicker_range_moved_cb (ECalendar *calendar,
 
 	g_date_set_dmy (&range_start_date, start_day, start_month + 1, start_year);
 
-	if (g_date_valid (&cal_shell_content->priv->last_range_start) &&
-	    g_date_compare (&cal_shell_content->priv->last_range_start, &range_start_date) == 0) {
+	if (!g_date_valid (&cal_shell_content->priv->last_range_start)) {
+		cal_shell_content->priv->last_range_start = range_start_date;
 		return;
 	}
 
-	cal_shell_content->priv->last_range_start = range_start_date;
+	days_diff = g_date_get_julian (&range_start_date) -
+		g_date_get_julian (&cal_shell_content->priv->last_range_start);
 
-	g_date_clear (&sel_start_date, 1);
-	g_date_clear (&sel_end_date, 1);
+	if (days_diff == 0)
+		return;
 
-	if (cal_shell_content->priv->view_start_range_day_offset == (guint32) -1) {
-		sel_start_date = cal_shell_content->priv->view_start;
-		sel_end_date = cal_shell_content->priv->view_end;
-		cal_shell_content->priv->view_start_range_day_offset =
-			g_date_get_julian (&cal_shell_content->priv->view_start) - g_date_get_julian (&range_start_date);
+	sel_start_date = cal_shell_content->priv->view_start;
+	sel_end_date = cal_shell_content->priv->view_end;
+
+	if (days_diff > 0) {
+		g_date_add_days (&sel_start_date, days_diff);
+		g_date_add_days (&sel_end_date, days_diff);
 	} else {
-		gint view_days;
-
-		view_days = g_date_get_julian (&cal_shell_content->priv->view_end) - g_date_get_julian (&cal_shell_content->priv->view_start);
-
-		sel_start_date = range_start_date;
-		g_date_add_days (&sel_start_date, cal_shell_content->priv->view_start_range_day_offset);
-
-		sel_end_date = sel_start_date;
-		g_date_add_days (&sel_end_date, view_days);
+		g_date_subtract_days (&sel_start_date, -days_diff);
+		g_date_subtract_days (&sel_end_date, -days_diff);
 	}
+
+	if (!g_date_valid (&sel_start_date) || !g_date_valid (&sel_end_date))
+		return;
+
+	cal_shell_content->priv->last_range_start = range_start_date;
 
 	g_signal_handler_block (calendar, cal_shell_content->priv->datepicker_range_moved_id);
 
@@ -1529,6 +1535,11 @@ cal_shell_content_view_created (ECalBaseShellContent *cal_base_shell_content)
 		g_signal_connect (calendar, "date-range-moved",
 		G_CALLBACK (cal_shell_content_datepicker_range_moved_cb), cal_shell_content);
 
+	g_signal_connect (calendar, "date-range-changed",
+		G_CALLBACK (cal_shell_content_datepicker_range_changed_cb), cal_shell_content);
+
+	cal_shell_content_datepicker_range_changed_cb (calendar, cal_shell_content);
+
 	g_signal_connect_after (calendar, "button-press-event",
 		G_CALLBACK (cal_shell_content_datepicker_button_press_cb), cal_shell_content);
 
@@ -2059,7 +2070,6 @@ e_cal_shell_content_init (ECalShellContent *cal_shell_content)
 	g_date_set_time_t (&cal_shell_content->priv->view_start, now);
 	g_date_set_time_t (&cal_shell_content->priv->view_end, now);
 
-	cal_shell_content->priv->view_start_range_day_offset = (guint32) -1;
 	cal_shell_content->priv->previous_selected_start_time = -1;
 	cal_shell_content->priv->previous_selected_end_time = -1;
 	cal_shell_content->priv->initialized = FALSE;
