@@ -1672,28 +1672,7 @@ cal_data_model_update_client_view (ECalDataModel *data_model,
 		g_clear_object (&view_data->view);
 	}
 
-	if (!view_data->received_complete) {
-		NotifyRemoveComponentsData nrc_data;
-
-		nrc_data.data_model = data_model;
-		nrc_data.client = client;
-
-		cal_data_model_freeze_all_subscribers (data_model);
-
-		g_hash_table_foreach (view_data->components,
-			cal_data_model_notify_remove_components_cb, &nrc_data);
-
-		g_hash_table_remove_all (view_data->components);
-		if (view_data->lost_components) {
-			g_hash_table_foreach (view_data->lost_components,
-				cal_data_model_notify_remove_components_cb, &nrc_data);
-
-			g_hash_table_destroy (view_data->lost_components);
-			view_data->lost_components = NULL;
-		}
-
-		cal_data_model_thaw_all_subscribers (data_model);
-	} else {
+	if (view_data->received_complete) {
 		if (view_data->lost_components) {
 			NotifyRemoveComponentsData nrc_data;
 
@@ -1710,10 +1689,24 @@ cal_data_model_update_client_view (ECalDataModel *data_model,
 		}
 
 		view_data->lost_components = view_data->components;
-		view_data->components = g_hash_table_new_full (
-			(GHashFunc) e_cal_component_id_hash, (GEqualFunc) e_cal_component_id_equal,
-			(GDestroyNotify) e_cal_component_id_free, component_data_free);
+	} else if (view_data->lost_components) {
+		GHashTableIter iter;
+		gpointer key, value;
+
+		g_hash_table_iter_init (&iter, view_data->components);
+		while (g_hash_table_iter_next (&iter, &key, &value)) {
+			g_hash_table_iter_steal (&iter);
+			g_hash_table_insert (view_data->lost_components, key, value);
+		}
+
+		g_hash_table_destroy (view_data->components);
+	} else {
+		view_data->lost_components = view_data->components;
 	}
+
+	view_data->components = g_hash_table_new_full (
+		(GHashFunc) e_cal_component_id_hash, (GEqualFunc) e_cal_component_id_equal,
+		(GDestroyNotify) e_cal_component_id_free, component_data_free);
 
 	view_data_unlock (view_data);
 
