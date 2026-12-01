@@ -4520,8 +4520,7 @@ e_virtual_tree_constructed (GObject *object)
 		"treeview.evtree header button {"
 		"  min-height: 1.8em;"
 		"}", -1, NULL);
-	gtk_style_context_add_provider_for_screen (
-		gtk_widget_get_screen (GTK_WIDGET (self->tree_view)),
+	gtk_style_context_add_provider (context,
 		GTK_STYLE_PROVIDER (css_provider),
 		GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 	g_object_unref (css_provider);
