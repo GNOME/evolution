@@ -8,7 +8,6 @@
 #define E_MEETING_TIME_SELECTOR_H
 
 #include <gtk/gtk.h>
-#include <libgnomecanvas/libgnomecanvas.h>
 
 #include <e-util/e-util.h>
 
@@ -88,6 +87,11 @@ typedef struct _EMeetingTimeSelector EMeetingTimeSelector;
 typedef struct _EMeetingTimeSelectorClass EMeetingTimeSelectorClass;
 typedef struct _EMeetingTimeSelectorPrivate EMeetingTimeSelectorPrivate;
 
+typedef struct {
+	gint y;
+	gint height;
+} EMeetingTimeSelectorRowExtents;
+
 struct _EMeetingTimeSelector {
 	/* We subclass a GtkGrid which makes it easy to add extra widgets
 	 * if necessary. */
@@ -113,16 +117,25 @@ struct _EMeetingTimeSelector {
 	EMeetingStore *model;
 	EMeetingListView *list_view;
 
-	/* The canvas displaying the dates, times, and the summary
+	/* The displays with the dates, times, and the summary
 	 * 'All Attendees' free/busy display. */
 	GtkWidget *display_top;
-	GnomeCanvasItem *item_top;
 
-	/* The canvas containing the free/busy displays of individual
+	/* The display with the free/busy displays of individual
 	 * attendees. This is separate from display_top since it also scrolls
 	 * vertically. */
 	GtkWidget *display_main;
-	GnomeCanvasItem *item_main;
+
+	/* The horizontal adjustment shared by both displays and hscrollbar. */
+	GtkAdjustment *hadjustment;
+
+	/* The vertical adjustment of the attendee list's scrolled window. */
+	GtkAdjustment *vadjustment;
+
+	/* Row positions and heights taken from the attendee tree view. */
+	GArray *row_extents;
+	guint row_geometry_idle_id;
+	gint attendees_spacer_height;
 
 	/* The 'Add attendees from addressbook' button */
 	GtkWidget *add_attendees_button;
@@ -239,6 +252,13 @@ struct _EMeetingTimeSelector {
 
 	/* This is used to determine the delay between scrolls. */
 	gint scroll_count;
+
+	/* The horizontal scroll position set automatically to keep the meeting
+	 * time in the view, or -1 when the view was positioned otherwise. */
+	gint auto_scroll_x;
+
+	/* Whether the scroll position was set on the first layout. */
+	gboolean initial_scroll_done;
 
 	/* The notification function id for Free/Busy refreshes */
 	gboolean fb_refresh_not;
@@ -399,6 +419,19 @@ void		e_meeting_time_selector_refresh_free_busy
 						(EMeetingTimeSelector *mts,
 						 gint row,
 						 gboolean all);
+
+void		e_meeting_time_selector_update_row_geometry
+						(EMeetingTimeSelector *mts);
+gboolean	e_meeting_time_selector_get_row_extents
+						(EMeetingTimeSelector *mts,
+						 gint row,
+						 gint *y,
+						 gint *height);
+gint		e_meeting_time_selector_find_row_at_y
+						(EMeetingTimeSelector *mts,
+						 gint content_y);
+gint		e_meeting_time_selector_get_rows_height
+						(EMeetingTimeSelector *mts);
 
 G_END_DECLS
 

@@ -116,6 +116,22 @@ EMeetingAttendee *
 		e_meeting_store_find_attendee_at_row
 						(EMeetingStore *meeting_store,
 						 gint row);
+EMeetingAttendee *
+		e_meeting_store_find_busy_attendee_at_row
+						(EMeetingStore *meeting_store,
+						 gint row);
+gint		e_meeting_store_get_num_rows	(EMeetingStore *meeting_store);
+void		e_meeting_store_set_organizer	(EMeetingStore *meeting_store,
+						 const gchar *address,
+						 const gchar *cn);
+EMeetingAttendee *
+		e_meeting_store_get_organizer_attendee
+						(EMeetingStore *meeting_store);
+const GPtrArray *
+		e_meeting_store_get_free_busy_attendees
+						(EMeetingStore *meeting_store);
+gint		e_meeting_store_count_free_busy_attendees
+						(EMeetingStore *meeting_store);
 GtkTreePath *	e_meeting_store_find_attendee_path
 						(EMeetingStore *meeting_store,
 						 EMeetingAttendee *attendee);

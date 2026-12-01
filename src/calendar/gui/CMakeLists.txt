@@ -63,7 +63,7 @@ set(SOURCES
 	e-meeting-list-view.c
 	e-meeting-store.c
 	e-meeting-time-sel.c
-	e-meeting-time-sel-item.c
+	e-meeting-time-sel-display.c
 	e-meeting-utils.c
 	e-month-view.c
 	e-month-view-common.c
@@ -139,7 +139,7 @@ set(HEADERS
 	e-meeting-list-view.h
 	e-meeting-store.h
 	e-meeting-time-sel.h
-	e-meeting-time-sel-item.h
+	e-meeting-time-sel-display.h
 	e-meeting-types.h
 	e-meeting-utils.h
 	e-month-view.h

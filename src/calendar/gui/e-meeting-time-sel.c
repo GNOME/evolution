@@ -16,13 +16,12 @@
 #include <glib/gi18n.h>
 #include <gdk/gdkkeysyms.h>
 #include <libebackend/libebackend.h>
-#include <libgnomecanvas/libgnomecanvas.h>
 
 #include <e-util/e-util.h>
 
 #include "e-meeting-utils.h"
 #include "e-meeting-list-view.h"
-#include "e-meeting-time-sel-item.h"
+#include "e-meeting-time-sel-display.h"
 
 struct _EMeetingTimeSelectorPrivate {
 	gboolean use_24_hour_format;
@@ -91,12 +90,11 @@ static void e_meeting_time_selector_unrealize (GtkWidget *widget);
 static void e_meeting_time_selector_style_updated (GtkWidget *widget);
 static gint e_meeting_time_selector_draw (GtkWidget *widget, cairo_t *cr);
 static void e_meeting_time_selector_draw_shadow (EMeetingTimeSelector *mts, cairo_t *cr);
-static void e_meeting_time_selector_hadjustment_changed (GtkAdjustment *adjustment,
-							 EMeetingTimeSelector *mts);
-static void e_meeting_time_selector_vadjustment_changed (GtkAdjustment *adjustment,
-							 EMeetingTimeSelector *mts);
-static void e_meeting_time_selector_on_canvas_realized (GtkWidget *widget,
-							EMeetingTimeSelector *mts);
+static void e_meeting_time_selector_update_scroll_region (EMeetingTimeSelector *mts);
+static void e_meeting_time_selector_update_vscrollbar_cb (GtkAdjustment *adjustment,
+							  EMeetingTimeSelector *mts);
+static void e_meeting_time_selector_on_hadjustment_value_changed_cb (GtkAdjustment *adjustment,
+								     EMeetingTimeSelector *mts);
 
 static void e_meeting_time_selector_on_options_button_clicked (GtkWidget *button,
 							       EMeetingTimeSelector *mts);
@@ -152,7 +150,11 @@ static void e_meeting_time_selector_update_date_popup_menus (EMeetingTimeSelecto
 static void e_meeting_time_selector_on_canvas_size_allocate (GtkWidget *widget,
 							     GtkAllocation *allocation,
 							     EMeetingTimeSelector *mts);
-static void e_meeting_time_selector_update_main_canvas_scroll_region (EMeetingTimeSelector *mts);
+static void e_meeting_time_selector_on_list_view_size_allocate (GtkWidget *widget,
+								GtkAllocation *allocation,
+								EMeetingTimeSelector *mts);
+static gboolean row_geometry_idle_func (gpointer data);
+static void e_meeting_time_selector_queue_row_geometry (EMeetingTimeSelector *mts);
 static gboolean e_meeting_time_selector_timeout_handler (gpointer data);
 static void e_meeting_time_selector_update_start_date_edit (EMeetingTimeSelector *mts);
 static void e_meeting_time_selector_update_end_date_edit (EMeetingTimeSelector *mts);
@@ -233,6 +235,17 @@ meeting_time_selector_dispose (GObject *object)
 
 	mts->display_top = NULL;
 	mts->display_main = NULL;
+	mts->vscrollbar = NULL;
+
+	g_clear_object (&mts->hadjustment);
+	g_clear_object (&mts->vadjustment);
+
+	g_clear_pointer (&mts->row_extents, g_array_unref);
+
+	if (mts->row_geometry_idle_id != 0) {
+		g_source_remove (mts->row_geometry_idle_id);
+		mts->row_geometry_idle_id = 0;
+	}
 
 	if (mts->fb_refresh_not != 0) {
 		g_source_remove (mts->fb_refresh_not);
@@ -309,6 +322,14 @@ e_meeting_time_selector_init (EMeetingTimeSelector *mts)
 
 	mts->list_view = NULL;
 
+	mts->hadjustment = NULL;
+	mts->vadjustment = NULL;
+	mts->row_extents = NULL;
+	mts->row_geometry_idle_id = 0;
+	mts->attendees_spacer_height = 0;
+	mts->auto_scroll_x = -1;
+	mts->initial_scroll_done = FALSE;
+
 	mts->fb_refresh_not = 0;
 	mts->style_change_idle_id = 0;
 
@@ -322,8 +343,6 @@ e_meeting_time_selector_construct (EMeetingTimeSelector *mts,
 	GtkWidget *hbox, *vbox, *separator, *label, *grid, *sw;
 	GtkWidget *child_hbox, *arrow, *menuitem;
 	GtkWidget *child;
-	GtkAdjustment *adjustment;
-	GtkScrollable *scrollable;
 	GSList *group;
 	guint accel_key;
 	time_t meeting_start_time;
@@ -397,6 +416,9 @@ e_meeting_time_selector_construct (EMeetingTimeSelector *mts,
 	e_meeting_list_view_column_set_visible (mts->list_view, E_MEETING_STORE_RSVP_COL, FALSE);
 	e_meeting_list_view_column_set_visible (mts->list_view, E_MEETING_STORE_STATUS_COL, FALSE);
 	e_meeting_list_view_column_set_visible (mts->list_view, E_MEETING_STORE_TYPE_COL, FALSE);
+	g_signal_connect (
+		mts->list_view, "size-allocate",
+		G_CALLBACK (e_meeting_time_selector_on_list_view_size_allocate), mts);
 
 	gtk_widget_show (GTK_WIDGET (mts->list_view));
 
@@ -420,36 +442,40 @@ e_meeting_time_selector_construct (EMeetingTimeSelector *mts,
 	gtk_box_pack_start (GTK_BOX (mts->attendees_vbox), GTK_WIDGET (sw), TRUE, TRUE, 0);
 
 	/* The free/busy information */
-	mts->display_top = gnome_canvas_new ();
-	gtk_widget_set_size_request (mts->display_top, -1, mts->row_height * 3);
-	gnome_canvas_set_scroll_region (
-		GNOME_CANVAS (mts->display_top),
-		0, 0,
+	mts->hadjustment = gtk_adjustment_new (0, 0,
 		mts->day_width * E_MEETING_TIME_SELECTOR_DAYS_SHOWN,
-		mts->row_height * 3);
+		mts->col_width, mts->day_width, 1);
+	g_object_ref_sink (mts->hadjustment);
+	g_signal_connect_object (mts->hadjustment, "value-changed",
+		G_CALLBACK (e_meeting_time_selector_on_hadjustment_value_changed_cb), mts, 0);
+
+	mts->vadjustment = gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (sw));
+	g_object_ref (mts->vadjustment);
+
+	mts->display_top = e_meeting_time_selector_display_new (mts);
+	gtk_widget_set_size_request (mts->display_top, -1, mts->row_height * 3 + 4);
+	e_meeting_time_selector_display_set_adjustments (
+		E_MEETING_TIME_SELECTOR_DISPLAY (mts->display_top),
+		mts->hadjustment, NULL);
 	/* Add some horizontal padding for the shadow around the display. */
 	gtk_grid_attach (
 		GTK_GRID (mts), mts->display_top,
 		1, 0, 3, 1);
 	gtk_widget_show (mts->display_top);
-	g_signal_connect (
-		mts->display_top, "realize",
-		G_CALLBACK (e_meeting_time_selector_on_canvas_realized), mts);
 
-	mts->display_main = gnome_canvas_new ();
+	mts->display_main = e_meeting_time_selector_display_new (mts);
 	gtk_widget_set_hexpand (mts->display_main, TRUE);
 	gtk_widget_set_vexpand (mts->display_main, TRUE);
-	e_meeting_time_selector_update_main_canvas_scroll_region (mts);
+	e_meeting_time_selector_display_set_adjustments (
+		E_MEETING_TIME_SELECTOR_DISPLAY (mts->display_main),
+		mts->hadjustment, mts->vadjustment);
 	/* Add some horizontal padding for the shadow around the display. */
 	gtk_grid_attach (
 		GTK_GRID (mts), mts->display_main,
 		1, 1, 3, 1);
 	gtk_widget_show (mts->display_main);
 	g_signal_connect (
-		mts->display_main, "realize",
-		G_CALLBACK (e_meeting_time_selector_on_canvas_realized), mts);
-	g_signal_connect (
-		mts->display_main, "size_allocate",
+		mts->display_main, "size-allocate",
 		G_CALLBACK (e_meeting_time_selector_on_canvas_size_allocate), mts);
 	g_signal_connect (
 		mts->display_main, "scroll-event",
@@ -463,43 +489,26 @@ e_meeting_time_selector_construct (EMeetingTimeSelector *mts,
 	g_object_set (
 		G_OBJECT (mts->display_main), "has-tooltip", TRUE, NULL);
 
-	scrollable = GTK_SCROLLABLE (mts->display_main);
-
-	adjustment = gtk_scrollable_get_vadjustment (scrollable);
-	gtk_scrolled_window_set_vadjustment (
-		GTK_SCROLLED_WINDOW (sw), adjustment);
-
-	adjustment = gtk_scrollable_get_hadjustment (scrollable);
 	mts->hscrollbar = gtk_scrollbar_new (
-		GTK_ORIENTATION_HORIZONTAL, adjustment);
-	gtk_adjustment_set_step_increment (adjustment, mts->day_width);
+		GTK_ORIENTATION_HORIZONTAL, mts->hadjustment);
+	gtk_adjustment_set_step_increment (mts->hadjustment, mts->day_width);
 	gtk_grid_attach (
 		GTK_GRID (mts), mts->hscrollbar,
 		1, 2, 3, 1);
 	gtk_widget_show (mts->hscrollbar);
 
-	adjustment = gtk_scrollable_get_vadjustment (scrollable);
 	mts->vscrollbar = gtk_scrollbar_new (
-		GTK_ORIENTATION_VERTICAL, adjustment);
-	gtk_adjustment_set_step_increment (adjustment, mts->row_height);
+		GTK_ORIENTATION_VERTICAL, mts->vadjustment);
+	gtk_adjustment_set_step_increment (mts->vadjustment, mts->row_height);
 	gtk_grid_attach (
 		GTK_GRID (mts), mts->vscrollbar,
 		4, 1, 1, 1);
 	gtk_widget_show (mts->vscrollbar);
+	g_signal_connect_object (mts->vadjustment, "changed",
+		G_CALLBACK (e_meeting_time_selector_update_vscrollbar_cb), mts, 0);
+	e_meeting_time_selector_update_vscrollbar_cb (mts->vadjustment, mts);
 
-	/* Create the item in the top canvas. */
-	mts->item_top = gnome_canvas_item_new (
-		GNOME_CANVAS_GROUP (GNOME_CANVAS (mts->display_top)->root),
-		e_meeting_time_selector_item_get_type (),
-		"EMeetingTimeSelectorItem::meeting-time-selector", mts,
-		NULL);
-
-	/* Create the item in the main canvas. */
-	mts->item_main = gnome_canvas_item_new (
-		GNOME_CANVAS_GROUP (GNOME_CANVAS (mts->display_main)->root),
-		e_meeting_time_selector_item_get_type (),
-		"EMeetingTimeSelectorItem::meeting-time-selector", mts,
-		NULL);
+	e_meeting_time_selector_update_scroll_region (mts);
 
 	/* Create the hbox containing the color key. */
 	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
@@ -793,20 +802,6 @@ e_meeting_time_selector_construct (EMeetingTimeSelector *mts,
 	e_meeting_time_selector_alloc_named_color (mts, "blue", &mts->busy_colors[E_MEETING_FREE_BUSY_BUSY]);
 	e_meeting_time_selector_alloc_named_color (mts, "#ce6194", &mts->busy_colors[E_MEETING_FREE_BUSY_OUT_OF_OFFICE]);
 
-	/* Connect handlers to the adjustments  scroll the other items. */
-	scrollable = GTK_SCROLLABLE (mts->display_main);
-	adjustment = gtk_scrollable_get_hadjustment (scrollable);
-	g_signal_connect (
-		adjustment, "value_changed",
-		G_CALLBACK (e_meeting_time_selector_hadjustment_changed), mts);
-	adjustment = gtk_scrollable_get_vadjustment (scrollable);
-	g_signal_connect (
-		adjustment, "value_changed",
-		G_CALLBACK (e_meeting_time_selector_vadjustment_changed), mts);
-	g_signal_connect (
-		adjustment, "changed",
-		G_CALLBACK (e_meeting_time_selector_vadjustment_changed), mts);
-
 	e_meeting_time_selector_recalc_grid (mts);
 	e_meeting_time_selector_ensure_meeting_time_shown (mts);
 	e_meeting_time_selector_update_start_date_edit (mts);
@@ -1039,20 +1034,215 @@ get_cell_height (GtkTreeView *tree)
 }
 
 static gboolean
+row_geometry_idle_func (gpointer data)
+{
+	EMeetingTimeSelector *mts = E_MEETING_TIME_SELECTOR (data);
+
+	mts->row_geometry_idle_id = 0;
+
+	if (mts->model && mts->list_view)
+		e_meeting_time_selector_update_row_geometry (mts);
+
+	return FALSE;
+}
+
+static void
+e_meeting_time_selector_queue_row_geometry (EMeetingTimeSelector *mts)
+{
+	if (!mts->row_geometry_idle_id)
+		mts->row_geometry_idle_id = g_idle_add ((GSourceFunc) row_geometry_idle_func, mts);
+}
+
+static void
+e_meeting_time_selector_update_spacer (EMeetingTimeSelector *mts)
+{
+	GdkWindow *bin_window;
+	gint tree_y = 0, display_y = 0, header_height = 0, delta, height;
+
+	if (!mts->list_view || !gtk_widget_get_realized (GTK_WIDGET (mts->list_view)) ||
+	    !mts->display_main || !gtk_widget_get_realized (mts->display_main))
+		return;
+
+	bin_window = gtk_tree_view_get_bin_window (GTK_TREE_VIEW (mts->list_view));
+	if (!bin_window)
+		return;
+
+	if (!gtk_widget_translate_coordinates (GTK_WIDGET (mts->list_view), GTK_WIDGET (mts), 0, 0, NULL, &tree_y) ||
+	    !gtk_widget_translate_coordinates (mts->display_main, GTK_WIDGET (mts), 0, 0, NULL, &display_y))
+		return;
+
+	gdk_window_get_position (bin_window, NULL, &header_height);
+
+	delta = tree_y + header_height - display_y;
+	if (delta == 0)
+		return;
+
+	height = MAX (mts->attendees_spacer_height - delta, 0);
+	if (height != mts->attendees_spacer_height) {
+		mts->attendees_spacer_height = height;
+		gtk_widget_set_size_request (mts->attendees_vbox_spacer, 1, height);
+	}
+}
+
+void
+e_meeting_time_selector_update_row_geometry (EMeetingTimeSelector *mts)
+{
+	EMeetingTimeSelectorRowExtents extent, *extent_ptr;
+	GtkTreeView *tree_view;
+	GArray *new_extents;
+	gint row, rows_count, actual_row_height = 0;
+	gboolean changed = FALSE;
+
+	g_return_if_fail (E_IS_MEETING_TIME_SELECTOR (mts));
+
+	if (!mts->list_view || !gtk_widget_get_realized (GTK_WIDGET (mts->list_view)))
+		return;
+
+	tree_view = GTK_TREE_VIEW (mts->list_view);
+	rows_count = mts->model ? e_meeting_store_get_num_rows (mts->model) : 0;
+
+	new_extents = g_array_sized_new (FALSE, FALSE, sizeof (EMeetingTimeSelectorRowExtents), rows_count);
+	for (row = 0; row < rows_count; row++) {
+		GtkTreePath *path;
+		GdkRectangle rect;
+
+		path = gtk_tree_path_new_from_indices (row, -1);
+		gtk_tree_view_get_background_area (tree_view, path, NULL, &rect);
+		if (rect.height > 0) {
+			gtk_tree_view_convert_bin_window_to_tree_coords (tree_view, rect.x, rect.y, NULL, &extent.y);
+			extent.height = rect.height;
+		} else {
+			extent.y = 0;
+			extent.height = 0;
+		}
+		g_array_append_val (new_extents, extent);
+		gtk_tree_path_free (path);
+	}
+
+	for (row = 0; row < rows_count; row++) {
+		extent_ptr = &g_array_index (new_extents, EMeetingTimeSelectorRowExtents, row);
+		if (extent_ptr->height <= 0) {
+			g_array_unref (new_extents);
+			return;
+		}
+		if (actual_row_height == 0)
+			actual_row_height = extent_ptr->height;
+	}
+
+	if (mts->row_extents == NULL ||
+	    mts->row_extents->len != new_extents->len ||
+	    memcmp (mts->row_extents->data, new_extents->data,
+		    new_extents->len * sizeof (EMeetingTimeSelectorRowExtents)) != 0)
+		changed = TRUE;
+
+	g_clear_pointer (&mts->row_extents, g_array_unref);
+	mts->row_extents = new_extents;
+
+	if (actual_row_height > 0 && actual_row_height != mts->row_height) {
+		mts->row_height = actual_row_height;
+		changed = TRUE;
+	}
+
+	if (mts->vadjustment)
+		gtk_adjustment_set_step_increment (mts->vadjustment, mts->row_height);
+
+	e_meeting_time_selector_update_spacer (mts);
+
+	if (!changed)
+		return;
+
+	gtk_widget_set_size_request (mts->display_top, -1, mts->row_height * 3 + 4);
+
+	e_meeting_time_selector_update_scroll_region (mts);
+
+	gtk_widget_queue_draw (mts->display_top);
+	gtk_widget_queue_draw (mts->display_main);
+}
+
+gboolean
+e_meeting_time_selector_get_row_extents (EMeetingTimeSelector *mts,
+					 gint row,
+					 gint *y,
+					 gint *height)
+{
+	EMeetingTimeSelectorRowExtents *extent;
+
+	g_return_val_if_fail (E_IS_MEETING_TIME_SELECTOR (mts), FALSE);
+	g_return_val_if_fail (y != NULL, FALSE);
+	g_return_val_if_fail (height != NULL, FALSE);
+
+	if (mts->row_extents != NULL && row >= 0 && row < (gint) mts->row_extents->len) {
+		extent = &g_array_index (mts->row_extents, EMeetingTimeSelectorRowExtents, row);
+		*y = extent->y;
+		*height = extent->height;
+		return TRUE;
+	}
+
+	*y = row * mts->row_height;
+	*height = mts->row_height;
+
+	return FALSE;
+}
+
+gint
+e_meeting_time_selector_find_row_at_y (EMeetingTimeSelector *mts,
+				       gint content_y)
+{
+	EMeetingTimeSelectorRowExtents *extent;
+	gint row;
+
+	g_return_val_if_fail (E_IS_MEETING_TIME_SELECTOR (mts), -1);
+
+	if (content_y < 0)
+		return -1;
+
+	if (mts->row_extents != NULL) {
+		for (row = 0; row < (gint) mts->row_extents->len; row++) {
+			extent = &g_array_index (mts->row_extents, EMeetingTimeSelectorRowExtents, row);
+			if (content_y < extent->y)
+				return -1;
+			if (content_y < extent->y + extent->height)
+				return row;
+		}
+		return -1;
+	}
+
+	if (mts->row_height <= 0)
+		return -1;
+
+	return content_y / mts->row_height;
+}
+
+gint
+e_meeting_time_selector_get_rows_height (EMeetingTimeSelector *mts)
+{
+	EMeetingTimeSelectorRowExtents *extent;
+	gint rows_count;
+
+	g_return_val_if_fail (E_IS_MEETING_TIME_SELECTOR (mts), 0);
+
+	rows_count = mts->model ? e_meeting_store_get_num_rows (mts->model) : 0;
+
+	if (mts->row_extents != NULL && rows_count > 0 &&
+	    mts->row_extents->len >= rows_count) {
+		extent = &g_array_index (mts->row_extents, EMeetingTimeSelectorRowExtents, rows_count - 1);
+		return extent->y + extent->height;
+	}
+
+	return rows_count * mts->row_height;
+}
+
+static gboolean
 style_change_idle_func (EMeetingTimeSelector *mts)
 {
 	EMeetingTime saved_time;
-	GtkAdjustment *adjustment;
-	GtkWidget *widget;
 	gint hour, max_hour_width;
-	/*int maxheight;      */
 	PangoContext *pango_context;
 	PangoFontMetrics *font_metrics;
 	PangoLayout *layout;
 
 	/* Set up Pango prerequisites */
-	widget = GTK_WIDGET (mts);
-	pango_context = gtk_widget_get_pango_context (widget);
+	pango_context = gtk_widget_get_pango_context (GTK_WIDGET (mts));
 	font_metrics = pango_context_get_metrics (
 		pango_context, NULL,
 		pango_context_get_language (pango_context));
@@ -1071,37 +1261,29 @@ style_change_idle_func (EMeetingTimeSelector *mts)
 	}
 
 	/* add also some padding for lines so it fits better */
-	mts->row_height = get_cell_height (GTK_TREE_VIEW (mts->list_view)) + 2;
+	if (!gtk_widget_get_realized (GTK_WIDGET (mts->list_view))) {
+		mts->row_height = get_cell_height (GTK_TREE_VIEW (mts->list_view)) + 2;
+		mts->attendees_spacer_height = mts->row_height * 2 - 6;
+		gtk_widget_set_size_request (mts->attendees_vbox_spacer, 1, mts->attendees_spacer_height);
+	}
 	mts->col_width = max_hour_width + 6;
 
-	e_meeting_time_selector_save_position (mts, &saved_time);
-	e_meeting_time_selector_recalc_grid (mts);
-	e_meeting_time_selector_restore_position (mts, &saved_time);
+	if (mts->auto_scroll_x != -1) {
+		e_meeting_time_selector_recalc_grid (mts);
+		e_meeting_time_selector_ensure_meeting_time_shown (mts);
+	} else {
+		e_meeting_time_selector_save_position (mts, &saved_time);
+		e_meeting_time_selector_recalc_grid (mts);
+		e_meeting_time_selector_restore_position (mts, &saved_time);
+	}
 
 	gtk_widget_set_size_request (mts->display_top, -1, mts->row_height * 3 + 4);
 
-	/*
-	 * FIXME: I can't find a way to get the treeview header heights
-	 * other than the below but it isn't nice to realize that widget here
-	 *
- *
-	gtk_widget_realize (mts->list_view);
-	gdk_window_get_position (
-		gtk_tree_view_get_bin_window (GTK_TREE_VIEW (mts->list_view)),
-		NULL, &maxheight);
-	gtk_widget_set_size_request (mts->attendees_vbox_spacer, 1, mts->row_height * 3 - maxheight);
- *
-	*/
+	if (mts->vadjustment)
+		gtk_adjustment_set_step_increment (mts->vadjustment, mts->row_height);
 
-	gtk_widget_set_size_request (mts->attendees_vbox_spacer, 1, mts->row_height * 2 - 6);
-
-	widget = mts->display_main;
-
-	adjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (widget));
-	gtk_adjustment_set_step_increment (adjustment, mts->day_width);
-
-	adjustment = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (widget));
-	gtk_adjustment_set_step_increment (adjustment, mts->row_height);
+	if (mts->list_view && gtk_widget_get_realized (GTK_WIDGET (mts->list_view)))
+		e_meeting_time_selector_update_row_geometry (mts);
 
 	g_object_unref (layout);
 	pango_font_metrics_unref (font_metrics);
@@ -1163,37 +1345,6 @@ e_meeting_time_selector_draw_shadow (EMeetingTimeSelector *mts,
 		(gdouble) allocation.height + allocation.height + 4);
 
 	cairo_restore (cr);
-}
-
-/* When the main canvas scrolls, we scroll the other canvases. */
-static void
-e_meeting_time_selector_hadjustment_changed (GtkAdjustment *adjustment,
-                                             EMeetingTimeSelector *mts)
-{
-	GtkAdjustment *hadjustment;
-	GtkScrollable *scrollable;
-	gdouble value;
-
-	scrollable = GTK_SCROLLABLE (mts->display_top);
-	hadjustment = gtk_scrollable_get_hadjustment (scrollable);
-
-	value = gtk_adjustment_get_value (adjustment);
-	gtk_adjustment_set_value (hadjustment, value);
-}
-
-static void
-e_meeting_time_selector_vadjustment_changed (GtkAdjustment *adjustment,
-                                             EMeetingTimeSelector *mts)
-{
-	GtkAdjustment *vadjustment;
-	GtkScrollable *scrollable;
-	gdouble value;
-
-	scrollable = GTK_SCROLLABLE (mts->list_view);
-	vadjustment = gtk_scrollable_get_vadjustment (scrollable);
-
-	value = gtk_adjustment_get_value (adjustment);
-	gtk_adjustment_set_value (vadjustment, value);
 }
 
 void
@@ -1258,6 +1409,7 @@ e_meeting_time_selector_set_meeting_time (EMeetingTimeSelector *mts,
 	mts->meeting_end_time.minute = end_minute;
 
 	mts->meeting_positions_valid = FALSE;
+	mts->auto_scroll_x = -1;
 
 	gtk_widget_queue_draw (mts->display_top);
 	gtk_widget_queue_draw (mts->display_main);
@@ -1265,6 +1417,8 @@ e_meeting_time_selector_set_meeting_time (EMeetingTimeSelector *mts,
 	/* Set the times in the EDateEdit widgets. */
 	e_meeting_time_selector_update_start_date_edit (mts);
 	e_meeting_time_selector_update_end_date_edit (mts);
+
+	e_meeting_time_selector_ensure_meeting_time_shown (mts);
 
 	g_signal_emit (mts, signals[CHANGED], 0);
 
@@ -1411,8 +1565,12 @@ e_meeting_time_selector_refresh_cb (gpointer data)
 
 		mts->last_cursor_set = GDK_LEFT_PTR;
 
-		e_meeting_time_selector_item_set_normal_cursor (E_MEETING_TIME_SELECTOR_ITEM (mts->item_top));
-		e_meeting_time_selector_item_set_normal_cursor (E_MEETING_TIME_SELECTOR_ITEM (mts->item_main));
+		if (mts->display_top != NULL)
+			e_meeting_time_selector_display_set_normal_cursor (
+				E_MEETING_TIME_SELECTOR_DISPLAY (mts->display_top));
+		if (mts->display_main != NULL)
+			e_meeting_time_selector_display_set_normal_cursor (
+				E_MEETING_TIME_SELECTOR_DISPLAY (mts->display_main));
 	}
 
 	if (mts->display_top != NULL)
@@ -1433,7 +1591,7 @@ e_meeting_time_selector_refresh_free_busy (EMeetingTimeSelector *mts,
 	EMeetingTime start, end;
 
 	/* nothing to refresh, lets not leak a busy cursor */
-	if (e_meeting_store_count_actual_attendees (mts->model) <= 0)
+	if (e_meeting_store_get_num_rows (mts->model) <= 0)
 		return;
 
 	start = mts->meeting_start_time;
@@ -1473,7 +1631,7 @@ e_meeting_time_selector_refresh_free_busy (EMeetingTimeSelector *mts,
 	if (all) {
 		gint i;
 
-		for (i = 0; i < e_meeting_store_count_actual_attendees (mts->model); i++)
+		for (i = 0; i < e_meeting_store_count_free_busy_attendees (mts->model); i++)
 			g_object_ref (mts);
 	} else {
 		g_object_ref (mts);
@@ -1667,8 +1825,8 @@ e_meeting_time_selector_autopick (EMeetingTimeSelector *mts,
 
 		/* Step through each attendee, checking if the meeting time
 		 * intersects one of the attendees busy periods. */
-		for (row = 0; row < e_meeting_store_count_actual_attendees (mts->model); row++) {
-			attendee = e_meeting_store_find_attendee_at_row (mts->model, row);
+		for (row = 0; row < e_meeting_store_get_num_rows (mts->model); row++) {
+			attendee = e_meeting_store_find_busy_attendee_at_row (mts->model, row);
 
 			/* Skip optional people if they don't matter. */
 			if (skip_optional && e_meeting_attendee_get_atype (attendee) == E_MEETING_ATTENDEE_OPTIONAL_PERSON)
@@ -1725,6 +1883,7 @@ e_meeting_time_selector_autopick (EMeetingTimeSelector *mts,
 			mts->meeting_start_time = start_time;
 			mts->meeting_end_time = end_time;
 			mts->meeting_positions_valid = FALSE;
+			mts->auto_scroll_x = -1;
 			gtk_widget_queue_draw (mts->display_top);
 			gtk_widget_queue_draw (mts->display_main);
 
@@ -2103,12 +2262,7 @@ e_meeting_time_selector_recalc_grid (EMeetingTimeSelector *mts)
 	/* Add one pixel for the extra vertical grid line. */
 	mts->day_width++;
 
-	gnome_canvas_set_scroll_region (
-		GNOME_CANVAS (mts->display_top),
-		0, 0,
-		mts->day_width * E_MEETING_TIME_SELECTOR_DAYS_SHOWN,
-		mts->row_height * 3);
-	e_meeting_time_selector_update_main_canvas_scroll_region (mts);
+	e_meeting_time_selector_update_scroll_region (mts);
 
 	e_meeting_time_selector_recalc_date_format (mts);
 	mts->meeting_positions_valid = FALSE;
@@ -2119,11 +2273,9 @@ static void
 e_meeting_time_selector_save_position (EMeetingTimeSelector *mts,
                                        EMeetingTime *mtstime)
 {
-	gint scroll_x, scroll_y;
+	gint scroll_x;
 
-	gnome_canvas_get_scroll_offsets (
-		GNOME_CANVAS (mts->display_main),
-		&scroll_x, &scroll_y);
+	scroll_x = (gint) gtk_adjustment_get_value (mts->hadjustment);
 	e_meeting_time_selector_calculate_time (mts, scroll_x, mtstime);
 }
 
@@ -2132,16 +2284,11 @@ static void
 e_meeting_time_selector_restore_position (EMeetingTimeSelector *mts,
                                           EMeetingTime *mtstime)
 {
-	gint scroll_x, scroll_y, new_scroll_x;
+	gint new_scroll_x;
 
 	new_scroll_x = e_meeting_time_selector_calculate_time_position (
 		mts, mtstime);
-	gnome_canvas_get_scroll_offsets (
-		GNOME_CANVAS (mts->display_main),
-		&scroll_x, &scroll_y);
-	gnome_canvas_scroll_to (
-		GNOME_CANVAS (mts->display_main),
-		new_scroll_x, scroll_y);
+	gtk_adjustment_set_value (mts->hadjustment, new_scroll_x);
 }
 
 /* This returns the x pixel coords of the meeting time in the entire scroll
@@ -2278,18 +2425,6 @@ e_meeting_time_selector_recalc_date_format (EMeetingTimeSelector *mts)
 	g_free (str);
 }
 
-/* Turn off the background of the canvas windows. This reduces flicker
- * considerably when scrolling. (Why isn't it in GnomeCanvas?). */
-static void
-e_meeting_time_selector_on_canvas_realized (GtkWidget *widget,
-                                            EMeetingTimeSelector *mts)
-{
-	GdkWindow *window;
-
-	window = gtk_layout_get_bin_window (GTK_LAYOUT (widget));
-	gdk_window_set_background_pattern (window, NULL);
-}
-
 /* This is called when the meeting start time GnomeDateEdit is changed,
  * either via the "date_changed". "time_changed" or "activate" signals on one
  * of the GtkEntry widgets. So don't use the widget parameter since it may be
@@ -2329,6 +2464,7 @@ e_meeting_time_selector_on_start_time_changed (GtkWidget *widget,
 	e_meeting_time_selector_update_end_date_edit (mts);
 
 	mts->meeting_positions_valid = FALSE;
+	mts->auto_scroll_x = -1;
 	e_meeting_time_selector_ensure_meeting_time_shown (mts);
 	gtk_widget_queue_draw (mts->display_top);
 	gtk_widget_queue_draw (mts->display_main);
@@ -2378,6 +2514,7 @@ e_meeting_time_selector_on_end_time_changed (GtkWidget *widget,
 	}
 
 	mts->meeting_positions_valid = FALSE;
+	mts->auto_scroll_x = -1;
 	e_meeting_time_selector_ensure_meeting_time_shown (mts);
 	gtk_widget_queue_draw (mts->display_top);
 	gtk_widget_queue_draw (mts->display_main);
@@ -2423,9 +2560,17 @@ e_meeting_time_selector_on_canvas_size_allocate (GtkWidget *widget,
                                                  GtkAllocation *allocation,
                                                  EMeetingTimeSelector *mts)
 {
-	e_meeting_time_selector_update_main_canvas_scroll_region (mts);
+	e_meeting_time_selector_update_scroll_region (mts);
 
 	e_meeting_time_selector_ensure_meeting_time_shown (mts);
+}
+
+static void
+e_meeting_time_selector_on_list_view_size_allocate (GtkWidget *widget,
+                                                    GtkAllocation *allocation,
+                                                    EMeetingTimeSelector *mts)
+{
+	e_meeting_time_selector_queue_row_geometry (mts);
 }
 
 static gboolean
@@ -2460,8 +2605,6 @@ e_meeting_time_selector_on_canvas_query_tooltip (GtkWidget *widget,
 	EMeetingAttendee *attendee = NULL;
 	EMeetingFreeBusyPeriod *period = NULL;
 	EMeetingXfbData *xfb = NULL;
-	GtkScrollable *scrollable = NULL;
-	GtkAdjustment *adjustment = NULL;
 	const GArray *periods = NULL;
 	gint scroll_x = 0;
 	gint scroll_y = 0;
@@ -2471,27 +2614,24 @@ e_meeting_time_selector_on_canvas_query_tooltip (GtkWidget *widget,
 	gint ii = 0;
 	gchar *tt_text = NULL;
 
-	g_return_val_if_fail (GNOME_IS_CANVAS (widget), FALSE);
+	g_return_val_if_fail (E_IS_MEETING_TIME_SELECTOR_DISPLAY (widget), FALSE);
 	g_return_val_if_fail (GTK_IS_TOOLTIP (tooltip), FALSE);
 	g_return_val_if_fail (E_IS_MEETING_TIME_SELECTOR (user_data), FALSE);
 
 	mts = E_MEETING_TIME_SELECTOR (user_data);
 
-	scrollable = GTK_SCROLLABLE (widget);
-	adjustment = gtk_scrollable_get_hadjustment (scrollable);
-	scroll_x = (gint) gtk_adjustment_get_value (adjustment);
-	adjustment = gtk_scrollable_get_vadjustment (scrollable);
-	scroll_y = (gint) gtk_adjustment_get_value (adjustment);
+	scroll_x = (gint) gtk_adjustment_get_value (mts->hadjustment);
+	scroll_y = (gint) gtk_adjustment_get_value (mts->vadjustment);
 
 	/* calculate the attendee index (row) we're at */
-	row = (scroll_y + y) / mts->row_height;
+	row = e_meeting_time_selector_find_row_at_y (mts, scroll_y + y);
 
 	/* no tooltip if we have no attendee in the row */
-	if (row > e_meeting_store_count_actual_attendees (mts->model) - 1)
+	if (row < 0 || row >= e_meeting_store_get_num_rows (mts->model))
 		return FALSE;
 
 	/* no tooltip if attendee has no calendar info */
-	attendee = e_meeting_store_find_attendee_at_row (mts->model, row);
+	attendee = e_meeting_store_find_busy_attendee_at_row (mts->model, row);
 	g_return_val_if_fail (E_IS_MEETING_ATTENDEE (attendee), FALSE);
 	if (!e_meeting_attendee_get_has_calendar_info (attendee))
 		return FALSE;
@@ -2569,24 +2709,47 @@ e_meeting_time_selector_on_canvas_query_tooltip (GtkWidget *widget,
 	return TRUE;
 }
 
-/* This updates the canvas scroll regions according to the number of attendees.
- * If the total height needed is less than the height of the canvas, we must
- * use the height of the canvas, or it causes problems. */
 static void
-e_meeting_time_selector_update_main_canvas_scroll_region (EMeetingTimeSelector *mts)
+e_meeting_time_selector_update_scroll_region (EMeetingTimeSelector *mts)
 {
 	GtkAllocation allocation;
-	gint height;
+	gdouble page_size, upper;
+
+	if (!mts->hadjustment)
+		return;
 
 	gtk_widget_get_allocation (mts->display_main, &allocation);
-	height = mts->row_height * (e_meeting_store_count_actual_attendees (mts->model) + 2);
-	height = MAX (height, allocation.height);
 
-	gnome_canvas_set_scroll_region (
-		GNOME_CANVAS (mts->display_main),
-		0, 0,
-		mts->day_width * E_MEETING_TIME_SELECTOR_DAYS_SHOWN,
-		height);
+	page_size = MAX (allocation.width, 1);
+	upper = MAX (mts->day_width * E_MEETING_TIME_SELECTOR_DAYS_SHOWN, page_size);
+
+	gtk_adjustment_configure (mts->hadjustment,
+		gtk_adjustment_get_value (mts->hadjustment),
+		0, upper,
+		mts->day_width, page_size / 2, page_size);
+}
+
+static void
+e_meeting_time_selector_on_hadjustment_value_changed_cb (GtkAdjustment *adjustment,
+							 EMeetingTimeSelector *mts)
+{
+	if (mts->auto_scroll_x != (gint) gtk_adjustment_get_value (adjustment))
+		mts->auto_scroll_x = -1;
+}
+
+static void
+e_meeting_time_selector_update_vscrollbar_cb (GtkAdjustment *adjustment,
+					      EMeetingTimeSelector *mts)
+{
+	gdouble upper, page_size;
+
+	if (!mts->vscrollbar)
+		return;
+
+	upper = gtk_adjustment_get_upper (adjustment);
+	page_size = gtk_adjustment_get_page_size (adjustment);
+
+	gtk_widget_set_visible (mts->vscrollbar, upper > page_size);
 }
 
 /* This changes the meeting time based on the given x coordinate and whether
@@ -2599,14 +2762,12 @@ e_meeting_time_selector_drag_meeting_time (EMeetingTimeSelector *mts,
                                            gint x)
 {
 	EMeetingTime first_time, last_time, drag_time, *time_to_set;
-	gint scroll_x, scroll_y, canvas_width;
+	gint scroll_x, canvas_width;
 	gboolean set_both_times = FALSE;
 	GtkAllocation allocation;
 
 	/* Get the x coords of visible part of the canvas. */
-	gnome_canvas_get_scroll_offsets (
-		GNOME_CANVAS (mts->display_main),
-		&scroll_x, &scroll_y);
+	scroll_x = (gint) gtk_adjustment_get_value (mts->hadjustment);
 	gtk_widget_get_allocation (mts->display_main, &allocation);
 	canvas_width = allocation.width;
 
@@ -2724,6 +2885,7 @@ e_meeting_time_selector_drag_meeting_time (EMeetingTimeSelector *mts,
 
 	/* Mark the calculated positions as invalid. */
 	mts->meeting_positions_valid = FALSE;
+	mts->auto_scroll_x = -1;
 
 	/* Redraw the canvases. */
 	gtk_widget_queue_draw (mts->display_top);
@@ -2752,7 +2914,7 @@ e_meeting_time_selector_timeout_handler (gpointer data)
 {
 	EMeetingTimeSelector *mts;
 	EMeetingTime drag_time, *time_to_set;
-	gint scroll_x, max_scroll_x, scroll_y, canvas_width;
+	gint scroll_x, max_scroll_x, canvas_width;
 	gint scroll_speed, scroll_offset;
 	gboolean set_both_times = FALSE;
 	GtkAllocation allocation;
@@ -2764,9 +2926,7 @@ e_meeting_time_selector_timeout_handler (gpointer data)
 		return TRUE;
 
 	/* Get the x coords of visible part of the canvas. */
-	gnome_canvas_get_scroll_offsets (
-		GNOME_CANVAS (mts->display_main),
-		&scroll_x, &scroll_y);
+	scroll_x = (gint) gtk_adjustment_get_value (mts->hadjustment);
 	gtk_widget_get_allocation (mts->display_main, &allocation);
 	canvas_width = allocation.width;
 
@@ -2864,6 +3024,7 @@ e_meeting_time_selector_timeout_handler (gpointer data)
 
 	/* Mark the calculated positions as invalid. */
 	mts->meeting_positions_valid = FALSE;
+	mts->auto_scroll_x = -1;
 
 	/* Set the times in the GnomeDateEdit widgets. */
 	if (set_both_times
@@ -2880,16 +3041,9 @@ e_meeting_time_selector_timeout_handler (gpointer data)
 		g_signal_emit (mts, signals[CHANGED], 0);
 
  scroll:
-	/* Redraw the canvases. We freeze and thaw the layouts so that they
-	 * get redrawn completely. Otherwise the pixels get scrolled left or
-	 * right which is not good for us (since our vertical bars have been
-	 * moved) and causes flicker. */
-	gnome_canvas_scroll_to (
-		GNOME_CANVAS (mts->display_main),
-		scroll_x, scroll_y);
-	gnome_canvas_scroll_to (
-		GNOME_CANVAS (mts->display_top),
-		scroll_x, scroll_y);
+	gtk_adjustment_set_value (mts->hadjustment, scroll_x);
+	gtk_widget_queue_draw (mts->display_top);
+	gtk_widget_queue_draw (mts->display_main);
 
 	return TRUE;
 }
@@ -2937,14 +3091,15 @@ e_meeting_time_selector_update_end_date_edit (EMeetingTimeSelector *mts)
 }
 
 /* This ensures that the meeting time is shown on screen, by scrolling the
- * canvas and possibly by changing the range of dates shown in the canvas. */
+ * displays and possibly by changing the range of dates shown in them. */
 static void
 e_meeting_time_selector_ensure_meeting_time_shown (EMeetingTimeSelector *mts)
 {
-	gint start_x, end_x, scroll_x, scroll_y;
-	gint new_scroll_x;
+	gint start_x = 0, end_x = 0, scroll_x, canvas_width, new_scroll_x;
 	GtkAllocation allocation;
-	EMeetingTime time;
+
+	if (!mts->hadjustment || !mts->display_main)
+		return;
 
 	/* Check if we need to change the range of dates shown. */
 	if (g_date_compare (&mts->meeting_start_time.date,
@@ -2956,26 +3111,36 @@ e_meeting_time_selector_ensure_meeting_time_shown (EMeetingTimeSelector *mts)
 		gtk_widget_queue_draw (mts->display_main);
 	}
 
-	/* If all of the meeting time is visible, just return. */
-	if (e_meeting_time_selector_get_meeting_time_positions (mts, &start_x,
-							    &end_x)) {
-		time.date = mts->meeting_start_time.date;
-		time.hour = 0;
-		time.minute = 0;
-		start_x = e_meeting_time_selector_calculate_time_position (mts, &time);
+	scroll_x = (gint) gtk_adjustment_get_value (mts->hadjustment);
+	gtk_widget_get_allocation (mts->display_main, &allocation);
+	canvas_width = allocation.width;
+
+	if (!e_meeting_time_selector_get_meeting_time_positions (mts, &start_x, &end_x)) {
+		start_x = e_meeting_time_selector_calculate_time_position (mts, &mts->meeting_start_time);
+		end_x = e_meeting_time_selector_calculate_time_position (mts, &mts->meeting_end_time);
 	}
 
-	gnome_canvas_get_scroll_offsets (
-		GNOME_CANVAS (mts->display_main),
-		&scroll_x, &scroll_y);
-	gtk_widget_get_allocation (mts->display_main, &allocation);
-	if (start_x > scroll_x && end_x <= scroll_x + allocation.width)
+	/* If all of the meeting time is visible, just return. */
+	if (mts->initial_scroll_done &&
+	    start_x >= scroll_x && end_x <= scroll_x + canvas_width &&
+	    scroll_x != mts->auto_scroll_x)
 		return;
 
-	new_scroll_x = start_x;
-	gnome_canvas_scroll_to (
-		GNOME_CANVAS (mts->display_main),
-		new_scroll_x, scroll_y);
+	new_scroll_x = (start_x + end_x) / 2 - canvas_width / 2;
+	new_scroll_x = CLAMP (new_scroll_x,
+			      (gint) gtk_adjustment_get_lower (mts->hadjustment),
+			      (gint) (gtk_adjustment_get_upper (mts->hadjustment) -
+				      gtk_adjustment_get_page_size (mts->hadjustment)));
+
+	if (canvas_width > 1)
+		mts->initial_scroll_done = TRUE;
+
+	if (new_scroll_x == scroll_x)
+		return;
+
+	mts->auto_scroll_x = new_scroll_x;
+
+	gtk_adjustment_set_value (mts->hadjustment, new_scroll_x);
 }
 
 /* This updates the range of dates shown in the canvas, to make sure that the
@@ -2992,6 +3157,8 @@ e_meeting_time_selector_update_dates_shown (EMeetingTimeSelector *mts)
 	g_date_add_days (
 		&mts->last_date_shown,
 		E_MEETING_TIME_SELECTOR_DAYS_SHOWN - 1);
+
+	mts->meeting_positions_valid = FALSE;
 }
 
 /* This checks if the time's hour is over 24 or its minute is over 60 and if
@@ -3134,8 +3301,8 @@ row_inserted_cb (GtkTreeModel *model,
 {
 	EMeetingTimeSelector *mts = E_MEETING_TIME_SELECTOR (data);
 	gint row = gtk_tree_path_get_indices (path)[0];
-	/* Update the scroll region. */
-	e_meeting_time_selector_update_main_canvas_scroll_region (mts);
+
+	e_meeting_time_selector_queue_row_geometry (mts);
 
 	/* Redraw */
 	gtk_widget_queue_draw (mts->display_top);
@@ -3165,8 +3332,7 @@ row_deleted_cb (GtkTreeModel *model,
 {
 	EMeetingTimeSelector *mts = E_MEETING_TIME_SELECTOR (data);
 
-	/* Update the scroll region. */
-	e_meeting_time_selector_update_main_canvas_scroll_region (mts);
+	e_meeting_time_selector_queue_row_geometry (mts);
 
 	/* Redraw */
 	gtk_widget_queue_draw (mts->display_top);

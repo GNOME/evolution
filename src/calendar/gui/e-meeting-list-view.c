@@ -196,7 +196,9 @@ value_edited (GtkTreeView *view,
 	GtkTreePath *treepath = gtk_tree_path_new_from_string (path);
 	gint row = gtk_tree_path_get_indices (treepath)[0];
 
-	e_meeting_store_set_value (model, row, col, text);
+	if (e_meeting_store_find_attendee_at_row (model, row) != e_meeting_store_get_organizer_attendee (model))
+		e_meeting_store_set_value (model, row, col, text);
+
 	gtk_tree_path_free (treepath);
 }
 
@@ -497,6 +499,10 @@ role_edited_cb (GtkCellRenderer *renderer,
 	EMeetingAttendee *attendee;
 
 	attendee = e_meeting_store_find_attendee_at_row (model, row);
+	if (attendee == e_meeting_store_get_organizer_attendee (model)) {
+		gtk_tree_path_free (treepath);
+		return;
+	}
 	e_meeting_list_view_remove_attendee_from_name_selector (E_MEETING_LIST_VIEW (view), attendee);
 	e_meeting_store_set_value (model, row, E_MEETING_STORE_ROLE_COL, text);
 	e_meeting_list_view_add_attendee_to_name_selector (E_MEETING_LIST_VIEW (view), attendee);
@@ -1020,6 +1026,7 @@ name_selector_dialog_close_cb (ENameSelectorDialog *dialog,
 	EMeetingStore *store;
 	const GPtrArray *attendees;
 	gint i;
+	guint ii;
 	GSList		  *la = NULL, *l;
 
 	name_selector_model = e_name_selector_peek_model (view->priv->name_selector);
@@ -1027,7 +1034,12 @@ name_selector_dialog_close_cb (ENameSelectorDialog *dialog,
 	attendees = e_meeting_store_get_attendees (store);
 
 	/* get all the email ids of the attendees */
-	g_ptr_array_foreach ((GPtrArray *) attendees, (GFunc) add_to_list, &la);
+	for (ii = 0; ii < attendees->len; ii++) {
+		EMeetingAttendee *attendee = g_ptr_array_index (attendees, ii);
+
+		if (attendee != e_meeting_store_get_organizer_attendee (store))
+			add_to_list (attendee, &la);
+	}
 
 	for (i = 0; sections[i] != NULL; i++) {
 		EDestinationStore *destination_store;

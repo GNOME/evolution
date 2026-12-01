@@ -27,6 +27,9 @@
 
 struct _EMeetingStorePrivate {
 	GPtrArray *attendees;
+	GPtrArray *fb_attendees;
+	EMeetingAttendee *organizer_attendee;
+	gchar *organizer_address;
 	gint stamp;
 
 	ECalClient *client;
@@ -728,6 +731,8 @@ meeting_store_finalize (GObject *object)
 	for (i = 0; i < self->priv->attendees->len; i++)
 		g_object_unref (g_ptr_array_index (self->priv->attendees, i));
 	g_ptr_array_free (self->priv->attendees, TRUE);
+	g_ptr_array_free (self->priv->fb_attendees, TRUE);
+	g_clear_pointer (&self->priv->organizer_address, g_free);
 
 	g_clear_object (&self->priv->client);
 
@@ -811,6 +816,7 @@ e_meeting_store_init (EMeetingStore *store)
 	store->priv = e_meeting_store_get_instance_private (store);
 
 	store->priv->attendees = g_ptr_array_new ();
+	store->priv->fb_attendees = g_ptr_array_new ();
 	store->priv->refresh_queue = g_ptr_array_new ();
 	store->priv->refresh_data = g_hash_table_new_full (
 		g_str_hash, g_str_equal, g_free, NULL);
@@ -969,6 +975,35 @@ e_meeting_store_set_show_address (EMeetingStore *store,
 }
 
 static void
+rebuild_free_busy_attendees (EMeetingStore *store)
+{
+	EMeetingStorePrivate *priv = store->priv;
+	gint ii;
+
+	g_ptr_array_set_size (priv->fb_attendees, 0);
+
+	for (ii = 0; ii < priv->attendees->len; ii++) {
+		EMeetingAttendee *attendee;
+		const gchar *address;
+
+		attendee = g_ptr_array_index (priv->attendees, ii);
+
+		if (attendee == priv->organizer_attendee) {
+			if (priv->organizer_address != NULL)
+				g_ptr_array_add (priv->fb_attendees, attendee);
+			continue;
+		}
+
+		address = e_meeting_attendee_get_address (attendee);
+		if (priv->organizer_address != NULL && address != NULL &&
+		    g_ascii_strcasecmp (e_cal_util_strip_mailto (address), priv->organizer_address) == 0)
+			continue;
+
+		g_ptr_array_add (priv->fb_attendees, attendee);
+	}
+}
+
+static void
 attendee_changed_cb (EMeetingAttendee *attendee,
                      gpointer data)
 {
@@ -986,6 +1021,8 @@ attendee_changed_cb (EMeetingAttendee *attendee,
 
 	if (row == -1)
 		return;
+
+	rebuild_free_busy_attendees (store);
 
 	path = gtk_tree_path_new ();
 	gtk_tree_path_append_index (path, row);
@@ -1015,6 +1052,8 @@ e_meeting_store_add_attendee (EMeetingStore *store,
 	get_iter (GTK_TREE_MODEL (store), &iter, path);
 	gtk_tree_model_row_inserted (GTK_TREE_MODEL (store), path, &iter);
 	gtk_tree_path_free (path);
+
+	rebuild_free_busy_attendees (store);
 }
 
 EMeetingAttendee *
@@ -1059,6 +1098,11 @@ e_meeting_store_remove_attendee (EMeetingStore *store,
 	}
 
 	if (row != -1) {
+		if (attendee == store->priv->organizer_attendee) {
+			store->priv->organizer_attendee = NULL;
+			g_clear_pointer (&store->priv->organizer_address, g_free);
+		}
+
 		g_ptr_array_remove_index (store->priv->attendees, row);
 
 		path = gtk_tree_path_new ();
@@ -1067,32 +1111,37 @@ e_meeting_store_remove_attendee (EMeetingStore *store,
 		gtk_tree_path_free (path);
 
 		g_object_unref (attendee);
+
+		rebuild_free_busy_attendees (store);
 	}
 }
 
 void
 e_meeting_store_remove_all_attendees (EMeetingStore *store)
 {
-	gint i, j, k;
+	g_return_if_fail (E_IS_MEETING_STORE (store));
 
-	for (i = 0, j = e_meeting_store_count_actual_attendees (store), k = 0;
-	     i < j; i++) {
-		/* Always try to remove the attendee at index 0 since
-		 * it is the only one that will continue to exist until
-		 * all attendees are removed. */
+	while (store->priv->attendees->len > 0) {
 		EMeetingAttendee *attendee;
 		GtkTreePath *path;
 
-		attendee = g_ptr_array_index (store->priv->attendees, k);
-		g_ptr_array_remove_index (store->priv->attendees, k);
+		attendee = g_ptr_array_index (store->priv->attendees, 0);
+		if (attendee == store->priv->organizer_attendee)
+			store->priv->organizer_attendee = NULL;
+
+		g_ptr_array_remove_index (store->priv->attendees, 0);
 
 		path = gtk_tree_path_new ();
-		gtk_tree_path_append_index (path, k);
+		gtk_tree_path_append_index (path, 0);
 		gtk_tree_model_row_deleted (GTK_TREE_MODEL (store), path);
 		gtk_tree_path_free (path);
 
 		g_object_unref (attendee);
 	}
+
+	g_clear_pointer (&store->priv->organizer_address, g_free);
+
+	rebuild_free_busy_attendees (store);
 }
 
 /**
@@ -1235,7 +1284,182 @@ e_meeting_store_count_actual_attendees (EMeetingStore *store)
 {
 	g_return_val_if_fail (E_IS_MEETING_STORE (store), 0);
 
+	return store->priv->attendees->len - (store->priv->organizer_attendee ? 1 : 0);
+}
+
+/**
+ * e_meeting_store_get_num_rows:
+ * @store: an #EMeetingStore
+ *
+ * Returns: the number of rows of the @store model, including the organizer row.
+ *
+ * Since: 3.64
+ **/
+gint
+e_meeting_store_get_num_rows (EMeetingStore *store)
+{
+	g_return_val_if_fail (E_IS_MEETING_STORE (store), 0);
+
 	return store->priv->attendees->len;
+}
+
+/**
+ * e_meeting_store_set_organizer:
+ * @store: an #EMeetingStore
+ * @address: (nullable): the organizer's mail address
+ * @cn: (nullable): the organizer's common name
+ *
+ * Sets the organizer of the meeting. A dedicated, non-editable attendee
+ * is kept as the first row of the @store model.
+ *
+ * Since: 3.64
+ **/
+void
+e_meeting_store_set_organizer (EMeetingStore *store,
+			       const gchar *address,
+			       const gchar *cn)
+{
+	EMeetingStorePrivate *priv;
+	EMeetingAttendee *attendee;
+	GtkTreePath *path;
+	GtkTreeIter iter;
+	gchar *normalized;
+
+	g_return_if_fail (E_IS_MEETING_STORE (store));
+
+	priv = store->priv;
+
+	normalized = address ? g_strdup (e_cal_util_strip_mailto (address)) : NULL;
+	if (normalized && !*normalized)
+		g_clear_pointer (&normalized, g_free);
+
+	if (!cn)
+		cn = "";
+
+	if (priv->organizer_attendee != NULL &&
+	    g_strcmp0 (priv->organizer_address, normalized) == 0 &&
+	    g_strcmp0 (e_meeting_attendee_get_cn (priv->organizer_attendee), cn) == 0) {
+		g_free (normalized);
+		return;
+	}
+
+	g_free (priv->organizer_address);
+	priv->organizer_address = normalized;
+
+	if (priv->organizer_attendee == NULL) {
+		attendee = E_MEETING_ATTENDEE (e_meeting_attendee_new ());
+
+		e_meeting_attendee_set_edit_level (attendee, E_MEETING_ATTENDEE_EDIT_NONE);
+		e_meeting_attendee_set_role (attendee, I_CAL_ROLE_CHAIR);
+
+		priv->organizer_attendee = attendee;
+
+		g_object_ref (attendee);
+		g_ptr_array_insert (priv->attendees, 0, attendee);
+		g_signal_connect (
+			attendee, "changed",
+			G_CALLBACK (attendee_changed_cb), store);
+
+		path = gtk_tree_path_new ();
+		gtk_tree_path_append_index (path, 0);
+		get_iter (GTK_TREE_MODEL (store), &iter, path);
+		gtk_tree_model_row_inserted (GTK_TREE_MODEL (store), path, &iter);
+		gtk_tree_path_free (path);
+	}
+
+	e_meeting_attendee_set_cn (priv->organizer_attendee, cn);
+	e_meeting_attendee_set_address (
+		priv->organizer_attendee,
+		priv->organizer_address ? priv->organizer_address : "");
+
+	rebuild_free_busy_attendees (store);
+}
+
+/**
+ * e_meeting_store_get_organizer_attendee:
+ * @store: an #EMeetingStore
+ *
+ * Returns: (transfer none) (nullable): the non-editable organizer attendee, or %NULL
+ *
+ * Since: 3.64
+ **/
+EMeetingAttendee *
+e_meeting_store_get_organizer_attendee (EMeetingStore *store)
+{
+	g_return_val_if_fail (E_IS_MEETING_STORE (store), NULL);
+
+	return store->priv->organizer_attendee;
+}
+
+/**
+ * e_meeting_store_get_free_busy_attendees:
+ * @store: an #EMeetingStore
+ *
+ * Returns: (transfer none): the attendees to look up free/busy information for,
+ *    the organizer first and with duplicated addresses skipped
+ *
+ * Since: 3.64
+ **/
+const GPtrArray *
+e_meeting_store_get_free_busy_attendees (EMeetingStore *store)
+{
+	g_return_val_if_fail (E_IS_MEETING_STORE (store), NULL);
+
+	return store->priv->fb_attendees;
+}
+
+/**
+ * e_meeting_store_count_free_busy_attendees:
+ * @store: an #EMeetingStore
+ *
+ * Returns: the number of attendees of e_meeting_store_get_free_busy_attendees()
+ *
+ * Since: 3.64
+ **/
+gint
+e_meeting_store_count_free_busy_attendees (EMeetingStore *store)
+{
+	g_return_val_if_fail (E_IS_MEETING_STORE (store), 0);
+
+	return store->priv->fb_attendees->len;
+}
+
+/**
+ * e_meeting_store_find_busy_attendee_at_row:
+ * @store: an #EMeetingStore
+ * @row: a row of the @store model
+ *
+ * Returns the attendee to use for free/busy purposes at the given row.
+ * When the row is an attendee with the organizer's address, the organizer
+ * attendee is returned instead, because it holds the looked up data.
+ *
+ * Returns: (transfer none) (nullable): an #EMeetingAttendee, or %NULL
+ *
+ * Since: 3.64
+ **/
+EMeetingAttendee *
+e_meeting_store_find_busy_attendee_at_row (EMeetingStore *store,
+					   gint row)
+{
+	EMeetingAttendee *attendee;
+	const gchar *address;
+
+	g_return_val_if_fail (E_IS_MEETING_STORE (store), NULL);
+	g_return_val_if_fail (ROW_VALID (store, row), NULL);
+
+	attendee = g_ptr_array_index (store->priv->attendees, row);
+
+	if (attendee != store->priv->organizer_attendee &&
+	    store->priv->organizer_attendee != NULL &&
+	    store->priv->organizer_address != NULL) {
+		address = e_meeting_attendee_get_address (attendee);
+
+		if (address != NULL &&
+		    g_ascii_strcasecmp (e_cal_util_strip_mailto (address), store->priv->organizer_address) == 0)
+			return store->priv->organizer_attendee;
+	}
+
+	return attendee;
 }
 
 const GPtrArray *
@@ -1800,20 +2024,18 @@ refresh_busy_periods (gpointer data)
 
 static void
 refresh_queue_add (EMeetingStore *store,
-                   gint row,
+                   EMeetingAttendee *attendee,
                    EMeetingTime *start,
                    EMeetingTime *end,
                    EMeetingStoreRefreshCallback call_back,
                    gpointer data)
 {
 	EMeetingStorePrivate *priv;
-	EMeetingAttendee *attendee;
 	EMeetingStoreQueueData *qdata;
 	gint i;
 
 	priv = store->priv;
 
-	attendee = g_ptr_array_index (priv->attendees, row);
 	if ((attendee == NULL) || !strcmp (e_cal_util_strip_mailto (
 		e_meeting_attendee_get_address (attendee)), ""))
 		return;
@@ -2123,8 +2345,11 @@ e_meeting_store_refresh_all_busy_periods (EMeetingStore *store,
 
 	g_return_if_fail (E_IS_MEETING_STORE (store));
 
-	for (i = 0; i < store->priv->attendees->len; i++)
-		refresh_queue_add (store, i, start, end, call_back, data);
+	for (i = 0; i < store->priv->fb_attendees->len; i++) {
+		refresh_queue_add (
+			store, g_ptr_array_index (store->priv->fb_attendees, i),
+			start, end, call_back, data);
+	}
 }
 
 void
@@ -2137,7 +2362,9 @@ e_meeting_store_refresh_busy_periods (EMeetingStore *store,
 {
 	g_return_if_fail (E_IS_MEETING_STORE (store));
 
-	refresh_queue_add (store, row, start, end, call_back, data);
+	refresh_queue_add (
+		store, e_meeting_store_find_busy_attendee_at_row (store, row),
+		start, end, call_back, data);
 }
 
 guint

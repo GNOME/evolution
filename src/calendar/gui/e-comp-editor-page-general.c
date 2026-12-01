@@ -322,6 +322,13 @@ ecep_general_attendees_remove_clicked_cb (GtkButton *button,
 		gtk_tree_model_get (model, &iter, E_MEETING_STORE_ADDRESS_COL, &address, -1);
 		attendee = e_meeting_store_find_attendee (E_MEETING_STORE (model), address, NULL);
 
+		if (attendee != NULL &&
+		    gtk_tree_path_get_indices (path)[0] == 0 &&
+		    e_meeting_store_get_organizer_attendee (E_MEETING_STORE (model)) != NULL) {
+			g_free (address);
+			continue;
+		}
+
 		if (!attendee) {
 			if (!errors)
 				errors = g_string_new ("");
@@ -486,6 +493,19 @@ ecep_general_get_organizer (ECompEditorPageGeneral *page_general,
 	}
 
 	return valid;
+}
+
+static void
+ecep_general_organizer_combo_box_changed_cb (GtkComboBoxText *combo_box,
+					     ECompEditorPageGeneral *page_general)
+{
+	gchar *organizer_name = NULL, *organizer_mailto = NULL;
+
+	if (ecep_general_get_organizer (page_general, &organizer_name, &organizer_mailto, NULL))
+		e_meeting_store_set_organizer (page_general->priv->meeting_store, organizer_mailto, organizer_name);
+
+	g_free (organizer_name);
+	g_free (organizer_mailto);
 }
 
 static void
@@ -855,7 +875,20 @@ ecep_general_sensitize_widgets (ECompEditorPage *page,
 		delegate_to_many = TRUE;
 
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (page_general->priv->attendees_list_view));
-	any_selected = selection && gtk_tree_selection_count_selected_rows (selection) > 0;
+	if (selection) {
+		if (e_meeting_store_get_organizer_attendee (page_general->priv->meeting_store)) {
+			GList *selected, *link;
+
+			selected = gtk_tree_selection_get_selected_rows (selection, NULL);
+			for (link = selected; link && !any_selected; link = g_list_next (link)) {
+				if (gtk_tree_path_get_indices (link->data)[0] != 0)
+					any_selected = TRUE;
+			}
+			g_list_free_full (selected, (GDestroyNotify) gtk_tree_path_free);
+		} else {
+			any_selected = gtk_tree_selection_count_selected_rows (selection) > 0;
+		}
+	}
 
 	gtk_widget_set_sensitive (page_general->priv->organizer_label, !force_insensitive);
 	gtk_widget_set_sensitive (page_general->priv->organizer_combo_box, !read_only && !force_insensitive);
@@ -1013,6 +1046,9 @@ ecep_general_fill_widgets (ECompEditorPage *page,
 			g_object_unref (attendee);
 		}
 	}
+
+	ecep_general_organizer_combo_box_changed_cb (
+		GTK_COMBO_BOX_TEXT (page_general->priv->organizer_combo_box), page_general);
 }
 
 static gboolean
@@ -1129,6 +1165,9 @@ ecep_general_fill_component (ECompEditorPage *page,
 		for (ii = 0; ii < attendees->len; ii++) {
 			EMeetingAttendee *attendee = g_ptr_array_index (attendees, ii);
 			const gchar *address;
+
+			if (attendee == e_meeting_store_get_organizer_attendee (page_general->priv->meeting_store))
+				continue;
 
 			address = e_cal_util_strip_mailto (e_meeting_attendee_get_address (attendee));
 			if (address) {
@@ -1366,6 +1405,8 @@ ecep_general_constructed (GObject *object)
 
 	g_signal_connect_swapped (page_general->priv->organizer_combo_box, "changed",
 		G_CALLBACK (e_comp_editor_ensure_changed), comp_editor);
+	g_signal_connect (page_general->priv->organizer_combo_box, "changed",
+		G_CALLBACK (ecep_general_organizer_combo_box_changed_cb), page_general);
 
 	widget = gtk_label_new_with_mnemonic (page_general->priv->source_label_text);
 	g_object_set (G_OBJECT (widget),
@@ -1971,6 +2012,9 @@ e_comp_editor_page_general_get_added_attendees (ECompEditorPageGeneral *page_gen
 		EMeetingAttendee *attendee = g_ptr_array_index (attendees, ii);
 		const gchar *address;
 
+		if (attendee == e_meeting_store_get_organizer_attendee (page_general->priv->meeting_store))
+			continue;
+
 		address = e_cal_util_strip_mailto (e_meeting_attendee_get_address (attendee));
 
 		if (address && (!orig_attendees || !g_hash_table_contains (orig_attendees, address)))
@@ -2014,6 +2058,9 @@ e_comp_editor_page_general_get_removed_attendees (ECompEditorPageGeneral *page_g
 	for (ii = 0; ii < attendees->len; ii++) {
 		EMeetingAttendee *attendee = g_ptr_array_index (attendees, ii);
 		const gchar *address;
+
+		if (attendee == e_meeting_store_get_organizer_attendee (page_general->priv->meeting_store))
+			continue;
 
 		address = e_cal_util_strip_mailto (e_meeting_attendee_get_address (attendee));
 		if (address)

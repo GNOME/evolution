@@ -94,7 +94,6 @@ src/calendar/gui/e-estimated-duration-entry.c
 src/calendar/gui/e-meeting-list-view.c
 src/calendar/gui/e-meeting-store.c
 src/calendar/gui/e-meeting-time-sel.c
-src/calendar/gui/e-meeting-time-sel-item.c
 src/calendar/gui/e-month-view.c
 src/calendar/gui/e-month-view-common.c
 src/calendar/gui/e-timezone-entry.c
