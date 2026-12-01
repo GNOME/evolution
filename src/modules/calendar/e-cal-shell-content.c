@@ -510,13 +510,14 @@ cal_shell_content_datepicker_selection_changed_cb (ECalendar *calendar,
 				gint weeks_shown = e_month_view_get_weeks_shown (
 					E_MONTH_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_MONTH]));
 
-				g_date_add_days (&sel_end, 7 * weeks_shown);
+				cal_shell_content_clamp_for_whole_weeks (week_start_day, &sel_start, &sel_end, TRUE);
+				g_date_set_julian (&sel_end, g_date_get_julian (&sel_start) + 7 * weeks_shown - 1);
 			} else {
 				/* whole month */
 				g_date_set_day (&sel_start, 1);
 				g_date_set_day (&sel_end, g_date_get_days_in_month (g_date_get_month (&sel_start), g_date_get_year (&sel_start)) - 1);
+				cal_shell_content_clamp_for_whole_weeks (week_start_day, &sel_start, &sel_end, FALSE);
 			}
-			cal_shell_content_clamp_for_whole_weeks (week_start_day, &sel_start, &sel_end, cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_MONTH);
 
 			e_cal_shell_content_change_view (cal_shell_content, cal_shell_content->priv->current_view, &sel_start, &sel_end, FALSE);
 		} else if (cal_shell_content->priv->current_view == E_CAL_VIEW_KIND_WORKWEEK) {
@@ -2389,11 +2390,35 @@ e_cal_shell_content_get_current_range_dates (ECalShellContent *cal_shell_content
 	*range_end = cal_shell_content->priv->view_end;
 }
 
+static gboolean
+cal_shell_content_range_is_whole_month (const GDate *range_start,
+					const GDate *range_end)
+{
+	GDate probe, month_start, month_end;
+
+	g_return_val_if_fail (range_start != NULL, FALSE);
+	g_return_val_if_fail (range_end != NULL, FALSE);
+
+	probe = *range_start;
+	g_date_add_days (&probe, 6);
+
+	month_start = probe;
+	g_date_set_day (&month_start, 1);
+	month_end = month_start;
+	g_date_add_months (&month_end, 1);
+	g_date_subtract_days (&month_end, 1);
+
+	return g_date_compare (range_start, &month_start) <= 0 &&
+		g_date_compare (range_end, &month_end) >= 0;
+}
+
 static void
 cal_shell_content_move_view_range_relative (ECalShellContent *cal_shell_content,
 					    gint direction)
 {
 	GDate start, end;
+	gboolean by_month;
+	gint weeks_shown, days;
 
 	g_return_if_fail (E_IS_CAL_SHELL_CONTENT (cal_shell_content));
 	g_return_if_fail (direction != 0);
@@ -2423,17 +2448,33 @@ cal_shell_content_move_view_range_relative (ECalShellContent *cal_shell_content,
 			break;
 		case E_CAL_VIEW_KIND_MONTH:
 		case E_CAL_VIEW_KIND_LIST:
-			if (g_date_get_day (&start) != 1) {
-				g_date_add_months (&start, 1);
-				g_date_set_day (&start, 1);
+			by_month = cal_shell_content->priv->current_view != E_CAL_VIEW_KIND_MONTH ||
+				cal_shell_content_range_is_whole_month (&start, &end);
+
+			if (by_month) {
+				if (g_date_get_day (&start) != 1) {
+					g_date_add_months (&start, 1);
+					g_date_set_day (&start, 1);
+				}
+				if (direction > 0)
+					g_date_add_months (&start, direction);
+				else
+					g_date_subtract_months (&start, direction * -1);
+				end = start;
+				g_date_set_day (&end, g_date_get_days_in_month (g_date_get_month (&start), g_date_get_year (&start)));
+				g_date_add_days (&end, 6);
+			} else {
+				weeks_shown = e_month_view_get_weeks_shown (E_MONTH_VIEW (cal_shell_content->priv->views[E_CAL_VIEW_KIND_MONTH]));
+				days = direction * 7 * weeks_shown;
+
+				if (days > 0) {
+					g_date_add_days (&start, days);
+					g_date_add_days (&end, days);
+				} else {
+					g_date_subtract_days (&start, days * -1);
+					g_date_subtract_days (&end, days * -1);
+				}
 			}
-			if (direction > 0)
-				g_date_add_months (&start, direction);
-			else
-				g_date_subtract_months (&start, direction * -1);
-			end = start;
-			g_date_set_day (&end, g_date_get_days_in_month (g_date_get_month (&start), g_date_get_year (&start)));
-			g_date_add_days (&end, 6);
 			break;
 		case E_CAL_VIEW_KIND_YEAR:
 			if (direction > 0) {
