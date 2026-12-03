@@ -156,6 +156,21 @@ preferences_window_row_activated (EPreferencesWindow *window,
 	gtk_stack_set_visible_child_name (GTK_STACK (window->priv->stack), pref_row->page_name);
 }
 
+static gboolean
+preferences_window_listbox_focus_cb (GtkWidget *listbox,
+                                     GtkDirectionType direction,
+                                     EPreferencesWindow *window)
+{
+	/* Let Tab and Shift+Tab leave the list box */
+	if (direction != GTK_DIR_TAB_FORWARD && direction != GTK_DIR_TAB_BACKWARD)
+		return FALSE;
+
+	if (!gtk_container_get_focus_child (GTK_CONTAINER (listbox)))
+		return FALSE;
+
+	return gtk_widget_child_focus (window->priv->stack, direction);
+}
+
 static gint
 on_list_box_sort (GtkListBoxRow *row1,
                   GtkListBoxRow *row2,
@@ -255,6 +270,9 @@ e_preferences_window_init (EPreferencesWindow *window)
 	g_signal_connect_swapped (
 		widget, "row-activated",
 		G_CALLBACK (preferences_window_row_activated), window);
+	g_signal_connect (
+		widget, "focus",
+		G_CALLBACK (preferences_window_listbox_focus_cb), window);
 	gtk_list_box_set_sort_func (GTK_LIST_BOX (widget),
 		on_list_box_sort,
 		NULL, NULL);
