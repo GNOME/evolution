@@ -661,11 +661,10 @@ use_common_book_client (EBookClient *book_client,
 	EContact *contact = info->contact;
 	EContactName *contact_name;
 	GList *contact_email;
-	gchar *query_parts[MAX_QUERY_PARTS + 1];
+	EBookQuery *query_parts[MAX_QUERY_PARTS];
 	gint p = 0;
-	gchar *contact_file_as, *qj;
+	gchar *contact_file_as;
 	EBookQuery *query = NULL;
-	gint i;
 
 	if (book_client == NULL) {
 		info->cb (info->contact, NULL, EAB_CONTACT_MATCH_NONE, info->closure);
@@ -675,7 +674,7 @@ use_common_book_client (EBookClient *book_client,
 
 	contact_file_as = e_contact_get (contact, E_CONTACT_FILE_AS);
 	if (contact_file_as) {
-		query_parts[p++] = g_strdup_printf ("(contains \"file_as\" \"%s\")", contact_file_as);
+		query_parts[p++] = e_book_query_field_test (E_CONTACT_FILE_AS, E_BOOK_QUERY_CONTAINS, contact_file_as);
 		g_free (contact_file_as);
 	}
 
@@ -683,13 +682,13 @@ use_common_book_client (EBookClient *book_client,
 		contact_name = e_contact_get (contact, E_CONTACT_NAME);
 		if (contact_name) {
 			if (contact_name->given && *contact_name->given)
-				query_parts[p++] = g_strdup_printf ("(contains \"full_name\" \"%s\")", contact_name->given);
+				query_parts[p++] = e_book_query_field_test (E_CONTACT_FULL_NAME, E_BOOK_QUERY_CONTAINS, contact_name->given);
 
 			if (contact_name->additional && *contact_name->additional)
-				query_parts[p++] = g_strdup_printf ("(contains \"full_name\" \"%s\")", contact_name->additional);
+				query_parts[p++] = e_book_query_field_test (E_CONTACT_FULL_NAME, E_BOOK_QUERY_CONTAINS, contact_name->additional);
 
 			if (contact_name->family && *contact_name->family)
-				query_parts[p++] = g_strdup_printf ("(contains \"full_name\" \"%s\")", contact_name->family);
+				query_parts[p++] = e_book_query_field_test (E_CONTACT_FULL_NAME, E_BOOK_QUERY_CONTAINS, contact_name->family);
 
 			e_contact_name_free (contact_name);
 		}
@@ -708,7 +707,7 @@ use_common_book_client (EBookClient *book_client,
 						}
 						++s;
 					}
-					query_parts[p++] = g_strdup_printf ("(beginswith \"email\" \"%s\")", addr);
+					query_parts[p++] = e_book_query_field_test (E_CONTACT_EMAIL, E_BOOK_QUERY_BEGINS_WITH, addr);
 					g_free (addr);
 				}
 			}
@@ -718,22 +717,10 @@ use_common_book_client (EBookClient *book_client,
 	}
 
 	/* Build up our full query from the parts. */
-	query_parts[p] = NULL;
-	qj = g_strjoinv (" ", query_parts);
-	for (i = 0; query_parts[i] != NULL; i++)
-		g_free (query_parts[i]);
-	if (p > 1) {
-		gchar *s;
-		s = g_strdup_printf ("(or %s)", qj);
-		query = e_book_query_from_string (s);
-		g_free (s);
-	}
-	else if (p == 1) {
-		query = e_book_query_from_string (qj);
-	}
-	else {
-		query = NULL;
-	}
+	if (p > 1)
+		query = e_book_query_or (p, query_parts, TRUE);
+	else if (p == 1)
+		query = query_parts[0];
 
 	if (query) {
 		gchar *query_str = e_book_query_to_string (query);
@@ -744,7 +731,6 @@ use_common_book_client (EBookClient *book_client,
 	} else
 		query_cb (G_OBJECT (book_client), NULL, info);
 
-	g_free (qj);
 	if (query)
 		e_book_query_unref (query);
 }
