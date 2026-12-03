@@ -4284,6 +4284,90 @@ e_virtual_tree_get_property (GObject *object,
 	}
 }
 
+/* workaround gtk3 bug when placing tooltip */
+static void
+tooltip_window_apply_passthrough (GtkWidget *window)
+{
+	cairo_region_t *region;
+
+	region = cairo_region_create ();
+	gtk_widget_input_shape_combine_region (window, region);
+	cairo_region_destroy (region);
+}
+
+static void
+tooltip_window_realize_cb (GtkWidget *window,
+			   gpointer user_data)
+{
+	tooltip_window_apply_passthrough (window);
+}
+
+static void
+tooltip_window_show_cb (GtkWidget *window,
+			gpointer user_data)
+{
+	tooltip_window_apply_passthrough (window);
+}
+
+static void
+tooltip_window_descendant_map_cb (GtkWidget *widget,
+				  gpointer user_data)
+{
+	tooltip_window_apply_passthrough (GTK_WIDGET (user_data));
+}
+
+static void
+tooltip_window_hook_descendants (GtkWidget *widget,
+				 gpointer user_data)
+{
+	GtkWidget *tooltip_window = user_data;
+
+	if (!g_object_get_data (G_OBJECT (widget), "evtree-tooltip-map-hook")) {
+		g_object_set_data (G_OBJECT (widget), "evtree-tooltip-map-hook", GINT_TO_POINTER (1));
+
+		g_signal_connect_object (widget, "map", G_CALLBACK (tooltip_window_descendant_map_cb), tooltip_window, 0);
+	}
+
+	if (GTK_IS_CONTAINER (widget))
+		gtk_container_forall (GTK_CONTAINER (widget), tooltip_window_hook_descendants, tooltip_window);
+}
+
+static void
+tooltip_window_make_passthrough (GtkWidget *window)
+{
+	if (!g_object_get_data (G_OBJECT (window), "evtree-input-passthrough")) {
+		g_object_set_data (G_OBJECT (window), "evtree-input-passthrough", GINT_TO_POINTER (1));
+
+		g_signal_connect (window, "realize", G_CALLBACK (tooltip_window_realize_cb), NULL);
+		g_signal_connect (window, "show", G_CALLBACK (tooltip_window_show_cb), NULL);
+	}
+
+	tooltip_window_hook_descendants (window, window);
+
+	tooltip_window_apply_passthrough (window);
+}
+
+static void
+virtual_tree_setup_tooltip_window (void)
+{
+	GList *toplevels, *link;
+
+	toplevels = gtk_window_list_toplevels ();
+
+	for (link = toplevels; link; link = link->next) {
+		GtkWidget *window = link->data;
+
+		if (!GTK_IS_WINDOW (window) ||
+		    gtk_window_get_window_type (GTK_WINDOW (window)) != GTK_WINDOW_POPUP ||
+		    gtk_window_get_type_hint (GTK_WINDOW (window)) != GDK_WINDOW_TYPE_HINT_TOOLTIP)
+			continue;
+
+		tooltip_window_make_passthrough (window);
+	}
+
+	g_list_free (toplevels);
+}
+
 static gboolean
 on_query_tooltip (GtkWidget *widget,
 		  gint x,
@@ -4305,6 +4389,8 @@ on_query_tooltip (GtkWidget *widget,
 
 	if (keyboard_tip)
 		return FALSE;
+
+	virtual_tree_setup_tooltip_window ();
 
 	gtk_tree_view_convert_widget_to_bin_window_coords (self->tree_view, x, y, &x, &y);
 
@@ -4452,17 +4538,6 @@ on_query_tooltip (GtkWidget *widget,
 				g_object_get (renderer, "text", &text, NULL);
 
 				if (text && *text) {
-					GdkRectangle tip_rect;
-					gint wx, wy;
-
-					tip_rect.x = cell_rect.x + x_offset;
-					tip_rect.y = cell_rect.y + y_offset;
-					tip_rect.width = w;
-					tip_rect.height = line_height;
-					gtk_tree_view_convert_bin_window_to_widget_coords (self->tree_view, tip_rect.x, tip_rect.y, &wx, &wy);
-					tip_rect.x = wx;
-					tip_rect.y = wy;
-					gtk_tooltip_set_tip_area (tooltip, &tip_rect);
 					gtk_tooltip_set_text (tooltip, text);
 					found = TRUE;
 				}
