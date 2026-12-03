@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: evolution master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
-"POT-Creation-Date: 2026-11-30 13:41+0000\n"
-"PO-Revision-Date: 2026-11-30 17:31+0100\n"
+"POT-Creation-Date: 2026-12-03 21:25+0000\n"
+"PO-Revision-Date: 2026-12-03 23:02+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenščina <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -770,34 +770,52 @@ msgid "Whether to display the end time of events in the week and month views"
 msgstr "Ali naj se prikažejo časi konca dogodkov v tedenskih in mesečnih pogledih"
 
 #: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:113
+msgid "Show appointment transparency in calendar views"
+msgstr "Pokaži prosojnost sestankov v pogledih koledarja"
+
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:114
+#, fuzzy
+#| msgid "Whether to hide cancelled events in the calendar view"
+msgid "Whether to draw appointments marked as free with transparency in the calendar views"
+msgstr "Ali naj bodo preklicani dogodki skriti v pogledu koledarja."
+
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:115
 msgid "Show appointment icons in the month view"
 msgstr "Pokaži ikone sestankov v mesečnem pogledu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:114
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:116
 msgid "Whether to show icons of events in the month view"
 msgstr "Ali naj bodo prikazane ikone dogodkov v mesečnem pogledu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:115
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:117
+msgid "Show appointment icons in the day and week views"
+msgstr "Pokaži ikone sestankov v dnevnem in mesečnem pogledu"
+
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:118
+msgid "Whether to show icons of events in the day and week views"
+msgstr "Ali naj bodo prikazane ikone dogodkov v dnevnem in mesečnem pogledu"
+
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:119
 msgid "Show the memo preview pane"
 msgstr "Pokaži pladenj predogleda opomnikov"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:116
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:120
 msgid "If “true”, show the memo preview pane in the main window"
 msgstr "Izbrana možnost omogoča prikaz pladnja predogleda opomnikov v glavnem oknu."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:117
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:121
 msgid "Show the task preview pane"
 msgstr "Pokaži pladenj predogleda nalog"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:118
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:122
 msgid "If “true”, show the task preview pane in the main window"
 msgstr "Izbrana možnost omogoča prikaz pladnja predogleda nalog v glavnem oknu."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:119
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:123
 msgid "Show tasks in a hierarchical view"
 msgstr "Pokaži naloge v hierarhičnem pogledu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:120
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:124
 msgid ""
 "If “true”, show sub-tasks indented under their parent task; if “false”, show all tasks in a "
 "flat list"
@@ -805,41 +823,41 @@ msgstr ""
 "Če je potrjeno, se podnaloge prikažejo z zamikom pod nadrejeno nalogo; če ni potrjeno, se vse "
 "naloge prikažejo na ploskem seznamu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:121
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:125
 msgid "Show week numbers in Day View, Work Week View, Year view and Date Navigator"
 msgstr ""
 "Pokaži številke tednov v dnevnem in letnem pogledu, pogledu delovnega tedna in krmarju "
 "koledarja"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:122
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:126
 msgid "Whether to show week numbers in various places in the Calendar"
 msgstr "Ali naj bodo številke tednov prikazane na različnih mestih koledarja."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:123
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:127
 msgid "Vertical position for the tag pane"
 msgstr "Položaj pladnja predogleda stikov (navpično)"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:124
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:128
 msgid "Show Tasks and Memos pane in the Calendar view"
 msgstr "Pokaži okno nalog in opomnikov v pogledu koledarja"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:125
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:129
 msgid "Whether to show Tasks and Memos pane in the Calendar view"
 msgstr "Ali naj bosta v pogledu koledarja prikazani tudi okni nalog in opomnikov."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:126
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:130
 msgid "Highlight tasks due today"
 msgstr "Poudari naloge, ki zakasnijo danes"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:127
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:131
 msgid "Whether highlight tasks due today with a special color (task-due-today-color)"
 msgstr "Ali naj se naloge, ki zakasnijo danes, poudarijo s posebno barvo"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:128
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:132
 msgid "Tasks due today color"
 msgstr "Barva nalog, ki zakasnijo danes"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:129
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:133
 msgid ""
 "Background color of tasks that are due today, in “#rrggbb” format. Used together with task-due-"
 "today-highlight"
@@ -847,15 +865,15 @@ msgstr ""
 "Barva ozadja nalog, ki zakasnijo na današnji dan, v obliki »#rrggbb«. Uporabljeno skupaj z "
 "možnostjo poudarjanja danes zakasnelih nalog."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:130
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:134
 msgid "Task preview pane position (horizontal)"
 msgstr "Položaj pladnja predogleda nalog (vodoravno)"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:131
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:135
 msgid "Task layout style"
 msgstr "Slog razporeditve nalog"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:132
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:136
 msgid ""
 "The layout style determines where to place the preview pane in relation to the task list. “0” "
 "(Classic View) places the preview pane below the task list. “1” (Vertical View) places the "
@@ -865,27 +883,27 @@ msgstr ""
 "predstavlja običajni pogled s pladnjem predogleda pod seznamom nalog, »1« pa določa navpični "
 "slog, kjer sta okni eno ob drugem."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:133
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:137
 msgid "Task preview pane position (vertical)"
 msgstr "Položaj pladnja predogleda nalog (navpično)"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:134
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:138
 msgid "Position of the task preview pane when oriented vertically"
 msgstr "Položaj pladnja predogleda nalog, kadar je ta usmerjen navpično."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:135
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:139
 msgid "Highlight overdue tasks"
 msgstr "Poudari zakasnele naloge"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:136
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:140
 msgid "Whether highlight overdue tasks with a special color (task-overdue-color)"
 msgstr "Ali naj se zakasnjene naloge poudarijo s posebno barvo"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:137
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:141
 msgid "Overdue tasks color"
 msgstr "Barva zakasnelih nalog"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:138
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:142
 msgid ""
 "Background color of tasks that are overdue, in “#rrggbb” format. Used together with task-"
 "overdue-highlight."
@@ -893,19 +911,19 @@ msgstr ""
 "Barva ozadja zakasnjenih nalog v obliki »#rrggbb«. Uporabljeno skupaj z možnostjo poudarjanja "
 "zakasnjenih nalog."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:139
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:143
 msgid "Time divisions"
 msgstr "Delitve časa"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:140
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:144
 msgid "Intervals shown in Day and Work Week views, in minutes"
 msgstr "Časovni razmiki prikazani v dnevnemu pogledu in pogledu delovnega tedna v minutah."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:141
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:145
 msgid "Timezone"
 msgstr "Časovni pas"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:142
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:146
 msgid ""
 "The default timezone to use for dates and times in the calendar, as an untranslated Olson "
 "timezone database location like “America/New York”"
@@ -913,94 +931,94 @@ msgstr ""
 "Privzet časovni pas za uporabo časov in datumov v koledarju kot neprevedena podatkovna zbirka "
 "časovnih pasov Olsen; primer: »America/New York«."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:143
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:147
 msgid "Twenty four hour time format"
 msgstr "24-urna oblika časa"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:144
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:148
 msgid "Whether to show times in twenty four hour format instead of using am/pm"
 msgstr "Ali naj bo čas prikazan v 24-urni obliki namesto DOP/POP."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:145
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:149
 msgid "Birthday and anniversary reminder"
 msgstr "Opomnik rojstnih dni in obletnic"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:146
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:150
 msgid "Whether to set a reminder for birthdays and anniversaries"
 msgstr "Ali naj se nastavi opomnik za rojstne dneve in obletnice."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:147
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:151
 msgid "Default appointment reminder"
 msgstr "Privzet opomnik za sestanke"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:148
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:152
 msgid "Whether to set a default reminder for appointments"
 msgstr "Ali naj se nastavi privzet opomnik za sestanke."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:149
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:153
 msgid "Use system timezone"
 msgstr "Uporabi sistemski časovni pas"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:150
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:154
 msgid "Use the system timezone instead of the timezone selected in Evolution"
 msgstr "Uporabi sistemski časovni pas namesto območja določenega v programu Evolution."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:151
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:155
 msgid "First day of the week"
 msgstr "Prvi dan tedna"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:152
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:156
 msgid "Use system week start day"
 msgstr "Uporabi sistemski začetni dan tedna"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:153
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:157
 msgid "Use the GNOME system setting for week start day, instead of the Evolution own setting"
 msgstr ""
 "Uporabite sistemsko nastavitev GNOME za začetni dan tedna namesto lastne nastavitve Evolution"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:154
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:158
 msgid "Monday is a work day"
 msgstr "Ponedeljek je delovni dan"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:155
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:159
 msgid "Tuesday is a work day"
 msgstr "Torej je delovni dan"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:156
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:160
 msgid "Wednesday is a work day"
 msgstr "Sreda je delovni dan"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:157
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:161
 msgid "Thursday is a work day"
 msgstr "Četrtek je delovni dan "
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:158
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:162
 msgid "Friday is a work day"
 msgstr "Petek je delovni dan"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:159
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:163
 msgid "Saturday is a work day"
 msgstr "Sobota je delovni dan"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:160
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:164
 msgid "Sunday is a work day"
 msgstr "Nedelja je delovni dan"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:161
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:165
 msgid "Create events, memos and tasks as Private by default"
 msgstr "Privzeto ustvari dogodke, opomnike in naloge kot zasebne"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:162
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:166
 msgid "Draw events as flat, not shaded."
 msgstr "Izriše dogodke plosko in ne senčeno."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:163
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:167
 msgid ""
 "Whether to order days in the Week View from left to right, rather than from top to bottom."
 msgstr ""
 "Ali naj bodo dnevi v tedenskem pogledu postavljeni z leve na desno, namesto od zgoraj navzdol."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:164
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:168
 msgid ""
 "Allow direct edit of event Summary when clicking on it in the Day, Work Week, Week or Month "
 "view, and direct edit of cells in the Events, Memos and Tasks tables."
@@ -1008,15 +1026,15 @@ msgstr ""
 "Omogočite neposredno urejanje povzetka dogodka ob kliku nanj v pogledu »Dan«, »Delovni teden«, "
 "»Teden« ali »Mesec« ter neposredno urejanje celic v tabelah »Dogodki«, »Opombe« in »Naloge«."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:165
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:169
 msgid "User-defined reminder times, in minutes"
 msgstr "Uporabniško določeni časi opomnikov v minutah"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:166
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:170
 msgid "Whether to use markdown editor for the description in the component editor."
 msgstr "Ali naj bo uporabljen urejevalnik Markdown za opis v urejevalniku."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:167
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:171
 msgid ""
 "Whether click on a header in the events, memos or tasks table can change sort order by the "
 "clicked column."
@@ -1024,23 +1042,23 @@ msgstr ""
 "Ali se, če kliknete na naslov stolpca v preglednici dogodkov, opomb ali nalog, lahko spremeni "
 "vrstni red v stolpcu, na katerega ste kliknili."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:168
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:172
 msgid "Show week day names in the Year View"
 msgstr "Pokaži imena dnevov v letnem pogledu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:169
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:173
 msgid "Show the preview pane in the Year View"
 msgstr "Pokaži pladenj predogleda v letnem pogledu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:170
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:174
 msgid "If “true”, show the preview pane in the Year View"
 msgstr "Izbrana možnost omogoča prikaz pladnja predogleda v letnem pogledu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:171
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:175
 msgid "Year view horizontal pane position"
 msgstr "Položaj vodoravnega pladnja v letnem pogledu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:172
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:176
 msgid ""
 "Position of the horizontal pane, between the year calendar and the list of events for the "
 "selected day in the year view, in pixels"
@@ -1048,11 +1066,11 @@ msgstr ""
 "Položaj vodoravnega pladnja med letnim koledarjem in seznamom nalog za izbran dan v letnem "
 "pogledu, v točkah."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:173
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:177
 msgid "Layout style for the Year View"
 msgstr "Slog razporeditve za letni pogled"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:174
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:178
 msgid ""
 "The layout style determines where to place the preview pane. “0” (Horizontal View) places the "
 "preview pane below the calendar. “1” (Vertical View) places the preview pane next to the "
@@ -1061,27 +1079,27 @@ msgstr ""
 "Slog razporeditve določa, kje je postavljen pladenj predogleda. Vrednost »0« pomeni vodoravni "
 "pogled pod koledarjem, »1« pa določa navpični slog, kjer je pladenj ob koledarju."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:175
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:179
 msgid "Year view horizontal preview position"
 msgstr "Položaj vodoravnega pladnja v letnem pogledu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:176
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:180
 msgid "Position of the horizontal event preview for the year view, in pixels"
 msgstr "Položaj vodoravnega pladnja med predogledom v letnem pogledu, v točkah."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:177
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:181
 msgid "Year view vertical preview position"
 msgstr "Položaj navpičnega pladnja v letnem pogledu"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:178
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:182
 msgid "Position of the vertical event preview for the year view, in pixels"
 msgstr "Položaj navpičnega pladnja predogleda dogodkov v letnem pogledu, določen v točkah"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:179
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:183
 msgid "Shorten event time by minutes"
 msgstr "Skrajšaj čas dogodkov v minutah"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:180
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:184
 msgid ""
 "By how many minutes to shorten new event time. Whether event end or start is changed is "
 "determined by \"shorten-time-end\" setting"
@@ -1089,19 +1107,19 @@ msgstr ""
 "Za koliko minut skrajšati čas novega dogodka. Ali se spremeni začetek ali konec dogodka, je "
 "določeno z nastavitvijo »shorten-time-end«."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:181
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:185
 msgid "Whether to shorten event end time"
 msgstr "Ali naj se končni čas dogodka skrajša"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:182
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:186
 msgid "A pair option for \"shorten-time\" setting, to change the end time or the start time"
 msgstr "Možnost para za nastavitev »skrajšanja časa« za spremembo končnega ali začetnega časa"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:183
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:187
 msgid "Background color for the 'today' day"
 msgstr "Barva ozadja za »današnji« dan"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:184
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:188
 msgid ""
 "Leave empty to use a yellow color derived from the current theme, otherwise use the color of "
 "form `#RRGGBB`"
@@ -1109,21 +1127,21 @@ msgstr ""
 "Pustite prazno, če želite uporabiti rumeno barvo, ki izhaja iz trenutne teme, sicer uporabite "
 "barvo v zapisu »#RRGGBB«."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:185
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:189
 msgid "Allow drag-and-drop of events in the Calendar."
 msgstr "Dovoli povleci-in-spusti za dogodke v koledarju."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:186
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:190
 msgid "This influences the Day view, the Work Week view, the Week view and the Month view."
 msgstr "To vpliva na poglede Dan, Delovni teden, Teden in Mesec."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:187
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:191
 msgid "Value to preselect when sending an event with attendees with reminders set."
 msgstr ""
 "Vrednost, ki jo je treba vnaprej izbrati pri pošiljanju dogodka z udeleženci z nastavljenimi "
 "opomniki."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:188
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:192
 msgid ""
 "This remembers the last value of \"Send my reminders with this event\" option and uses it the "
 "next time."
@@ -1131,35 +1149,48 @@ msgstr ""
 "S tem si zapomni zadnjo vrednost možnosti »Pošlji opomnike s tem dogodkom« in jo naslednjič "
 "uporabi."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:189
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:193
 msgid "Show the day agenda in the event editor."
 msgstr "Pokaži dnevni red v urejevalniku dogodkov."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:190
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:194
 msgid "Whether the event editor shows the day agenda."
 msgstr "Ali naj urejevalnik dogodkov prikaže dnevni red."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:191
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:195
 msgid "Position of the paned splitting the editor data and the day agenda"
 msgstr "Položaj delilnega elementa, ki deli podatke urejevalnika in dnevni red"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:192
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:196
 msgid "It influences the width of the day agenda."
 msgstr "Vpliva na širino dnevnega reda."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:193
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:197
 msgid "Width of the event editor window"
 msgstr "Širina okna urejevalnika dogodkov"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:194
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:198
 msgid "The editor will be opened with this width."
 msgstr "Urejevalnik se bo odprl s to širino."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:195
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:199
+msgid ""
+"Show partially-covered days of a multi-day event in the all-day area of the Day/Work Week view"
+msgstr ""
+"Pokaži delno prekrite dneve večdnevnega dogodka v celodnevnem področju pogleda dneva oz. "
+"delovnega tedna."
+
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:200
+msgid ""
+"Whether to show a multi-day event in the all-day area of the Day/Work Week view also for the "
+"days it only partially covers, and not only for the days it covers completely"
+msgstr ""
+
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:201
 msgid "(Deprecated) First day of the week, from Sunday (0) to Saturday (6)"
 msgstr "(Opuščeno) Prvi dan tedna, od nedelje (0) do sobote (6)."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:196
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:202
 msgid ""
 "This key was deprecated in version 3.10 and should no longer be used. Use “week-start-day-"
 "name” instead."
@@ -1167,11 +1198,11 @@ msgstr ""
 "Ključ je opuščen z različico 3.10 in ne bo več v rabi. Priporočena je uporaba možnosti »ime "
 "dneva začetka tedna«."
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:197
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:203
 msgid "(Deprecated) Work days"
 msgstr "(Opuščeno) Delovni dnevi"
 
-#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:198
+#: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:204
 msgid ""
 "Days on which the start and end of work hours should be indicated. (This key was deprecated in "
 "version 3.10 and should no longer be used. Use the “work-day-monday”, “work-day-tuesday”, etc. "
@@ -3806,6 +3837,17 @@ msgstr ""
 "sourcepos`, nato pa se ta argument doda ukazni vrstici markdown-to-html-command, da jih "
 "vključi. Lahko je prazen, če ga ta ukaz ne podpira."
 
+#: ../data/org.gnome.evolution.shell.gschema.xml.in.h:58
+msgid "Show tooltip when a cell text is ellipsized"
+msgstr "Pokaži namig, ko je besedilo celice okrajšano"
+
+#: ../data/org.gnome.evolution.shell.gschema.xml.in.h:59
+msgid ""
+"Whether to show a tooltip with the full cell text when the text does not fit into the cell and "
+"is ellipsized. Column header tooltips are shown regardless of this option. Any change of this "
+"option requires restart of Evolution."
+msgstr ""
+
 #: ../data/org.gnome.evolution.spamassassin.gschema.xml.in.h:1
 msgid "Use only local spam tests."
 msgstr "Uporabi le krajevno preskušanje neželene pošte"
@@ -3904,19 +3946,19 @@ msgstr "Stiki"
 #: ../src/addressbook/gui/widgets/eab-contact-formatter.c:1110
 #: ../src/e-util/e-collection-account-wizard.c:863 ../src/e-util/e-webdav-browser.c:533
 #: ../src/modules/calendar/e-cal-shell-view-actions.c:195
-#: ../src/modules/calendar/e-cal-shell-view.c:725
+#: ../src/modules/calendar/e-cal-shell-view.c:724
 #: ../src/plugins/publish-calendar/publish-calendar.ui.h:22
 msgid "Calendar"
 msgstr "Koledar"
 
 #: ../data/org.gnome.Evolution.desktop.in.in.h:10 ../src/mail/importers/elm-importer.c:315
 #: ../src/mail/importers/kmail-importer.c:234 ../src/mail/importers/pine-importer.c:407
-#: ../src/modules/mail/e-mail-shell-view.c:1908 ../src/smime/gui/certificate-manager.c:1595
+#: ../src/modules/mail/e-mail-shell-view.c:1908 ../src/smime/gui/certificate-manager.c:1596
 msgid "Mail"
 msgstr "Pošta"
 
 #: ../data/org.gnome.Evolution.desktop.in.in.h:11 ../src/calendar/gui/e-cal-table-memos.c:244
-#: ../src/e-util/e-webdav-browser.c:519 ../src/modules/calendar/e-cal-shell-content.c:1964
+#: ../src/e-util/e-webdav-browser.c:519 ../src/modules/calendar/e-cal-shell-content.c:1936
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:201
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:218
 #: ../src/modules/calendar/e-memo-shell-view.c:363
@@ -3924,10 +3966,10 @@ msgid "Memos"
 msgstr "Opomniki"
 
 #: ../data/org.gnome.Evolution.desktop.in.in.h:12 ../src/calendar/gui/e-cal-table-tasks.c:644
-#: ../src/calendar/gui/print.c:2510 ../src/calendar/importers/icalendar-importer.c:57
+#: ../src/calendar/gui/print.c:2487 ../src/calendar/importers/icalendar-importer.c:57
 #: ../src/calendar/importers/icalendar-importer.c:1190 ../src/e-util/e-webdav-browser.c:520
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:85
-#: ../src/modules/calendar/e-cal-shell-content.c:1937
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:87
+#: ../src/modules/calendar/e-cal-shell-content.c:1909
 #: ../src/modules/calendar/e-task-shell-view-actions.c:252
 #: ../src/modules/calendar/e-task-shell-view-actions.c:269
 #: ../src/modules/calendar/e-task-shell-view.c:561
@@ -4263,7 +4305,7 @@ msgstr "Stik s tem naslovom že obstaja. Ali želite vseeno dodati novo vizitko 
 #: ../src/addressbook/addressbook.error.xml.h:32
 #: ../src/addressbook/gui/contact-list-editor/contact-list-editor.ui.h:9
 #: ../src/addressbook/gui/widgets/eab-contact-merging.c:874
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1516 ../src/e-util/e-accounts-window.c:1570
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1557 ../src/e-util/e-accounts-window.c:1570
 #: ../src/e-util/e-html-editor-link-popover.c:126 ../src/e-util/e-html-editor-link-popover.c:298
 #: ../src/e-util/e-mail-signature-manager.c:299 ../src/e-util/e-name-selector-dialog.c:988
 #: ../src/e-util/e-ui-customize-dialog.c:1103 ../src/e-util/e-ui-customize-dialog.c:1225
@@ -4404,7 +4446,7 @@ msgstr "Stik »{0}« v imeniku »{1}« že obstaja. ALi želite raje dodati kopi
 #: ../src/addressbook/gui/widgets/eab-contact-merging.c:869
 #: ../src/addressbook/gui/widgets/eab-gui-util.c:270
 #: ../src/addressbook/gui/widgets/e-addressbook-view.c:1678
-#: ../src/calendar/calendar.error.xml.h:190 ../src/calendar/gui/comp-util.c:3727
+#: ../src/calendar/calendar.error.xml.h:190 ../src/calendar/gui/comp-util.c:3980
 #: ../src/calendar/gui/e-cal-dialogs.c:930
 #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:322
 #: ../src/composer/e-composer-actions.c:248 ../src/e-util/e-activity-bar.c:347
@@ -4513,7 +4555,7 @@ msgstr "Možnosti"
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:4614
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor-certificate.c:370
 #: ../src/addressbook/gui/widgets/eab-contact-merging.c:872
-#: ../src/calendar/calendar.error.xml.h:56 ../src/calendar/gui/comp-util.c:3730
+#: ../src/calendar/calendar.error.xml.h:56 ../src/calendar/gui/comp-util.c:3983
 #: ../src/calendar/gui/e-comp-editor.c:2398 ../src/composer/e-composer-actions.c:248
 #: ../src/composer/e-composer-actions.c:423 ../src/e-util/e-attachment-store.c:815
 #: ../src/e-util/e-attachment-store.c:822 ../src/e-util/e-mail-signature-script-dialog.c:334
@@ -4590,7 +4632,7 @@ msgstr "_Osebna stran:"
 
 #: ../src/addressbook/gui/contact-editor/contact-editor.ui.h:29
 #: ../src/addressbook/gui/widgets/e-bulk-edit-contacts.c:1070
-#: ../src/calendar/gui/e-comp-editor-event.c:1161 ../src/modules/itip-formatter/itip-view.c:2828
+#: ../src/calendar/gui/e-comp-editor-event.c:1353 ../src/modules/itip-formatter/itip-view.c:2828
 msgid "_Calendar:"
 msgstr "_Koledar:"
 
@@ -4688,7 +4730,7 @@ msgstr "Ob_letnica:"
 #: ../src/addressbook/gui/contact-editor/contact-editor.ui.h:50
 #: ../src/addressbook/gui/widgets/eab-contact-formatter.c:1153
 #: ../src/addressbook/gui/widgets/e-addressbook-table.c:110
-#: ../src/calendar/gui/e-calendar-view.c:1762
+#: ../src/calendar/gui/e-calendar-view.c:1938
 msgid "Anniversary"
 msgstr "Obletnica"
 
@@ -4699,7 +4741,7 @@ msgstr "_Rojstni dan:"
 #: ../src/addressbook/gui/contact-editor/contact-editor.ui.h:52
 #: ../src/addressbook/gui/widgets/eab-contact-formatter.c:1154
 #: ../src/addressbook/gui/widgets/e-addressbook-table.c:109
-#: ../src/calendar/gui/e-calendar-view.c:1761
+#: ../src/calendar/gui/e-calendar-view.c:1937
 msgid "Birthday"
 msgstr "Rojstni dan"
 
@@ -4843,7 +4885,7 @@ msgstr "Dodaj _X.509"
 
 #: ../src/addressbook/gui/contact-editor/contact-editor.ui.h:80
 #: ../src/addressbook/gui/contact-list-editor/contact-list-editor.ui.h:11
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1532 ../src/e-util/e-attachment-view.c:1148
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1573 ../src/e-util/e-attachment-view.c:1148
 #: ../src/e-util/e-filter-rule.c:390 ../src/e-util/e-html-editor-link-popover.c:310
 #: ../src/e-util/e-mail-signature-manager.c:339 ../src/e-util/e-name-selector-dialog.c:992
 #: ../src/e-util/e-ui-customize-dialog.c:1218 ../src/e-util/e-ui-customize-dialog.c:2722
@@ -5601,9 +5643,9 @@ msgid "Remove image"
 msgstr "Odstrani sliko"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3497
-#: ../src/calendar/gui/e-meeting-list-view.c:152 ../src/calendar/gui/e-meeting-store.c:94
-#: ../src/calendar/gui/e-meeting-store.c:111 ../src/calendar/gui/e-meeting-store.c:1030
-#: ../src/calendar/gui/print.c:1295
+#: ../src/calendar/gui/e-meeting-list-view.c:152 ../src/calendar/gui/e-meeting-store.c:97
+#: ../src/calendar/gui/e-meeting-store.c:114 ../src/calendar/gui/e-meeting-store.c:1069
+#: ../src/calendar/gui/print.c:1284
 msgid "Individual"
 msgstr "Individualno"
 
@@ -5622,8 +5664,8 @@ msgid "Ca_tegories…"
 msgstr "_Kategorije …"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:4082
-#: ../src/calendar/gui/e-cal-range-model.c:208 ../src/calendar/gui/e-comp-editor-event.c:563
-#: ../src/calendar/gui/e-comp-editor-event.c:579
+#: ../src/calendar/gui/e-cal-range-model.c:208 ../src/calendar/gui/e-comp-editor-event.c:576
+#: ../src/calendar/gui/e-comp-editor-event.c:592
 #: ../src/calendar/gui/e-comp-editor-page-attachments.c:238
 #: ../src/calendar/gui/e-comp-editor.c:376 ../src/composer/e-composer-actions.c:178
 #: ../src/em-format/e-mail-part-secure-button.c:86 ../src/e-util/e-markdown-utils.c:188
@@ -5661,7 +5703,7 @@ msgid "Add"
 msgstr "Dodaj"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:4596
-#: ../src/e-util/e-preferences-window.c:282
+#: ../src/e-util/e-preferences-window.c:300
 msgid "Help"
 msgstr "Pomoč"
 
@@ -5857,7 +5899,7 @@ msgstr "Telefon vsebuje"
 #: ../src/addressbook/gui/widgets/addresstypes.xml.h:16 ../src/calendar/gui/caltypes.xml.in.h:27
 #: ../src/calendar/gui/memotypes.xml.in.h:20 ../src/calendar/gui/tasktypes.xml.in.h:39
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1333
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1792
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1796
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:721
 #: ../src/modules/calendar/e-task-shell-view-actions.c:914
 msgid "Any field contains"
@@ -6365,7 +6407,7 @@ msgid "Title"
 msgstr "Naziv"
 
 #: ../src/addressbook/gui/widgets/e-addressbook-table.c:101
-#: ../src/calendar/gui/e-meeting-list-view.c:637
+#: ../src/calendar/gui/e-meeting-list-view.c:643
 msgid "Role"
 msgstr "Vloga"
 
@@ -6533,7 +6575,7 @@ msgstr "Izberi vse vidne stike"
 msgid "Failed to get contacts with unknown error"
 msgstr "Stikov ni bilo mogoče dobiti ob neznani napaki"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1304 ../src/calendar/gui/print.c:4012
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1304 ../src/calendar/gui/print.c:3988
 #, c-format
 msgid "Page %d/%d"
 msgstr "Stran %d od %d"
@@ -6574,7 +6616,7 @@ msgstr "Ali ste prepričani, da želite izbrisati stik (%s)?"
 #: ../src/mail/e-mail-account-manager.c:717
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1126
 #: ../src/modules/mail/e-mail-shell-view-actions.c:1651 ../src/shell/e-shell-window-actions.c:852
-#: ../src/smime/gui/certificate-manager.c:1585 ../src/smime/gui/smime-ui.ui.h:8
+#: ../src/smime/gui/certificate-manager.c:1586 ../src/smime/gui/smime-ui.ui.h:8
 msgid "_Delete"
 msgstr "_Izbriši"
 
@@ -7575,12 +7617,12 @@ msgstr "Razvrstitev"
 msgid "Public"
 msgstr "Javno"
 
-#: ../src/calendar/gui/caltypes.xml.in.h:10 ../src/calendar/gui/comp-util.c:2943
+#: ../src/calendar/gui/caltypes.xml.in.h:10 ../src/calendar/gui/comp-util.c:3196
 #: ../src/calendar/gui/e-cal-model.c:462 ../src/calendar/gui/memotypes.xml.in.h:11
 msgid "Private"
 msgstr "Zasebno"
 
-#: ../src/calendar/gui/caltypes.xml.in.h:11 ../src/calendar/gui/comp-util.c:2946
+#: ../src/calendar/gui/caltypes.xml.in.h:11 ../src/calendar/gui/comp-util.c:3199
 #: ../src/calendar/gui/e-cal-model.c:464 ../src/calendar/gui/memotypes.xml.in.h:12
 #: ../src/e-util/e-html-editor-page-dialog.c:97
 msgid "Confidential"
@@ -7591,7 +7633,7 @@ msgstr "Zaupno"
 msgid "Organizer"
 msgstr "Organizator"
 
-#: ../src/calendar/gui/caltypes.xml.in.h:13 ../src/calendar/gui/e-meeting-list-view.c:597
+#: ../src/calendar/gui/caltypes.xml.in.h:13 ../src/calendar/gui/e-meeting-list-view.c:603
 #: ../src/calendar/gui/tasktypes.xml.in.h:6
 msgid "Attendee"
 msgstr "Udeleženec"
@@ -7616,7 +7658,7 @@ msgid "Do Not Exist"
 msgstr "Ne obstaja"
 
 #: ../src/calendar/gui/caltypes.xml.in.h:19
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2286
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2294
 msgid "Recurrence"
 msgstr "Ponovitev"
 
@@ -7646,7 +7688,7 @@ msgstr "Povzetek vsebuje"
 msgid "Description Contains"
 msgstr "Opis vsebuje"
 
-#: ../src/calendar/gui/comp-util.c:1589 ../src/calendar/gui/comp-util.c:3073
+#: ../src/calendar/gui/comp-util.c:1589 ../src/calendar/gui/comp-util.c:3326
 #: ../src/calendar/importers/icalendar-importer.c:1540
 #: ../src/modules/itip-formatter/itip-view.c:3263
 #, c-format
@@ -7713,25 +7755,25 @@ msgid "Cancelled"
 msgstr "Preklicano"
 
 #: ../src/calendar/gui/comp-util.c:1933 ../src/calendar/gui/e-meeting-list-view.c:181
-#: ../src/calendar/gui/e-meeting-store.c:163 ../src/calendar/gui/e-meeting-store.c:186
+#: ../src/calendar/gui/e-meeting-store.c:166 ../src/calendar/gui/e-meeting-store.c:189
 #: ../src/modules/itip-formatter/itip-view.c:7867
 msgid "Accepted"
 msgstr "Sprejeto"
 
 #: ../src/calendar/gui/comp-util.c:1934 ../src/calendar/gui/e-meeting-list-view.c:182
-#: ../src/calendar/gui/e-meeting-store.c:165 ../src/calendar/gui/e-meeting-store.c:188
+#: ../src/calendar/gui/e-meeting-store.c:168 ../src/calendar/gui/e-meeting-store.c:191
 #: ../src/modules/itip-formatter/itip-view.c:7873
 msgid "Declined"
 msgstr "Odklonjeno"
 
 #: ../src/calendar/gui/comp-util.c:1935 ../src/calendar/gui/e-meeting-list-view.c:183
-#: ../src/calendar/gui/e-meeting-store.c:167 ../src/calendar/gui/e-meeting-store.c:190
-#: ../src/calendar/gui/e-meeting-time-sel.c:513
+#: ../src/calendar/gui/e-meeting-store.c:170 ../src/calendar/gui/e-meeting-store.c:193
+#: ../src/calendar/gui/e-meeting-time-sel.c:522
 msgid "Tentative"
 msgstr "Začasno"
 
 #: ../src/calendar/gui/comp-util.c:1936 ../src/calendar/gui/e-meeting-list-view.c:184
-#: ../src/calendar/gui/e-meeting-store.c:169 ../src/calendar/gui/e-meeting-store.c:192
+#: ../src/calendar/gui/e-meeting-store.c:172 ../src/calendar/gui/e-meeting-store.c:195
 #: ../src/modules/itip-formatter/itip-view.c:7876
 msgid "Delegated"
 msgstr "Pooblaščeno zastopanje"
@@ -7744,7 +7786,7 @@ msgstr "Zahteva dejanje"
 #. * Status: Accepted: X   Declined: Y   ...
 #: ../src/calendar/gui/comp-util.c:2002 ../src/calendar/gui/e-cal-table-events.c:28
 #: ../src/calendar/gui/e-cal-table-memos.c:25 ../src/calendar/gui/e-cal-table-tasks.c:29
-#: ../src/calendar/gui/e-meeting-list-view.c:666 ../src/calendar/gui/tasktypes.xml.in.h:8
+#: ../src/calendar/gui/e-meeting-list-view.c:672 ../src/calendar/gui/tasktypes.xml.in.h:8
 #: ../src/mail/e-message-list.c:2529 ../src/mail/e-message-list.c:2530
 #: ../src/mail/filtertypes.xml.in.h:36 ../src/mail/searchtypes.xml.in.h:38
 #: ../src/mail/vfoldertypes.xml.in.h:38
@@ -7752,25 +7794,25 @@ msgid "Status"
 msgstr "Stanje"
 
 #. String to use in 12-hour time format for times in the morning.
-#: ../src/calendar/gui/comp-util.c:2067 ../src/calendar/gui/e-cal-day-column.c:1102
-#: ../src/calendar/gui/e-day-view.c:2304 ../src/calendar/gui/e-to-do-pane.c:261
-#: ../src/calendar/gui/e-week-view.c:1919 ../src/calendar/gui/print.c:1110
-#: ../src/calendar/gui/print.c:1129 ../src/calendar/gui/print.c:2729
-#: ../src/calendar/gui/print.c:2749 ../src/modules/itip-formatter/itip-view.c:1261
+#: ../src/calendar/gui/comp-util.c:2067 ../src/calendar/gui/e-cal-time-column.c:1173
+#: ../src/calendar/gui/e-day-view.c:1055 ../src/calendar/gui/e-to-do-pane.c:261
+#: ../src/calendar/gui/print.c:1109 ../src/calendar/gui/print.c:1128
+#: ../src/calendar/gui/print.c:2706 ../src/calendar/gui/print.c:2726
+#: ../src/modules/itip-formatter/itip-view.c:1261
 msgid "am"
 msgstr "dop"
 
 #. String to use in 12-hour time format for times in the afternoon.
-#: ../src/calendar/gui/comp-util.c:2071 ../src/calendar/gui/e-cal-day-column.c:1103
-#: ../src/calendar/gui/e-day-view.c:2307 ../src/calendar/gui/e-to-do-pane.c:265
-#: ../src/calendar/gui/e-week-view.c:1922 ../src/calendar/gui/print.c:1115
-#: ../src/calendar/gui/print.c:1131 ../src/calendar/gui/print.c:2734
-#: ../src/calendar/gui/print.c:2751 ../src/modules/itip-formatter/itip-view.c:1261
+#: ../src/calendar/gui/comp-util.c:2071 ../src/calendar/gui/e-cal-time-column.c:1174
+#: ../src/calendar/gui/e-day-view.c:1055 ../src/calendar/gui/e-to-do-pane.c:265
+#: ../src/calendar/gui/print.c:1114 ../src/calendar/gui/print.c:1130
+#: ../src/calendar/gui/print.c:2711 ../src/calendar/gui/print.c:2728
+#: ../src/modules/itip-formatter/itip-view.c:1261
 msgid "pm"
 msgstr "pop"
 
 #: ../src/calendar/gui/comp-util.c:2100 ../src/calendar/gui/comp-util.c:2104
-#: ../src/calendar/gui/comp-util.c:2218 ../src/calendar/gui/e-cal-component-widget.c:595
+#: ../src/calendar/gui/comp-util.c:2218 ../src/calendar/gui/e-cal-component-widget.c:632
 #: ../src/calendar/gui/e-comp-editor.c:1347
 msgid "No Summary"
 msgstr "Brez povzetka"
@@ -7789,8 +7831,8 @@ msgstr "Organizator: %s"
 
 #. Translators: It will display "Location: PlaceOfTheMeeting"
 #. Translators: It will display "Location: LocationOfTheAppointment"
-#: ../src/calendar/gui/comp-util.c:2247 ../src/calendar/gui/e-meeting-time-sel.c:2561
-#: ../src/calendar/gui/e-to-do-pane.c:394 ../src/calendar/gui/print.c:3641
+#: ../src/calendar/gui/comp-util.c:2247 ../src/calendar/gui/e-meeting-time-sel.c:2701
+#: ../src/calendar/gui/e-to-do-pane.c:394 ../src/calendar/gui/print.c:3617
 #, c-format
 msgid "Location: %s"
 msgstr "Mesto: %s"
@@ -7823,205 +7865,171 @@ msgid "Completed: %s"
 msgstr "Končano: %s"
 
 #: ../src/calendar/gui/comp-util.c:2403 ../src/calendar/gui/e-to-do-pane.c:632
-#: ../src/e-util/e-misc-utils.c:4352 ../src/e-util/e-text.c:539 ../src/e-util/e-web-view.c:4262
+#: ../src/e-util/e-misc-utils.c:4352 ../src/e-util/e-web-view.c:4262
 msgid "…"
 msgstr "…"
 
 #. Translators: Default attachment filename.
-#: ../src/calendar/gui/comp-util.c:2607 ../src/e-util/e-attachment.c:2526
+#: ../src/calendar/gui/comp-util.c:2674 ../src/e-util/e-attachment.c:2526
 #: ../src/e-util/e-attachment.c:3091 ../src/e-util/e-attachment.c:3649
 #: ../src/e-util/e-attachment-store.c:881
 msgid "attachment.dat"
 msgstr "priloga.dat"
 
-#: ../src/calendar/gui/comp-util.c:2724 ../src/e-util/e-filter-rule.c:1027
+#: ../src/calendar/gui/comp-util.c:2977 ../src/e-util/e-filter-rule.c:1027
 #: ../src/mail/e-mail-config-page.c:102
 msgid "Untitled"
 msgstr "Neimenovano"
 
-#: ../src/calendar/gui/comp-util.c:2737
+#: ../src/calendar/gui/comp-util.c:2990
 #: ../src/modules/cal-config-weather/evolution-cal-config-weather.c:245
 #: ../src/modules/itip-formatter/itip-view.c:2301 ../src/modules/itip-formatter/itip-view.c:2522
 msgid "Location:"
 msgstr "Mesto:"
 
-#: ../src/calendar/gui/comp-util.c:2770 ../src/modules/itip-formatter/itip-view.c:2302
+#: ../src/calendar/gui/comp-util.c:3023 ../src/modules/itip-formatter/itip-view.c:2302
 #: ../src/modules/itip-formatter/itip-view.c:2525
 msgid "GEO Location:"
 msgstr "Geolokacija:"
 
-#: ../src/calendar/gui/comp-util.c:2795 ../src/modules/itip-formatter/itip-view.c:2310
+#: ../src/calendar/gui/comp-util.c:3048 ../src/modules/itip-formatter/itip-view.c:2310
 #: ../src/modules/itip-formatter/itip-view.c:2448 ../src/modules/itip-formatter/itip-view.c:2549
 msgid "Comment:"
 msgstr "Opomba:"
 
-#: ../src/calendar/gui/comp-util.c:2813
+#: ../src/calendar/gui/comp-util.c:3066
 msgid "Start Date:"
 msgstr "Datum začetka:"
 
-#: ../src/calendar/gui/comp-util.c:2825
+#: ../src/calendar/gui/comp-util.c:3078
 msgid "End Date:"
 msgstr "Končni datum:"
 
-#: ../src/calendar/gui/comp-util.c:2837 ../src/modules/itip-formatter/itip-view.c:2306
+#: ../src/calendar/gui/comp-util.c:3090 ../src/modules/itip-formatter/itip-view.c:2306
 #: ../src/modules/itip-formatter/itip-view.c:2537
 msgid "Recurs:"
 msgstr "Ponavljajoče:"
 
-#: ../src/calendar/gui/comp-util.c:2846
+#: ../src/calendar/gui/comp-util.c:3099
 msgid "Due Date:"
 msgstr "Datum zapadlosti:"
 
-#: ../src/calendar/gui/comp-util.c:2863 ../src/modules/itip-formatter/itip-view.c:2308
+#: ../src/calendar/gui/comp-util.c:3116 ../src/modules/itip-formatter/itip-view.c:2308
 #: ../src/modules/itip-formatter/itip-view.c:2543
 msgid "Estimated duration:"
 msgstr "Ocenjeno trajanje:"
 
-#: ../src/calendar/gui/comp-util.c:2879 ../src/modules/itip-formatter/itip-view.c:2309
+#: ../src/calendar/gui/comp-util.c:3132 ../src/modules/itip-formatter/itip-view.c:2309
 #: ../src/modules/itip-formatter/itip-view.c:2546
 msgid "Status:"
 msgstr "Stanje:"
 
-#: ../src/calendar/gui/comp-util.c:2887 ../src/modules/itip-formatter/itip-view.c:2311
+#: ../src/calendar/gui/comp-util.c:3140 ../src/modules/itip-formatter/itip-view.c:2311
 #: ../src/modules/itip-formatter/itip-view.c:2552
 msgid "Categories:"
 msgstr "Kategorije:"
 
-#: ../src/calendar/gui/comp-util.c:2930 ../src/calendar/gui/tasktypes.xml.in.h:20
+#: ../src/calendar/gui/comp-util.c:3183 ../src/calendar/gui/tasktypes.xml.in.h:20
 msgid "High"
 msgstr "Visoka"
 
-#: ../src/calendar/gui/comp-util.c:2932 ../src/calendar/gui/tasktypes.xml.in.h:21
+#: ../src/calendar/gui/comp-util.c:3185 ../src/calendar/gui/tasktypes.xml.in.h:21
 msgid "Normal"
 msgstr "Običajno"
 
-#: ../src/calendar/gui/comp-util.c:2934 ../src/calendar/gui/tasktypes.xml.in.h:22
+#: ../src/calendar/gui/comp-util.c:3187 ../src/calendar/gui/tasktypes.xml.in.h:22
 msgid "Low"
 msgstr "nizka"
 
-#: ../src/calendar/gui/comp-util.c:2936
+#: ../src/calendar/gui/comp-util.c:3189
 msgid "Priority:"
 msgstr "Prednost:"
 
-#: ../src/calendar/gui/comp-util.c:2954
+#: ../src/calendar/gui/comp-util.c:3207
 msgid "Classification:"
 msgstr "Razvrstitev:"
 
-#: ../src/calendar/gui/comp-util.c:2967
+#: ../src/calendar/gui/comp-util.c:3220
 msgid "Organizer:"
 msgstr "Organizator:"
 
-#: ../src/calendar/gui/comp-util.c:3009 ../src/modules/itip-formatter/itip-view.c:2312
+#: ../src/calendar/gui/comp-util.c:3262 ../src/modules/itip-formatter/itip-view.c:2312
 #: ../src/modules/itip-formatter/itip-view.c:2555
 msgid "Attendees:"
 msgstr "Navzoči:"
 
-#: ../src/calendar/gui/comp-util.c:3133
+#: ../src/calendar/gui/comp-util.c:3386
 msgid "Web Page:"
 msgstr "Spletna stran:"
 
-#: ../src/calendar/gui/ea-cal-view.c:262
+#: ../src/calendar/gui/ea-cal-view.c:155
 msgid "New Appointment"
 msgstr "Nov sestanek"
 
-#: ../src/calendar/gui/ea-cal-view.c:263
+#: ../src/calendar/gui/ea-cal-view.c:156
 msgid "New All Day Event"
 msgstr "Nov celodnevni dogodek"
 
-#: ../src/calendar/gui/ea-cal-view.c:264
+#: ../src/calendar/gui/ea-cal-view.c:157
 msgid "New Meeting"
 msgstr "Novo srečanje"
 
-#: ../src/calendar/gui/ea-cal-view.c:265
+#: ../src/calendar/gui/ea-cal-view.c:158
 msgid "Go to Today"
 msgstr "Pojdi na današnji dan"
 
-#: ../src/calendar/gui/ea-cal-view.c:266
+#: ../src/calendar/gui/ea-cal-view.c:159
 msgid "Go to Date"
 msgstr "Pojdi na datum"
 
-#: ../src/calendar/gui/ea-cal-view-event.c:216
-msgid "It has reminders."
-msgstr "Ima opomnike."
-
-#: ../src/calendar/gui/ea-cal-view-event.c:219
-msgid "It has recurrences."
-msgstr "Ima ponovitve."
-
-#: ../src/calendar/gui/ea-cal-view-event.c:222
-msgid "It is a meeting."
-msgstr "Je srečanje."
-
-#: ../src/calendar/gui/ea-cal-view-event.c:227
+#. Translators: this is the spoken name of a day view time slot cell,
+#. * read out by screen readers; the first %s is a time, like "10:00",
+#. * the second %s is a weekday and date, like "Wednesday 12 May"
+#: ../src/calendar/gui/ea-cal-day-column.c:105
 #, c-format
-msgid "Calendar Event: Summary is %s."
-msgstr "Dogodek koledarja: povzetek je %s."
+msgctxt "CalDayColumnA11yCellName"
+msgid "%s %s"
+msgstr "%s %s"
 
-#: ../src/calendar/gui/ea-cal-view-event.c:232
-msgid "Calendar Event: It has no summary."
-msgstr "Dogodek koledarja: ni povzetka."
+#: ../src/calendar/gui/ea-cal-day-column.c:517 ../src/e-util/e-dateedit.c:656
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:9
+msgid "Time"
+msgstr "Čas"
 
-#: ../src/calendar/gui/ea-cal-view-event.c:255
-msgid "calendar view event"
-msgstr "pogled dogodka koledarja"
+#: ../src/calendar/gui/ea-day-view-all-day-area.c:460 ../src/calendar/gui/print.c:4306
+#: ../src/calendar/gui/print.c:4439
+msgid "All Day"
+msgstr "Celodnevno"
 
-#: ../src/calendar/gui/ea-cal-view-event.c:487
-msgid "Grab Focus"
-msgstr "Zgrabi žarišče"
+#. Translators: this is the spoken name of a month view week row, read out by screen
+#. * readers; the %s is the weekday and date of the first day of the row,
+#. * like "Monday 10 May"
+#: ../src/calendar/gui/ea-month-view-week-row.c:317
+#, fuzzy, c-format
+#| msgid "Wee_k starts on:"
+msgctxt "MonthViewA11yWeekRowName"
+msgid "Week starting %s"
+msgstr "_Začetek tedna:"
 
-#. To translators: Here, "It" is either like "Work Week View: July
-#. 10th - July 14th, 2006." or "Day View: Thursday July 13th, 2006."
-#: ../src/calendar/gui/ea-day-view.c:90 ../src/calendar/gui/ea-week-view.c:90
+#: ../src/calendar/gui/ea-week-view-day-cell.c:68 ../src/calendar/gui/e-year-view.c:1006
+#: ../src/calendar/gui/e-year-view.c:1055
 #, c-format
-msgid "It has %d event."
-msgid_plural "It has %d events."
-msgstr[0] "Ima %d dogodkov."
-msgstr[1] "Ima %d dogodek."
-msgstr[2] "Ima %d dogodka."
-msgstr[3] "Ima %d dogodke."
+msgid "%u event"
+msgid_plural "%u events"
+msgstr[0] "%u dogodkov"
+msgstr[1] "%u dogodek"
+msgstr[2] "%u dogodka"
+msgstr[3] "%u dogodki"
 
-#. To translators: Here, "It" is either like "Work Week View: July
-#. 10th - July 14th, 2006." or "Day View: Thursday July 13th, 2006."
-#: ../src/calendar/gui/ea-day-view.c:97 ../src/calendar/gui/ea-week-view.c:93
-msgid "It has no events."
-msgstr "Nima dogodkov."
-
-#. To translators: First %s is the week, for example "July 10th -
-#. July 14th, 2006". Second %s is the number of events in this work
-#. week, for example "It has %d event/events." or  "It has no events."
-#: ../src/calendar/gui/ea-day-view.c:104
+#. Translators: this is the spoken name of a week view day cell, read out by screen
+#. * readers; the first %s is a weekday and date, like "Wednesday 12 May", the second
+#. * %s is the number of events in that day, like "3 events"
+#: ../src/calendar/gui/ea-week-view-day-cell.c:72
 #, c-format
-msgid "Work Week View: %s. %s"
-msgstr "Pogled delovnega tedna: %s. %s"
-
-#. To translators: First %s is the day, for example "Thursday July
-#. 13th, 2006". Second %s is the number of events on this day, for
-#. example "It has %d event/events." or  "It has no events."
-#: ../src/calendar/gui/ea-day-view.c:111
-#, c-format
-msgid "Day View: %s. %s"
-msgstr "Dnevni pogled: %s. %s"
-
-#: ../src/calendar/gui/ea-day-view.c:140
-msgid "calendar view for a work week"
-msgstr "pogled koledarja za delovni teden"
-
-#: ../src/calendar/gui/ea-day-view.c:142
-msgid "calendar view for one or more days"
-msgstr "pogled koledarja za enega ali več dni"
-
-#: ../src/calendar/gui/ea-day-view-main-item.c:248
-#: ../src/calendar/gui/ea-week-view-main-item.c:276
-msgid "a table to view and select the current time range"
-msgstr "razpredelnica za ogled in izbiro trenutnega časovnega obsega"
-
-#: ../src/calendar/gui/ea-jump-button.c:132
-msgid "Jump button"
-msgstr "Gumb skoči"
-
-#: ../src/calendar/gui/ea-jump-button.c:141
-msgid "Click here, you can find more events."
-msgstr "Kliknite tukaj za iskanje več dogodkov."
+#| msgid "%s, %s"
+msgctxt "WeekViewA11yDayCellName"
+msgid "%s, %s"
+msgstr "%s, %s"
 
 #. Translators: Part of: [ Play a sound ] [ x ] [ minute(s) ] [ before ] [ start ]
 #: ../src/calendar/gui/e-alarm-list.c:374 ../src/calendar/gui/e-comp-editor-page-reminders.c:2314
@@ -8116,24 +8124,6 @@ msgctxt "cal-reminders"
 msgid "%s for an unknown trigger type"
 msgstr "%s za neznano vrsto sprožilca"
 
-#: ../src/calendar/gui/ea-week-view.c:97
-#, c-format
-msgid "Month View: %s. %s"
-msgstr "Mesečni pogled: %s. %s"
-
-#: ../src/calendar/gui/ea-week-view.c:102
-#, c-format
-msgid "Week View: %s. %s"
-msgstr "Tedenski pogled: %s. %s"
-
-#: ../src/calendar/gui/ea-week-view.c:131
-msgid "calendar view for a month"
-msgstr "mesečni pogled v koledarju"
-
-#: ../src/calendar/gui/ea-week-view.c:133
-msgid "calendar view for one or more weeks"
-msgstr "pogled koledarja za enega ali več tednov"
-
 #: ../src/calendar/gui/e-bulk-edit-tasks.c:610
 #, c-format
 msgid "Modify a task"
@@ -8153,22 +8143,56 @@ msgctxt "ECompEditor"
 msgid "Sta_rt date:"
 msgstr "_Datum začetka:"
 
-#: ../src/calendar/gui/e-bulk-edit-tasks.c:704 ../src/calendar/gui/e-comp-editor-event.c:995
+#: ../src/calendar/gui/e-bulk-edit-tasks.c:704 ../src/calendar/gui/e-comp-editor-event.c:1185
 #: ../src/calendar/gui/e-comp-editor-memo.c:246 ../src/calendar/gui/e-comp-editor-task.c:795
 msgid "_Categories"
 msgstr "_Kategorije"
 
-#: ../src/calendar/gui/e-cal-data-model.c:1730
+#: ../src/calendar/gui/e-cal-component-widget.c:632
+msgid "Saving…"
+msgstr "Poteka shranjevanje …"
+
+#: ../src/calendar/gui/e-cal-component-widget.c:669
+#, c-format
+msgctxt "CalComponentWidgetA11yName"
+msgid "Task: %s"
+msgstr "Naloga: %s"
+
+#: ../src/calendar/gui/e-cal-component-widget.c:671
+#, fuzzy, c-format
+msgctxt "CalComponentWidgetA11yName"
+msgid "Memo: %s"
+msgstr "Opomnik: %s"
+
+#: ../src/calendar/gui/e-cal-component-widget.c:673
+#, c-format
+msgctxt "CalComponentWidgetA11yName"
+msgid "Event: %s"
+msgstr "Dogodek: %s"
+
+#: ../src/calendar/gui/e-cal-component-widget.c:679
+msgid "It has reminders."
+msgstr "Ima opomnike."
+
+#: ../src/calendar/gui/e-cal-component-widget.c:682
+msgid "It has recurrences."
+msgstr "Ima ponovitve."
+
+#: ../src/calendar/gui/e-cal-component-widget.c:685
+msgid "It is a meeting."
+msgstr "Je srečanje."
+
+#: ../src/calendar/gui/e-cal-data-model.c:1723
 #, c-format
 msgid "Creating view for calendar “%s”"
 msgstr "Ustvarjanje pogleda za koledar »%s«."
 
-#: ../src/calendar/gui/e-cal-data-model.c:1734
+#: ../src/calendar/gui/e-cal-data-model.c:1727
 #, c-format
 msgid "Creating view for task list “%s”"
 msgstr "Ustvarjanje pogleda za seznam nalog »%s«."
 
-#: ../src/calendar/gui/e-cal-data-model.c:1738
+#: ../src/calendar/gui/e-cal-data-model.c:1731
 #, c-format
 msgid "Creating view for memo list “%s”"
 msgstr "Ustvarjanje pogleda za seznam opomnikov »%s«."
@@ -8181,7 +8205,7 @@ msgstr "_Razlog za brisanje:"
 msgid "Cancellation _reason:"
 msgstr "_Razlog za preklic:"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:457 ../src/calendar/gui/e-cal-ops.c:2011
+#: ../src/calendar/gui/e-cal-dialogs.c:457 ../src/calendar/gui/e-cal-ops.c:2008
 msgid "Destination is read only"
 msgstr "Cilj je mogoče le brati"
 
@@ -8213,7 +8237,7 @@ msgid "Select Date"
 msgstr "Izbor datuma"
 
 #: ../src/calendar/gui/e-cal-dialogs.c:929
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1419
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1423
 msgid "Select _Today"
 msgstr "Izberi _danes"
 
@@ -8265,129 +8289,127 @@ msgstr "november"
 msgid "December"
 msgstr "december"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1122
+#: ../src/calendar/gui/e-cal-dialogs.c:1121
 #, c-format
 msgid "You are modifying a recurring event. What would you like to modify?"
 msgstr "Spreminjate ponavljajoč dogodek. Kaj želite spremeniti?"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1124
+#: ../src/calendar/gui/e-cal-dialogs.c:1123
 #, c-format
 msgid "You are delegating a recurring event. What would you like to delegate?"
 msgstr "Pooblastiti želite zastopanje ponavljajočega se dogodka. Kaj želite zastopati?"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1128
+#: ../src/calendar/gui/e-cal-dialogs.c:1127
 #, c-format
 msgid "You are modifying a recurring task. What would you like to modify?"
 msgstr "Spreminjate ponavljajočo nalogo. Kaj želite spremeniti?"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1132
+#: ../src/calendar/gui/e-cal-dialogs.c:1131
 #, c-format
 msgid "You are modifying a recurring memo. What would you like to modify?"
 msgstr "Spreminjate ponavljajoči opomnik. Kaj želite spremeniti?"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1159
+#: ../src/calendar/gui/e-cal-dialogs.c:1158
 msgid "This Instance Only"
 msgstr "Samo ta ponovitev"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1163
+#: ../src/calendar/gui/e-cal-dialogs.c:1162
 msgid "This and Prior Instances"
 msgstr "Ta in pretekle ponovitve"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1169
+#: ../src/calendar/gui/e-cal-dialogs.c:1168
 msgid "This and Future Instances"
 msgstr "Ta in prihodnje ponovitve"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1174
+#: ../src/calendar/gui/e-cal-dialogs.c:1173
 msgid "All Instances"
 msgstr "Vse ponovitve"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1422 ../src/calendar/gui/e-cal-dialogs.c:1512
+#: ../src/calendar/gui/e-cal-dialogs.c:1421 ../src/calendar/gui/e-cal-dialogs.c:1511
 msgid "Send my reminders with this event"
 msgstr "Pošlji opomnike skupaj z dogodkom"
 
-#: ../src/calendar/gui/e-cal-dialogs.c:1427 ../src/calendar/gui/e-cal-dialogs.c:1517
+#: ../src/calendar/gui/e-cal-dialogs.c:1426 ../src/calendar/gui/e-cal-dialogs.c:1516
 msgid "Notify new attendees _only"
 msgstr "Obvesti _samo nove udeležence"
 
-#: ../src/calendar/gui/e-calendar-view.c:322
+#: ../src/calendar/gui/e-calendar-view.c:438
 msgid "Cut selected events to the clipboard"
 msgstr "Izreži izbrane dogodke v odložišče"
 
-#: ../src/calendar/gui/e-calendar-view.c:328
+#: ../src/calendar/gui/e-calendar-view.c:444
 msgid "Copy selected events to the clipboard"
 msgstr "Kopiraj izbrane dogodke v odložišče"
 
-#: ../src/calendar/gui/e-calendar-view.c:334
+#: ../src/calendar/gui/e-calendar-view.c:450
 msgid "Paste events from the clipboard"
 msgstr "Prilepi izbrane dogodke iz odložišča"
 
-#: ../src/calendar/gui/e-calendar-view.c:340
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1540
+#: ../src/calendar/gui/e-calendar-view.c:456
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1544
 msgid "Delete selected events"
 msgstr "Izbriši izbrane dogodke"
 
-#: ../src/calendar/gui/e-calendar-view.c:850
+#: ../src/calendar/gui/e-calendar-view.c:462
+msgid "Select all events"
+msgstr "Izberi vse dogodke"
+
+#: ../src/calendar/gui/e-calendar-view.c:972
 msgid "Pasted text doesn’t contain valid iCalendar data"
 msgstr "Prilepljeno besedilo ne vključuje veljavnih podatkov v zapisu iCalendar"
 
-#: ../src/calendar/gui/e-calendar-view.c:861 ../src/calendar/gui/e-cal-ops.c:1588
+#: ../src/calendar/gui/e-calendar-view.c:983 ../src/calendar/gui/e-cal-ops.c:1585
 msgid "Default calendar not found"
 msgstr "Privzetega koledarja ni mogoče najti."
 
-#: ../src/calendar/gui/e-calendar-view.c:866 ../src/calendar/gui/e-cal-ops.c:1591
+#: ../src/calendar/gui/e-calendar-view.c:988 ../src/calendar/gui/e-cal-ops.c:1588
 msgid "Default memo list not found"
 msgstr "Privzetega seznama opomnikov ni mogoče najti."
 
-#: ../src/calendar/gui/e-calendar-view.c:871 ../src/calendar/gui/e-cal-ops.c:1594
+#: ../src/calendar/gui/e-calendar-view.c:993 ../src/calendar/gui/e-cal-ops.c:1591
 msgid "Default task list not found"
 msgstr "Privzetega seznama nalog ni mogoče najti."
 
-#: ../src/calendar/gui/e-calendar-view.c:978
+#: ../src/calendar/gui/e-calendar-view.c:1100
 msgid "No suitable component found"
 msgstr "Ni mogoče najti ustreznega seznama."
 
-#: ../src/calendar/gui/e-calendar-view.c:1043
+#: ../src/calendar/gui/e-calendar-view.c:1165
 msgid "Pasting iCalendar data"
 msgstr "Poteka dodajanje podatkov iCalendar"
 
-#: ../src/calendar/gui/e-calendar-view.c:1100 ../src/calendar/gui/e-calendar-view.c:1104
-#: ../src/calendar/gui/e-calendar-view.c:1107 ../src/calendar/gui/e-calendar-view.c:1108
+#: ../src/calendar/gui/e-calendar-view.c:1222 ../src/calendar/gui/e-calendar-view.c:1226
+#: ../src/calendar/gui/e-calendar-view.c:1229 ../src/calendar/gui/e-calendar-view.c:1230
 msgid "%d %b %Y"
 msgstr "%d.%m.%Y"
 
-#. strftime format %d = day of month, %b = abbreviated month name.
-#. * Don't use any other specifiers.
-#. strftime format %d = day of month, %b = abbreviated
-#. * month name. You can change the order but don't
-#. * change the specifiers or add anything.
-#: ../src/calendar/gui/e-calendar-view.c:1103 ../src/calendar/gui/e-day-view.c:3236
-#: ../src/calendar/gui/e-day-view-top-item.c:826 ../src/calendar/gui/e-week-view-main-item.c:212
+#. Translators: strftime format for a month view day header shown on the
+#. * first day of a month: %d is the day number, %b the abbreviated month name.
+#. Translators: strftime format %d = day of month, %b = abbreviated
+#. * month name. Don't use any other specifiers.
+#: ../src/calendar/gui/e-calendar-view.c:1225 ../src/calendar/gui/e-month-view-common.c:124
+#: ../src/calendar/gui/e-week-view-day-cell.c:229
 #, no-c-format
 msgid "%d %b"
 msgstr "%d. %b."
 
-#: ../src/calendar/gui/e-calendar-view.c:1114
+#: ../src/calendar/gui/e-calendar-view.c:1236
 msgid "%A %d %b %Y"
 msgstr "%A %d.%m.%Y"
 
-#. strftime format %a = abbreviated weekday name, %d = day of month,
+#. Translators: strftime format %a = abbreviated weekday name, %d = day of month,
 #. * %b = abbreviated month name. Don't use any other specifiers.
-#. strftime format %a = abbreviated weekday name,
-#. * %d = day of month, %b = abbreviated month name.
-#. * You can change the order but don't change the
-#. * specifiers or add anything.
-#: ../src/calendar/gui/e-calendar-view.c:1117 ../src/calendar/gui/e-day-view.c:3219
-#: ../src/calendar/gui/e-day-view-top-item.c:821 ../src/calendar/gui/e-week-view-main-item.c:197
+#: ../src/calendar/gui/e-calendar-view.c:1239 ../src/calendar/gui/e-day-view.c:300
 #, no-c-format
 msgid "%a %d %b"
 msgstr "%a, %d. %b."
 
-#: ../src/calendar/gui/e-calendar-view.c:1118 ../src/calendar/gui/e-calendar-view.c:1120
-#: ../src/calendar/gui/e-calendar-view.c:1121
+#: ../src/calendar/gui/e-calendar-view.c:1240 ../src/calendar/gui/e-calendar-view.c:1242
+#: ../src/calendar/gui/e-calendar-view.c:1243
 msgid "%a %d %b %Y"
 msgstr "%a %d.%b.%Y"
 
-#: ../src/calendar/gui/e-calendar-view.c:1763
+#: ../src/calendar/gui/e-calendar-view.c:1939
 msgid "Deathday"
 msgstr "Dan smrti"
 
@@ -8395,16 +8417,16 @@ msgstr "Dan smrti"
 #. The string is used for Birthday & Anniversary events where the first year is
 #. know, constructing a summary which also shows how many years the birthday or
 #. anniversary is for. Example: "Birthday: John Doe (13)"
-#: ../src/calendar/gui/e-calendar-view.c:1782
+#: ../src/calendar/gui/e-calendar-view.c:1958
 #, c-format
 msgctxt "BirthdaySummary"
 msgid "%s (%d)"
 msgstr "%s (%d)"
 
 #: ../src/calendar/gui/e-cal-model.c:466 ../src/calendar/gui/e-meeting-list-view.c:156
-#: ../src/calendar/gui/e-meeting-list-view.c:170 ../src/calendar/gui/e-meeting-store.c:119
-#: ../src/calendar/gui/e-meeting-store.c:154 ../src/calendar/gui/e-meeting-store.c:199
-#: ../src/calendar/gui/print.c:1299 ../src/calendar/gui/print.c:1316 ../src/e-util/e-charset.c:34
+#: ../src/calendar/gui/e-meeting-list-view.c:170 ../src/calendar/gui/e-meeting-store.c:122
+#: ../src/calendar/gui/e-meeting-store.c:157 ../src/calendar/gui/e-meeting-store.c:202
+#: ../src/calendar/gui/print.c:1288 ../src/calendar/gui/print.c:1305 ../src/e-util/e-charset.c:34
 #: ../src/modules/calendar/e-calendar-preferences.c:788
 #: ../src/modules/itip-formatter/itip-view.c:4388 ../src/modules/itip-formatter/itip-view.c:7879
 #: ../src/modules/mail/em-composer-prefs.c:860
@@ -8416,7 +8438,7 @@ msgstr "Neznano"
 msgid "Free"
 msgstr "Prosto"
 
-#: ../src/calendar/gui/e-cal-model.c:1515 ../src/calendar/gui/e-meeting-time-sel.c:514
+#: ../src/calendar/gui/e-cal-model.c:1515 ../src/calendar/gui/e-meeting-time-sel.c:523
 msgid "Busy"
 msgstr "Zasedeno"
 
@@ -8434,43 +8456,43 @@ msgstr ""
 msgid "In Progress"
 msgstr "V teku"
 
-#: ../src/calendar/gui/e-cal-ops.c:194 ../src/calendar/gui/e-cal-ops.c:1384
+#: ../src/calendar/gui/e-cal-ops.c:191 ../src/calendar/gui/e-cal-ops.c:1381
 msgid "Creating an event"
 msgstr "Ustvarjanje dogodka"
 
-#: ../src/calendar/gui/e-cal-ops.c:198 ../src/calendar/gui/e-cal-ops.c:1388
+#: ../src/calendar/gui/e-cal-ops.c:195 ../src/calendar/gui/e-cal-ops.c:1385
 msgid "Creating a memo"
 msgstr "Ustvarjanje opomnika"
 
-#: ../src/calendar/gui/e-cal-ops.c:202 ../src/calendar/gui/e-cal-ops.c:1392
+#: ../src/calendar/gui/e-cal-ops.c:199 ../src/calendar/gui/e-cal-ops.c:1389
 msgid "Creating a task"
 msgstr "Ustvarjanje naloge"
 
-#: ../src/calendar/gui/e-cal-ops.c:316
+#: ../src/calendar/gui/e-cal-ops.c:313
 msgid "Modifying an event"
 msgstr "Spreminjanje dogodka"
 
-#: ../src/calendar/gui/e-cal-ops.c:320
+#: ../src/calendar/gui/e-cal-ops.c:317
 msgid "Modifying a memo"
 msgstr "Spreminjanje opomnika"
 
-#: ../src/calendar/gui/e-cal-ops.c:324
+#: ../src/calendar/gui/e-cal-ops.c:321
 msgid "Modifying a task"
 msgstr "Spreminjanje naloge"
 
-#: ../src/calendar/gui/e-cal-ops.c:425
+#: ../src/calendar/gui/e-cal-ops.c:422
 msgid "Removing an event"
 msgstr "Odstranjevanje dogodka"
 
-#: ../src/calendar/gui/e-cal-ops.c:429
+#: ../src/calendar/gui/e-cal-ops.c:426
 msgid "Removing a memo"
 msgstr "Odstranjevanje opomnika"
 
-#: ../src/calendar/gui/e-cal-ops.c:433
+#: ../src/calendar/gui/e-cal-ops.c:430
 msgid "Removing a task"
 msgstr "Odstranjevanje naloge"
 
-#: ../src/calendar/gui/e-cal-ops.c:521
+#: ../src/calendar/gui/e-cal-ops.c:518
 #, c-format
 msgid "Deleting an event"
 msgid_plural "Deleting %d events"
@@ -8479,7 +8501,7 @@ msgstr[1] "Poteka brisanje %d dogodka"
 msgstr[2] "Poteka brisanje %d dogodkov"
 msgstr[3] "Poteka brisanje %d dogodkov"
 
-#: ../src/calendar/gui/e-cal-ops.c:525
+#: ../src/calendar/gui/e-cal-ops.c:522
 #, c-format
 msgid "Deleting a memo"
 msgid_plural "Deleting %d memos"
@@ -8488,7 +8510,7 @@ msgstr[1] "Poteka brisanje %d opomnika"
 msgstr[2] "Poteka brisanje %d opomnikov"
 msgstr[3] "Poteka brisanje %d opomnikov"
 
-#: ../src/calendar/gui/e-cal-ops.c:529
+#: ../src/calendar/gui/e-cal-ops.c:526
 #, c-format
 msgid "Deleting a task"
 msgid_plural "Deleting %d tasks"
@@ -8497,13 +8519,13 @@ msgstr[1] "Poteka brisanje %d naloge"
 msgstr[2] "Poteka brisanje %d nalog"
 msgstr[3] "Poteka brisanje %d nalog"
 
-#: ../src/calendar/gui/e-cal-ops.c:628 ../src/calendar/gui/e-cal-ops.c:1267
+#: ../src/calendar/gui/e-cal-ops.c:625 ../src/calendar/gui/e-cal-ops.c:1264
 #: ../src/modules/calendar/e-cal-base-shell-backend.c:373
 #, c-format
 msgid "Source with UID “%s” not found"
 msgstr "Vira z UID »%s« ni mogoče najti."
 
-#: ../src/calendar/gui/e-cal-ops.c:740
+#: ../src/calendar/gui/e-cal-ops.c:737
 #, c-format
 msgid "Pasting an event"
 msgid_plural "Pasting %d events"
@@ -8512,7 +8534,7 @@ msgstr[1] "Poteka prilepljanje %d dogodka"
 msgstr[2] "Poteka prilepljanje %d dogodkov"
 msgstr[3] "Poteka prilepljanje %d dogodkov"
 
-#: ../src/calendar/gui/e-cal-ops.c:755
+#: ../src/calendar/gui/e-cal-ops.c:752
 #, c-format
 msgid "Pasting a memo"
 msgid_plural "Pasting %d memos"
@@ -8521,7 +8543,7 @@ msgstr[1] "Poteka prilepljanje %d opomnika"
 msgstr[2] "Poteka prilepljanje %d opomnikov"
 msgstr[3] "Poteka prilepljanje %d opomnikov"
 
-#: ../src/calendar/gui/e-cal-ops.c:770
+#: ../src/calendar/gui/e-cal-ops.c:767
 #, c-format
 msgid "Pasting a task"
 msgid_plural "Pasting %d tasks"
@@ -8530,65 +8552,65 @@ msgstr[1] "Poteka prilepljanje %d naloge"
 msgstr[2] "Poteka prilepljanje %d nalog"
 msgstr[3] "Poteka prilepljanje %d nalog"
 
-#: ../src/calendar/gui/e-cal-ops.c:870
+#: ../src/calendar/gui/e-cal-ops.c:867
 msgid "Updating an event"
 msgstr "Posodabljanje dogodka"
 
-#: ../src/calendar/gui/e-cal-ops.c:874
+#: ../src/calendar/gui/e-cal-ops.c:871
 msgid "Updating a memo"
 msgstr "Posodabljanje opomnika"
 
-#: ../src/calendar/gui/e-cal-ops.c:878
+#: ../src/calendar/gui/e-cal-ops.c:875
 msgid "Updating a task"
 msgstr "Posodabljanje naloge"
 
-#: ../src/calendar/gui/e-cal-ops.c:991
+#: ../src/calendar/gui/e-cal-ops.c:988
 #, c-format
 msgid "Getting events to purge in the calendar “%s”"
 msgstr "Pridobivanje dogodkov za izbris iz koledarja »%s«."
 
-#: ../src/calendar/gui/e-cal-ops.c:995
+#: ../src/calendar/gui/e-cal-ops.c:992
 #, c-format
 msgid "Getting memos to purge in the memo list “%s”"
 msgstr "Pridobivanje opomnikov za izbris iz seznama »%s«."
 
-#: ../src/calendar/gui/e-cal-ops.c:999
+#: ../src/calendar/gui/e-cal-ops.c:996
 #, c-format
 msgid "Getting tasks to purge in the task list “%s”"
 msgstr "Pridobivanje nalog za izbris iz seznama »%s«."
 
-#: ../src/calendar/gui/e-cal-ops.c:1025
+#: ../src/calendar/gui/e-cal-ops.c:1022
 #, c-format
 msgid "Purging events in the calendar “%s”"
 msgstr "Poteka čiščenje dogodkov v koledarju »%s«."
 
-#: ../src/calendar/gui/e-cal-ops.c:1029
+#: ../src/calendar/gui/e-cal-ops.c:1026
 #, c-format
 msgid "Purging memos in the memo list “%s”"
 msgstr "Poteka čiščenje opomnikov v seznamu »%s«."
 
-#: ../src/calendar/gui/e-cal-ops.c:1033
+#: ../src/calendar/gui/e-cal-ops.c:1030
 #, c-format
 msgid "Purging tasks in the task list “%s”"
 msgstr "Poteka čiščenje nalog v seznamu »%s«."
 
-#: ../src/calendar/gui/e-cal-ops.c:1126
+#: ../src/calendar/gui/e-cal-ops.c:1123
 msgid "Purging events"
 msgstr "Čiščenje dogodkov"
 
-#: ../src/calendar/gui/e-cal-ops.c:1130
+#: ../src/calendar/gui/e-cal-ops.c:1127
 msgid "Purging memos"
 msgstr "Čiščenje opomnikov"
 
-#: ../src/calendar/gui/e-cal-ops.c:1134
+#: ../src/calendar/gui/e-cal-ops.c:1131
 msgid "Purging tasks"
 msgstr "Čiščenje nalog"
 
-#: ../src/calendar/gui/e-cal-ops.c:1236
+#: ../src/calendar/gui/e-cal-ops.c:1233
 msgid "Expunging completed tasks"
 msgstr "Poteka dokončno brisanje končanih nalog"
 
-#: ../src/calendar/gui/e-cal-ops.c:2102
+#: ../src/calendar/gui/e-cal-ops.c:2099
 #, c-format
 msgid "Moving an event"
 msgid_plural "Moving %d events"
@@ -8597,7 +8619,7 @@ msgstr[1] "Premaknjen bo %d dogodek"
 msgstr[2] "Premaknjena bosta %d dogodka"
 msgstr[3] "Premaknjeni bodo %d dogodki"
 
-#: ../src/calendar/gui/e-cal-ops.c:2103
+#: ../src/calendar/gui/e-cal-ops.c:2100
 #, c-format
 msgid "Copying an event"
 msgid_plural "Copying %d events"
@@ -8606,7 +8628,7 @@ msgstr[1] "Poteka kopiranje %d dogodka"
 msgstr[2] "Poteka kopiranje %d dogodkov"
 msgstr[3] "Poteka kopiranje %d dogodkov"
 
-#: ../src/calendar/gui/e-cal-ops.c:2109
+#: ../src/calendar/gui/e-cal-ops.c:2106
 #, c-format
 msgid "Moving a memo"
 msgid_plural "Moving %d memos"
@@ -8615,7 +8637,7 @@ msgstr[1] "Premaknjen bo %d opomnik"
 msgstr[2] "Premaknjena bosta %d opomnika"
 msgstr[3] "Premaknjeni bodo %d opomniki"
 
-#: ../src/calendar/gui/e-cal-ops.c:2110
+#: ../src/calendar/gui/e-cal-ops.c:2107
 #, c-format
 msgid "Copying a memo"
 msgid_plural "Copying %d memos"
@@ -8624,7 +8646,7 @@ msgstr[1] "Poteka kopiranje %d opomnika"
 msgstr[2] "Poteka kopiranje %d opomnikov"
 msgstr[3] "Poteka kopiranje %d opomnikov"
 
-#: ../src/calendar/gui/e-cal-ops.c:2116
+#: ../src/calendar/gui/e-cal-ops.c:2113
 #, c-format
 msgid "Moving a task"
 msgid_plural "Moving %d tasks"
@@ -8633,7 +8655,7 @@ msgstr[1] "Poteka premikanje %d naloge"
 msgstr[2] "Poteka premikanje %d nalog"
 msgstr[3] "Poteka premikanje %d nalog"
 
-#: ../src/calendar/gui/e-cal-ops.c:2117
+#: ../src/calendar/gui/e-cal-ops.c:2114
 #, c-format
 msgid "Copying a task"
 msgid_plural "Copying %d tasks"
@@ -8642,8 +8664,37 @@ msgstr[1] "Poteka kopiranje %d naloge"
 msgstr[2] "Poteka kopiranje %d nalog"
 msgstr[3] "Poteka kopiranje %d nalog"
 
+#. Translators: %02i is the number of minutes;
+#. * this is a context menu entry to change the
+#. * length of the time division in the calendar
+#. * day view, e.g. a day is displayed in
+#. * 24 "60 minute divisions" or
+#. * 48 "30 minute divisions".
+#: ../src/calendar/gui/e-cal-time-column.c:778
+#, c-format
+msgid "%02i minute divisions"
+msgstr "%02i delitev minute"
+
+#: ../src/calendar/gui/e-cal-time-column.c:797
+msgid "Show the second time zone"
+msgstr "Pokaži drug časovni pas"
+
+#. Translators: "None" indicates no second time zone set for a day view
+#: ../src/calendar/gui/e-cal-time-column.c:814
+#: ../src/modules/calendar/e-calendar-preferences.c:322
+#: ../src/modules/calendar/e-calendar-preferences.c:374
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:11
+msgctxt "cal-second-zone"
+msgid "None"
+msgstr "Brez"
+
+#: ../src/calendar/gui/e-cal-time-column.c:841 ../src/calendar/gui/e-timezone-entry.c:480
+#: ../src/modules/calendar/e-calendar-preferences.c:405
+msgid "Select…"
+msgstr "Izbor …"
+
 #: ../src/calendar/gui/e-cal-table-events.c:18 ../src/calendar/gui/e-cal-table-memos.c:19
-#: ../src/calendar/gui/e-cal-table-tasks.c:22 ../src/calendar/gui/e-meeting-list-view.c:623
+#: ../src/calendar/gui/e-cal-table-tasks.c:22 ../src/calendar/gui/e-meeting-list-view.c:629
 #: ../src/e-util/e-accounts-window.c:1450 ../src/e-util/e-attachment-tree-view.c:194
 #: ../src/e-util/e-collection-account-wizard.c:2073 ../src/e-util/e-webdav-browser.c:2556
 #: ../src/mail/e-mail-account-tree-view.c:138
@@ -8812,148 +8863,148 @@ msgstr ""
 "bodisi tako, da izbrišete trenutno iskanje z menijsko možnostjo »Iskanje → Izbriši«, bodisi "
 "tako, da spremenite zgornjo iskalno poizvedbo."
 
-#: ../src/calendar/gui/e-comp-editor-event.c:98
+#: ../src/calendar/gui/e-comp-editor-event.c:111
 msgid "Event’s time is in the past"
 msgstr "Čas dogodka je v preteklosti"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:217
+#: ../src/calendar/gui/e-comp-editor-event.c:230
 msgid "Event cannot be edited, because the selected calendar could not be opened"
 msgstr "Dogodka ni mogoče urejati, ker izbranega koledarja ni mogoče odpreti"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:219
+#: ../src/calendar/gui/e-comp-editor-event.c:232
 msgid "Event cannot be edited, because the selected calendar is read only"
 msgstr "Dogodka ni mogoče urejati, ker je izbrani koledar na voljo le za branje"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:221
+#: ../src/calendar/gui/e-comp-editor-event.c:234
 msgid ""
 "Changes made to the event will not be sent to the attendees, because you are not the organizer"
 msgstr "Spremembe dogodka ne bodo poslane udeležencem, ker niste organizator."
 
-#: ../src/calendar/gui/e-comp-editor-event.c:557 ../src/calendar/gui/e-comp-editor-task.c:607
+#: ../src/calendar/gui/e-comp-editor-event.c:570 ../src/calendar/gui/e-comp-editor-task.c:607
 msgid "Start date is not a valid date"
 msgstr "Datum začetka ni veljaven datum"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:559
+#: ../src/calendar/gui/e-comp-editor-event.c:572
 msgid "Start time is not a valid time"
 msgstr "Čas začetka ni veljaven čas"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:573
+#: ../src/calendar/gui/e-comp-editor-event.c:586
 msgid "End date is not a valid date"
 msgstr "Končni datum ni veljaven datum"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:575
+#: ../src/calendar/gui/e-comp-editor-event.c:588
 msgid "End time is not a valid time"
 msgstr "Končni čas ni veljaven čas"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:997 ../src/calendar/gui/e-comp-editor-memo.c:248
+#: ../src/calendar/gui/e-comp-editor-event.c:1187 ../src/calendar/gui/e-comp-editor-memo.c:248
 #: ../src/calendar/gui/e-comp-editor-task.c:797
 msgid "Toggles whether to display categories"
 msgstr "Preklopi prikaz kategorij"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1002 ../src/calendar/gui/e-comp-editor-task.c:802
+#: ../src/calendar/gui/e-comp-editor-event.c:1192 ../src/calendar/gui/e-comp-editor-task.c:802
 msgid "Time _Zone"
 msgstr "Časovni _pas"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1004 ../src/calendar/gui/e-comp-editor-task.c:804
+#: ../src/calendar/gui/e-comp-editor-event.c:1194 ../src/calendar/gui/e-comp-editor-task.c:804
 msgid "Toggles whether the time zone is displayed"
 msgstr "Preklopi prikaz časovnega pasu"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1009
+#: ../src/calendar/gui/e-comp-editor-event.c:1199
 msgid "_Day Agenda"
 msgstr "_Dnevni red"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1011
+#: ../src/calendar/gui/e-comp-editor-event.c:1201
 msgid "Toggles whether the day agenda is displayed"
 msgstr "Preklopi prikaz dnevnega reda"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1016
+#: ../src/calendar/gui/e-comp-editor-event.c:1206
 msgid "All _Day Event"
 msgstr "Celo_dnevni dogodek"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1018
+#: ../src/calendar/gui/e-comp-editor-event.c:1208
 msgid "Toggles whether to have All Day Event"
 msgstr "Preklopi celodnevnost dogodka"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1023
+#: ../src/calendar/gui/e-comp-editor-event.c:1213
 msgid "Show Time as _Busy"
 msgstr "Pokaži čas kot _zaseden"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1025
+#: ../src/calendar/gui/e-comp-editor-event.c:1215
 msgid "Toggles whether to show time as busy"
 msgstr "Preklopi prikaz zasedenosti časa"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1030
+#: ../src/calendar/gui/e-comp-editor-event.c:1220
 msgid "Pu_blic"
 msgstr "_Javno"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1032
+#: ../src/calendar/gui/e-comp-editor-event.c:1222
 msgid "Classify as public"
 msgstr "Razvrsti kot javno"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1037
+#: ../src/calendar/gui/e-comp-editor-event.c:1227
 msgid "_Private"
 msgstr "Z_asebno"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1039
+#: ../src/calendar/gui/e-comp-editor-event.c:1229
 msgid "Classify as private"
 msgstr "Razvrsti kot zasebno"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1044
+#: ../src/calendar/gui/e-comp-editor-event.c:1234
 msgid "_Confidential"
 msgstr "_Zaupno"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1046
+#: ../src/calendar/gui/e-comp-editor-event.c:1236
 msgid "Classify as confidential"
 msgstr "Razvrsti kot zaupno"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1175
+#: ../src/calendar/gui/e-comp-editor-event.c:1367
 msgctxt "ECompEditor"
 msgid "_Start time:"
 msgstr "_Čas začetka:"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1180
+#: ../src/calendar/gui/e-comp-editor-event.c:1372
 msgctxt "ECompEditor"
 msgid "_End time:"
 msgstr "_Končni čas:"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1190
+#: ../src/calendar/gui/e-comp-editor-event.c:1382
 msgctxt "ECompEditor"
 msgid "All da_y event"
 msgstr "Celo_dnevni dogodek"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1332 ../src/calendar/gui/e-comp-editor-memo.c:337
+#: ../src/calendar/gui/e-comp-editor-event.c:1640 ../src/calendar/gui/e-comp-editor-memo.c:337
 #: ../src/calendar/gui/e-comp-editor-task.c:968
 msgctxt "ECompEditorPage"
 msgid "General"
 msgstr "Splošno"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1335 ../src/calendar/gui/e-comp-editor-task.c:991
+#: ../src/calendar/gui/e-comp-editor-event.c:1643 ../src/calendar/gui/e-comp-editor-task.c:991
 msgctxt "ECompEditorPage"
 msgid "Reminders"
 msgstr "Opomniki"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1338 ../src/calendar/gui/e-comp-editor-task.c:995
+#: ../src/calendar/gui/e-comp-editor-event.c:1646 ../src/calendar/gui/e-comp-editor-task.c:995
 msgctxt "ECompEditorPage"
 msgid "Recurrence"
 msgstr "Ponovitev"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1341 ../src/calendar/gui/e-comp-editor-memo.c:340
+#: ../src/calendar/gui/e-comp-editor-event.c:1649 ../src/calendar/gui/e-comp-editor-memo.c:340
 #: ../src/calendar/gui/e-comp-editor-task.c:999
 msgctxt "ECompEditorPage"
 msgid "Attachments"
 msgstr "Priloge"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1349
+#: ../src/calendar/gui/e-comp-editor-event.c:1657
 msgctxt "ECompEditorPage"
 msgid "Schedule"
 msgstr "Urnik"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1435
+#: ../src/calendar/gui/e-comp-editor-event.c:1744
 #, c-format
 msgid "Meeting — %s"
 msgstr "Srečanje - %s"
 
-#: ../src/calendar/gui/e-comp-editor-event.c:1436
+#: ../src/calendar/gui/e-comp-editor-event.c:1745
 #, c-format
 msgid "Appointment — %s"
 msgstr "Sestanek - %s"
@@ -9055,17 +9106,17 @@ msgstr "Ikonski pogled"
 msgid "List View"
 msgstr "Seznamski pogled"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:330
+#: ../src/calendar/gui/e-comp-editor-page-general.c:337
 #, c-format
 msgid "Cannot find attendee “%s” in the list of attendees"
 msgstr "Na seznamu ni mogoče najti udeleženca »%s«"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:337
+#: ../src/calendar/gui/e-comp-editor-page-general.c:344
 #, c-format
 msgid "Not enough rights to delete attendee “%s”"
 msgstr "Ni ustreznih dovoljenj za brisanje udeleženca »%s«"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:367
+#: ../src/calendar/gui/e-comp-editor-page-general.c:374
 msgid "Failed to delete selected attendee"
 msgid_plural "Failed to delete selected attendees"
 msgstr[0] "Izbris izbranih udeležencev je spodletel"
@@ -9073,85 +9124,85 @@ msgstr[1] "Izbris izbranega udeleženca je spodletel"
 msgstr[2] "Izbris izbranih udeležencev je spodletel"
 msgstr[3] "Izbris izbranih udeležencev je spodletel"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:481
+#: ../src/calendar/gui/e-comp-editor-page-general.c:488
 msgid "Organizer address is not a valid user mail address"
 msgstr "Naslov ni veljaven uporabniški elektronski naslov"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:722
+#: ../src/calendar/gui/e-comp-editor-page-general.c:742
 msgid "A_ttendees"
 msgstr "_Udeleženci"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:724
+#: ../src/calendar/gui/e-comp-editor-page-general.c:744
 msgid "Toggles whether the Attendees are displayed"
 msgstr "Preklopi prikaz udeležencev"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:731
+#: ../src/calendar/gui/e-comp-editor-page-general.c:751
 msgid "R_ole Field"
 msgstr "Polje Vl_oga"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:733
+#: ../src/calendar/gui/e-comp-editor-page-general.c:753
 msgid "Toggles whether the Role field is displayed"
 msgstr "Preklopi prikaz polja Vloga"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:738
+#: ../src/calendar/gui/e-comp-editor-page-general.c:758
 msgid "_RSVP"
 msgstr "_RSVP"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:740
+#: ../src/calendar/gui/e-comp-editor-page-general.c:760
 msgid "Toggles whether the RSVP field is displayed"
 msgstr "Preklopi prikaz polja RSVP"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:745
+#: ../src/calendar/gui/e-comp-editor-page-general.c:765
 msgid "_Status Field"
 msgstr "Polje _Stanje"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:747
+#: ../src/calendar/gui/e-comp-editor-page-general.c:767
 msgid "Toggles whether the Status field is displayed"
 msgstr "Preklopi prikaz polja Stanje"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:752
+#: ../src/calendar/gui/e-comp-editor-page-general.c:772
 msgid "_Type Field"
 msgstr "Polje _Vrsta"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:754
+#: ../src/calendar/gui/e-comp-editor-page-general.c:774
 msgid "Toggles whether the Attendee Type is displayed"
 msgstr "Preklopi prikaz polja vrste udeleženca"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1051
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1087
 msgid "An organizer is required."
 msgstr "Zahtevan je organizator."
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1061
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1203
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1097
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1242
 msgid "At least one attendee is required."
 msgstr "Treba je dodati vsaj enega udeleženca."
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1327
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1366
 msgid "Or_ganizer:"
 msgstr "Or_ganizator:"
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1426
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1467
 msgid "Override color of the event. If not set, then color of the calendar is used."
 msgstr "Prepiše barvo dogodka. Če ta ni določena, je uporabljena privzeta barva koledarja."
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1428
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1469
 msgid "Override color of the memo. If not set, then color of the memo list is used."
 msgstr ""
 "Prepiše barvo opomnika. Če ta ni določena, je uporabljena privzeta barva seznama opomnikov."
 
 #. E_SOURCE_EXTENSION_TASK_LIST
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1430
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1471
 msgid "Override color of the task. If not set, then color of the task list is used."
 msgstr "Prepiše barvo naloge. Če ta ni določena, je uporabljena privzeta barva seznama nalog."
 
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1441
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1482
 msgctxt "ECompEditor"
 msgid "Atte_ndees…"
 msgstr "Udeleže_nci …"
 
 #. ** Menus **
-#: ../src/calendar/gui/e-comp-editor-page-general.c:1524
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2506
+#: ../src/calendar/gui/e-comp-editor-page-general.c:1565
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2514
 #: ../src/calendar/gui/e-comp-editor.c:2346 ../src/e-util/e-accounts-window.c:1752
 #: ../src/e-util/e-html-editor-actions.c:1419 ../src/e-util/e-mail-signature-manager.c:329
 #: ../src/e-util/e-ui-customize-dialog.c:1212 ../src/e-util/e-webdav-browser.c:2882
@@ -9330,7 +9381,7 @@ msgstr "pojavitve"
 
 #. Translators: Entire string is for example:     'This appointment recurs/Every[x][day(s)][for][1]occurrences' (combobox options are in [square brackets])
 #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:1718
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2298
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2306
 msgctxt "ECompEditorPageRecur"
 msgid "This appointment rec_urs"
 msgstr "Ta sestanek se _ponavlja"
@@ -9370,73 +9421,73 @@ msgid "Set or unset recurrence"
 msgstr "Nastavitev ponavljanja"
 
 #. Translators: Entire string is for example:     'This appointment recurs/Every[x][day(s)][for][1]occurrences' (combobox options are in [square brackets])
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2330
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2338
 msgctxt "ECompEditorPageRecur"
 msgid "Every"
 msgstr "Vsak"
 
 #. Translators: Entire string is for example:     'This appointment recurs/Every[x][day(s)][for][1]occurrences' (combobox options are in [square brackets])
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2365
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2373
 msgctxt "ECompEditorPageRecur"
 msgid "day(s)"
 msgstr "dan/dni"
 
 #. Translators: Entire string is for example:     'This appointment recurs/Every[x][day(s)][for][1]occurrences' (combobox options are in [square brackets])
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2367
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2375
 msgctxt "ECompEditorPageRecur"
 msgid "week(s)"
 msgstr "tednov"
 
 #. Translators: Entire string is for example:     'This appointment recurs/Every[x][day(s)][for][1]occurrences' (combobox options are in [square brackets])
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2369
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2377
 msgctxt "ECompEditorPageRecur"
 msgid "month(s)"
 msgstr "mesecev"
 
 #. Translators: Entire string is for example:     'This appointment recurs/Every[x][day(s)][for][1]occurrences' (combobox options are in [square brackets])
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2371
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2379
 msgctxt "ECompEditorPageRecur"
 msgid "year(s)"
 msgstr "let"
 
 #. Translators: Entire string is for example:     'This appointment recurs/Every[x][day(s)][for][1]occurrences' (combobox options are in [square brackets])
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2400
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2408
 msgctxt "ECompEditorPageRecur"
 msgid "for"
 msgstr "za"
 
 #. Translators: Entire string is for example:     'This appointment recurs/Every[x][day(s)][for][1]occurrences' (combobox options are in [square brackets])
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2402
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2410
 msgctxt "ECompEditorPageRecur"
 msgid "until"
 msgstr "do"
 
 #. Translators: Entire string is for example:     'This appointment recurs/Every[x][day(s)][for][1]occurrences' (combobox options are in [square brackets])
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2404
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2412
 msgctxt "ECompEditorPageRecur"
 msgid "forever"
 msgstr "za vedno"
 
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2420
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2428
 msgid "This appointment contains recurrences that Evolution cannot edit."
 msgstr "Ta sestanek vsebuje ponovitve, ki jih Evolution ne more urejati."
 
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2433
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2441
 msgid "Exceptions"
 msgstr "Izjeme"
 
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2498
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2506
 #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2268
 #: ../src/mail/e-mail-config-identity-page.c:838 ../src/mail/mail-config.ui.h:77
 msgid "A_dd"
 msgstr "_Dodaj"
 
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2514
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2522
 #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2276 ../src/mail/mail-config.ui.h:78
 msgid "Re_move"
 msgstr "_Odstrani"
 
-#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2522
+#: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2530
 msgid "Preview"
 msgstr "Predogled"
 
@@ -9513,7 +9564,7 @@ msgid "_Add time"
 msgstr "_Dodaj čas"
 
 #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2126
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:86
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:88
 msgid "Reminders"
 msgstr "Opomniki"
 
@@ -9834,12 +9885,12 @@ msgstr "Poteka shranjevanje sprememb …"
 #: ../src/calendar/gui/e-comp-editor.c:2246 ../src/composer/e-composer-actions.c:402
 #: ../src/e-util/e-accounts-window.c:1785 ../src/e-util/e-html-editor-dialog.c:167
 #: ../src/e-util/e-mail-signature-editor.c:519 ../src/e-util/e-name-selector-dialog.c:522
-#: ../src/e-util/e-preferences-window.c:308 ../src/e-util/e-ui-customize-dialog.c:2508
+#: ../src/e-util/e-preferences-window.c:326 ../src/e-util/e-ui-customize-dialog.c:2508
 #: ../src/mail/e-mail-browser.c:593 ../src/mail/e-mail-folder-sort-order-dialog.c:746
 #: ../src/mail/e-mail-notes.c:1137 ../src/mail/e-mail-viewer.c:1744
 #: ../src/mail/em-filter-editor.c:30 ../src/mail/em-folder-properties.c:1537
 #: ../src/mail/em-subscription-editor.c:1718 ../src/shell/e-shell-window-actions.c:817
-#: ../src/smime/gui/certificate-manager.c:2109
+#: ../src/smime/gui/certificate-manager.c:2110
 msgid "_Close"
 msgstr "_Zapri"
 
@@ -9847,9 +9898,8 @@ msgstr "_Zapri"
 msgid "Close the current window"
 msgstr "Zapri trenutno okno"
 
-#. copy menu item
 #: ../src/calendar/gui/e-comp-editor.c:2253 ../src/e-util/e-html-editor-actions.c:1354
-#: ../src/e-util/e-text.c:2032 ../src/e-util/e-web-view.c:1689 ../src/mail/e-mail-browser.c:600
+#: ../src/e-util/e-web-view.c:1689 ../src/mail/e-mail-browser.c:600
 #: ../src/mail/e-mail-viewer.c:1758 ../src/mail/mail.error.xml.h:150
 #: ../src/shell/e-shell-window-actions.c:838
 msgid "_Copy"
@@ -9870,10 +9920,8 @@ msgstr "_Prilagodi orodno vrstico ..."
 msgid "Customize actions in the toolbar"
 msgstr "Prilagajajte dejanja v orodni vrstici"
 
-#. cut menu item
 #: ../src/calendar/gui/e-comp-editor.c:2267 ../src/e-util/e-html-editor-actions.c:1361
-#: ../src/e-util/e-text.c:2018 ../src/mail/e-mail-browser.c:607
-#: ../src/shell/e-shell-window-actions.c:845
+#: ../src/mail/e-mail-browser.c:607 ../src/shell/e-shell-window-actions.c:845
 msgid "Cu_t"
 msgstr "_Izreži"
 
@@ -9893,9 +9941,8 @@ msgstr "Izbriše izbor"
 msgid "View help"
 msgstr "Poglejte pomoč"
 
-#. paste menu item
 #: ../src/calendar/gui/e-comp-editor.c:2288 ../src/e-util/e-html-editor-actions.c:1368
-#: ../src/e-util/e-text.c:2044 ../src/mail/e-mail-browser.c:614 ../src/mail/e-mail-viewer.c:1765
+#: ../src/mail/e-mail-browser.c:614 ../src/mail/e-mail-viewer.c:1765
 #: ../src/shell/e-shell-window-actions.c:873
 msgid "_Paste"
 msgstr "_Prilepi"
@@ -9915,7 +9962,7 @@ msgstr "_Natisni …"
 
 #: ../src/calendar/gui/e-comp-editor.c:2302 ../src/mail/e-mail-reader.c:3576
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1402
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1830
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1834
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:752
 #: ../src/modules/calendar/e-task-shell-view-actions.c:945
 msgid "Pre_view…"
@@ -9967,7 +10014,7 @@ msgstr "M_ožnosti"
 
 #: ../src/calendar/gui/e-comp-editor.c:2388 ../src/e-util/e-html-editor-actions.c:1468
 #: ../src/mail/e-mail-browser.c:637 ../src/mail/e-mail-viewer.c:1934
-#: ../src/shell/e-shell-window-actions.c:956 ../src/smime/gui/certificate-manager.c:1575
+#: ../src/shell/e-shell-window-actions.c:956 ../src/smime/gui/certificate-manager.c:1576
 #: ../src/smime/gui/smime-ui.ui.h:3
 msgid "_View"
 msgstr "Po_gled"
@@ -9985,51 +10032,36 @@ msgstr "Shrani in zapri"
 msgid "Save current changes and close editor"
 msgstr "Shrani trenutne spremembe in zapri urejevalnik"
 
-#. strftime format %A = full weekday name, %d = day of month,
+#. Translators: strftime format %A = full weekday name, %d = day of month,
 #. * %B = full month name. Don't use any other specifiers.
 #. strftime format %A = full weekday name, %d = day of
 #. * month, %B = full month name. You can change the
 #. * order but don't change the specifiers or add
 #. * anything.
-#: ../src/calendar/gui/e-day-view.c:3201 ../src/calendar/gui/e-day-view-top-item.c:816
-#: ../src/calendar/gui/e-week-view-main-item.c:187 ../src/calendar/gui/print.c:2183
+#: ../src/calendar/gui/e-day-view.c:304 ../src/calendar/gui/print.c:2172
 msgid "%A %d %B"
 msgstr "%A %d %B"
 
-#. To Translators: the %d stands for a week number, it's value between 1 and 52/53
-#: ../src/calendar/gui/e-day-view.c:3941
+#. Translators: It shows "start_time - end_time" when dragging edge of an event
+#. Translators: It shows "start_time - end_time" when dragging an event
+#. Translators: It shows "start_time - end_time" when dragging an event onto the time grid
+#: ../src/calendar/gui/e-day-view.c:1114 ../src/calendar/gui/e-day-view.c:1160
+#: ../src/calendar/gui/e-day-view.c:1264 ../src/calendar/gui/print.c:4323
+#: ../src/calendar/gui/print.c:4456
+#, c-format
+msgid "%s – %s"
+msgstr "%s – %s"
+
+#. Translators: the %d stands for a week number, it's value between 1 and 52/53
+#: ../src/calendar/gui/e-day-view.c:3397
 #, c-format
 msgid "Week %d"
 msgstr "Teden %d"
 
-#. Translators: %02i is the number of minutes;
-#. * this is a context menu entry to change the
-#. * length of the time division in the calendar
-#. * day view, e.g. a day is displayed in
-#. * 24 "60 minute divisions" or
-#. * 48 "30 minute divisions".
-#: ../src/calendar/gui/e-day-view-time-item.c:793
-#, c-format
-msgid "%02i minute divisions"
-msgstr "%02i delitev minute"
-
-#: ../src/calendar/gui/e-day-view-time-item.c:818
-msgid "Show the second time zone"
-msgstr "Pokaži drug časovni pas"
-
-#. Translators: "None" indicates no second time zone set for a day view
-#: ../src/calendar/gui/e-day-view-time-item.c:835
-#: ../src/modules/calendar/e-calendar-preferences.c:322
-#: ../src/modules/calendar/e-calendar-preferences.c:374
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:11
-msgctxt "cal-second-zone"
-msgid "None"
-msgstr "Brez"
-
-#: ../src/calendar/gui/e-day-view-time-item.c:869 ../src/calendar/gui/e-timezone-entry.c:480
-#: ../src/modules/calendar/e-calendar-preferences.c:405
-msgid "Select…"
-msgstr "Izbor …"
+#: ../src/calendar/gui/e-day-view.c:4674 ../src/calendar/gui/e-day-view.c:4683
+#: ../src/calendar/gui/e-week-view.c:2068 ../src/calendar/gui/e-week-view.c:2074
+msgid "%A %d %B %Y"
+msgstr "%A, %d. %m. %Y"
 
 #: ../src/calendar/gui/e-estimated-duration-entry.c:71
 msgctxt "estimated-duration"
@@ -10086,143 +10118,143 @@ msgstr "Predsedujoči"
 msgid "Attendees"
 msgstr "Udeleženci"
 
-#: ../src/calendar/gui/e-meeting-list-view.c:153 ../src/calendar/gui/e-meeting-store.c:96
-#: ../src/calendar/gui/e-meeting-store.c:113 ../src/calendar/gui/print.c:1296
+#: ../src/calendar/gui/e-meeting-list-view.c:153 ../src/calendar/gui/e-meeting-store.c:99
+#: ../src/calendar/gui/e-meeting-store.c:116 ../src/calendar/gui/print.c:1285
 msgid "Group"
 msgstr "Skupina"
 
-#: ../src/calendar/gui/e-meeting-list-view.c:154 ../src/calendar/gui/e-meeting-store.c:98
-#: ../src/calendar/gui/e-meeting-store.c:115 ../src/calendar/gui/print.c:1297
+#: ../src/calendar/gui/e-meeting-list-view.c:154 ../src/calendar/gui/e-meeting-store.c:101
+#: ../src/calendar/gui/e-meeting-store.c:118 ../src/calendar/gui/print.c:1286
 msgid "Resource"
 msgstr "Sredstvo"
 
-#: ../src/calendar/gui/e-meeting-list-view.c:155 ../src/calendar/gui/e-meeting-store.c:100
-#: ../src/calendar/gui/e-meeting-store.c:117 ../src/calendar/gui/print.c:1298
+#: ../src/calendar/gui/e-meeting-list-view.c:155 ../src/calendar/gui/e-meeting-store.c:103
+#: ../src/calendar/gui/e-meeting-store.c:120 ../src/calendar/gui/print.c:1287
 msgid "Room"
 msgstr "Soba"
 
-#: ../src/calendar/gui/e-meeting-list-view.c:166 ../src/calendar/gui/e-meeting-store.c:129
-#: ../src/calendar/gui/e-meeting-store.c:146 ../src/calendar/gui/print.c:1312
+#: ../src/calendar/gui/e-meeting-list-view.c:166 ../src/calendar/gui/e-meeting-store.c:132
+#: ../src/calendar/gui/e-meeting-store.c:149 ../src/calendar/gui/print.c:1301
 msgid "Chair"
 msgstr "Predsedujoči"
 
-#: ../src/calendar/gui/e-meeting-list-view.c:167 ../src/calendar/gui/e-meeting-store.c:131
-#: ../src/calendar/gui/e-meeting-store.c:148 ../src/calendar/gui/e-meeting-store.c:1031
-#: ../src/calendar/gui/print.c:1313
+#: ../src/calendar/gui/e-meeting-list-view.c:167 ../src/calendar/gui/e-meeting-store.c:134
+#: ../src/calendar/gui/e-meeting-store.c:151 ../src/calendar/gui/e-meeting-store.c:1070
+#: ../src/calendar/gui/print.c:1302
 msgid "Required Participant"
 msgstr "Zahtevani udeleženci"
 
-#: ../src/calendar/gui/e-meeting-list-view.c:168 ../src/calendar/gui/e-meeting-store.c:133
-#: ../src/calendar/gui/e-meeting-store.c:150 ../src/calendar/gui/print.c:1314
+#: ../src/calendar/gui/e-meeting-list-view.c:168 ../src/calendar/gui/e-meeting-store.c:136
+#: ../src/calendar/gui/e-meeting-store.c:153 ../src/calendar/gui/print.c:1303
 msgid "Optional Participant"
 msgstr "Neobvezni udeleženci"
 
-#: ../src/calendar/gui/e-meeting-list-view.c:169 ../src/calendar/gui/e-meeting-store.c:135
-#: ../src/calendar/gui/e-meeting-store.c:152 ../src/calendar/gui/print.c:1315
+#: ../src/calendar/gui/e-meeting-list-view.c:169 ../src/calendar/gui/e-meeting-store.c:138
+#: ../src/calendar/gui/e-meeting-store.c:155 ../src/calendar/gui/print.c:1304
 msgid "Non-Participant"
 msgstr "Ne-sodelujoči"
 
-#: ../src/calendar/gui/e-meeting-list-view.c:180 ../src/calendar/gui/e-meeting-store.c:161
-#: ../src/calendar/gui/e-meeting-store.c:184 ../src/calendar/gui/e-meeting-store.c:1037
+#: ../src/calendar/gui/e-meeting-list-view.c:180 ../src/calendar/gui/e-meeting-store.c:164
+#: ../src/calendar/gui/e-meeting-store.c:187 ../src/calendar/gui/e-meeting-store.c:1076
 #: ../src/calendar/gui/tasktypes.xml.in.h:13
 msgid "Needs Action"
 msgstr "Zahteva dejanje"
 
 #. To translators: RSVP means "please reply"
-#: ../src/calendar/gui/e-meeting-list-view.c:652
+#: ../src/calendar/gui/e-meeting-list-view.c:658
 msgid "RSVP"
 msgstr "Povratnica"
 
-#: ../src/calendar/gui/e-meeting-store.c:171 ../src/calendar/gui/e-meeting-store.c:194
+#: ../src/calendar/gui/e-meeting-store.c:174 ../src/calendar/gui/e-meeting-store.c:197
 #: ../src/calendar/gui/tasktypes.xml.in.h:14 ../src/plugins/save-calendar/csv-format.c:351
 msgid "Completed"
 msgstr "Končano"
 
-#: ../src/calendar/gui/e-meeting-store.c:173 ../src/calendar/gui/e-meeting-store.c:196
+#: ../src/calendar/gui/e-meeting-store.c:176 ../src/calendar/gui/e-meeting-store.c:199
 msgid "In Process"
 msgstr "V obdelavi"
 
-#: ../src/calendar/gui/e-meeting-store.c:1971
+#: ../src/calendar/gui/e-meeting-store.c:2193
 #, c-format
 msgid "Enter password to access free/busy information on server %s as user %s"
 msgstr ""
 "Vnesite geslo za dostop do podatkov prostosti/zasedenosti na strežniku %s kot uporabnik %s"
 
-#: ../src/calendar/gui/e-meeting-store.c:1981
+#: ../src/calendar/gui/e-meeting-store.c:2203
 #, c-format
 msgid "Failure reason: %s"
 msgstr "Vzrok napake: %s"
 
-#: ../src/calendar/gui/e-meeting-store.c:1988 ../src/e-util/e-collection-account-wizard.c:497
+#: ../src/calendar/gui/e-meeting-store.c:2210 ../src/e-util/e-collection-account-wizard.c:497
 #: ../src/plugins/publish-calendar/publish-calendar.c:324 ../src/smime/gui/component.c:46
 msgid "Enter password"
 msgstr "Vnesite geslo"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:515
+#: ../src/calendar/gui/e-meeting-time-sel.c:524
 msgid "Out of Office"
 msgstr "Izven pisarne"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:517
+#: ../src/calendar/gui/e-meeting-time-sel.c:526
 msgid "No Information"
 msgstr "Ni podatkov"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:536
+#: ../src/calendar/gui/e-meeting-time-sel.c:545
 msgid "Atte_ndees…"
 msgstr "Udeleže_nci …"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:555
+#: ../src/calendar/gui/e-meeting-time-sel.c:564
 msgid "O_ptions"
 msgstr "_Možnosti"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:576
+#: ../src/calendar/gui/e-meeting-time-sel.c:585
 msgid "Show _only working hours"
 msgstr "Pokaži le del_ovne ure"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:589
+#: ../src/calendar/gui/e-meeting-time-sel.c:598
 msgid "Show _zoomed out"
 msgstr "Pokaži _oddaljeno"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:607
+#: ../src/calendar/gui/e-meeting-time-sel.c:616
 msgid "_Update free/busy"
 msgstr "_Posodobi zasedenost"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:626
+#: ../src/calendar/gui/e-meeting-time-sel.c:635
 msgid "_<<"
 msgstr "_<<"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:645
+#: ../src/calendar/gui/e-meeting-time-sel.c:654
 msgid "_Autopick"
 msgstr "_Samodejno izberi"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:662
+#: ../src/calendar/gui/e-meeting-time-sel.c:671
 msgid ">_>"
 msgstr ">_>"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:684
+#: ../src/calendar/gui/e-meeting-time-sel.c:693
 msgid "_All people and resources"
 msgstr "Vsi posamezniki in vs_a sredstva"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:695
+#: ../src/calendar/gui/e-meeting-time-sel.c:704
 msgid "All _people and one resource"
 msgstr "Vsi _posamezniki in eno sredstvo"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:706
+#: ../src/calendar/gui/e-meeting-time-sel.c:715
 msgid "_Required people"
 msgstr "Za_htevani posamezniki"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:716
+#: ../src/calendar/gui/e-meeting-time-sel.c:725
 msgid "Required people and _one resource"
 msgstr "Zahtevani posamezniki in _eno sredstvo"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:750
+#: ../src/calendar/gui/e-meeting-time-sel.c:759
 msgid "_Start time:"
 msgstr "_Čas začetka:"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:775
+#: ../src/calendar/gui/e-meeting-time-sel.c:784
 msgid "_End time:"
 msgstr "_Končni čas:"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:2557
+#: ../src/calendar/gui/e-meeting-time-sel.c:2697
 #, c-format
 msgid ""
 "Summary: %s\n"
@@ -10231,10 +10263,22 @@ msgstr ""
 "Povzetek: %s\n"
 "Mesto: %s"
 
-#: ../src/calendar/gui/e-meeting-time-sel.c:2559
+#: ../src/calendar/gui/e-meeting-time-sel.c:2699
 #, c-format
 msgid "Summary: %s"
 msgstr "Povzetek: %s"
+
+#: ../src/calendar/gui/e-month-view.c:2170
+#| msgctxt "partial-date"
+#| msgid "%B %Y"
+msgid "%B %Y"
+msgstr "%B %Y"
+
+#. Translators: strftime format for a month view day header shown on the
+#. * first day of a month: %d is the day number, %B the full month name.
+#: ../src/calendar/gui/e-month-view-common.c:120 ../src/calendar/gui/print.c:2151
+msgid "%d %B"
+msgstr "%d %B"
 
 #. Translators: 'None' for a time zone, like 'No time zone being set'
 #: ../src/calendar/gui/e-timezone-entry.c:78 ../src/calendar/gui/e-timezone-entry.c:391
@@ -10282,12 +10326,12 @@ msgid "Marking a task as complete"
 msgstr "Označevanje naloge kot opravljene"
 
 #: ../src/calendar/gui/e-to-do-pane.c:2287
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1643
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1647
 msgid "New _Appointment…"
 msgstr "Nov _sestanek …"
 
 #: ../src/calendar/gui/e-to-do-pane.c:2295
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1587
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1591
 msgid "New _Meeting…"
 msgstr "Novo _srečanje …"
 
@@ -10300,7 +10344,7 @@ msgid "_New Assigned Task…"
 msgstr "_Nova dodeljena naloga …"
 
 #: ../src/calendar/gui/e-to-do-pane.c:2324 ../src/mail/e-mail-viewer.c:1730
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1657
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1661
 msgid "_Open…"
 msgstr "_Odpri …"
 
@@ -10313,7 +10357,7 @@ msgid "_Delete This Instance…"
 msgstr "Izbriši to _ponovitev …"
 
 #: ../src/calendar/gui/e-to-do-pane.c:2357
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1552
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1556
 msgid "Delete This and F_uture Occurrences…"
 msgstr "Izbriši to in vse prihodnje _pojavitve …"
 
@@ -10322,7 +10366,7 @@ msgid "D_elete All Instances…"
 msgstr "Izbriši _vse ponovitve …"
 
 #: ../src/calendar/gui/e-to-do-pane.c:2374
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1538
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1542
 msgid "_Delete…"
 msgstr "_Izbriši …"
 
@@ -10334,30 +10378,14 @@ msgstr "Pokaži naloge brez datuma _zapadlosti"
 msgid "To Do"
 msgstr "Seznam opravil"
 
-#. Translators: the first '%s' is replaced with a component summary;
-#. the second '%s' is replaced with an event location.
-#. Example: "Meet John Doe (Central Park)"
-#: ../src/calendar/gui/e-week-view.c:3829
+#: ../src/calendar/gui/e-week-view-day-cell.c:859
 #, c-format
-msgctxt "SummaryWithLocation"
-msgid "%s (%s)"
-msgstr "%s (%s)"
+msgid "+%u"
+msgstr "+%u"
 
-#. strftime format %d = day of month, %B = full
-#. * month name. You can change the order but don't
-#. * change the specifiers or add anything.
-#: ../src/calendar/gui/e-week-view-main-item.c:205 ../src/calendar/gui/print.c:2162
-msgid "%d %B"
-msgstr "%d %B"
-
-#: ../src/calendar/gui/e-year-view.c:1006 ../src/calendar/gui/e-year-view.c:1055
-#, c-format
-msgid "%u event"
-msgid_plural "%u events"
-msgstr[0] "%u dogodkov"
-msgstr[1] "%u dogodek"
-msgstr[2] "%u dogodka"
-msgstr[3] "%u dogodki"
+#: ../src/calendar/gui/e-week-view-day-popover.c:616
+msgid "Switch to _Day view"
+msgstr "Preklopi na _dnevni pogled"
 
 #: ../src/calendar/gui/itip-utils.c:811 ../src/calendar/gui/itip-utils.c:883
 #: ../src/calendar/gui/itip-utils.c:1022
@@ -10511,132 +10539,123 @@ msgstr "Prvotni sestanek"
 #. Translators: These are workday abbreviations,
 #. * e.g. Su=Sunday and Th=thursday
 #. G_DATE_MONDAY
-#: ../src/calendar/gui/print.c:764
+#: ../src/calendar/gui/print.c:763
 msgid "Mo"
 msgstr "po"
 
 #. G_DATE_TUESDAY
-#: ../src/calendar/gui/print.c:765
+#: ../src/calendar/gui/print.c:764
 msgid "Tu"
 msgstr "to"
 
 #. G_DATE_WEDNESDAY
-#: ../src/calendar/gui/print.c:766
+#: ../src/calendar/gui/print.c:765
 msgid "We"
 msgstr "sr"
 
 #. G_DATE_THURSDAY
-#: ../src/calendar/gui/print.c:767
+#: ../src/calendar/gui/print.c:766
 msgid "Th"
 msgstr "če"
 
 #. G_DATE_FRIDAY
-#: ../src/calendar/gui/print.c:768
+#: ../src/calendar/gui/print.c:767
 msgid "Fr"
 msgstr "pe"
 
 #. G_DATE_SATURDAY
-#: ../src/calendar/gui/print.c:769
+#: ../src/calendar/gui/print.c:768
 msgid "Sa"
 msgstr "so"
 
 #. G_DATE_SUNDAY
-#: ../src/calendar/gui/print.c:770
+#: ../src/calendar/gui/print.c:769
 msgid "Su"
 msgstr "ne"
 
 #. Translators: This is part of "START to END" text,
 #. * where START and END are date/times.
-#: ../src/calendar/gui/print.c:3484
+#: ../src/calendar/gui/print.c:3461
 msgid " to "
 msgstr " do "
 
 #. Translators: This is part of "START to END
 #. * (Completed COMPLETED)", where COMPLETED is a
 #. * completed date/time.
-#: ../src/calendar/gui/print.c:3494
+#: ../src/calendar/gui/print.c:3471
 msgid " (Completed "
 msgstr " (Končano "
 
 #. Translators: This is part of "Completed COMPLETED",
 #. * where COMPLETED is a completed date/time.
-#: ../src/calendar/gui/print.c:3500
+#: ../src/calendar/gui/print.c:3477
 msgid "Completed "
 msgstr "Končano "
 
 #. Translators: This is part of "START (Due DUE)",
 #. * where START and DUE are dates/times.
-#: ../src/calendar/gui/print.c:3510
+#: ../src/calendar/gui/print.c:3487
 msgid " (Due "
 msgstr " (Datum zapadlosti "
 
 #. Translators: This is part of "Due DUE",
 #. * where DUE is a date/time due the event
 #. * should be finished.
-#: ../src/calendar/gui/print.c:3517
+#: ../src/calendar/gui/print.c:3494
 msgid "Due "
 msgstr "Datum zapadlosti "
 
-#: ../src/calendar/gui/print.c:3662
+#: ../src/calendar/gui/print.c:3638
 msgid "Attendees: "
 msgstr "Navzoči: "
 
-#: ../src/calendar/gui/print.c:3696
+#: ../src/calendar/gui/print.c:3672
 #, c-format
 msgid "Estimated duration: %s"
 msgstr "Ocenjeno trajanje: %s"
 
-#: ../src/calendar/gui/print.c:3717
+#: ../src/calendar/gui/print.c:3693
 #, c-format
 msgid "Status: %s"
 msgstr "Stanje: %s"
 
-#: ../src/calendar/gui/print.c:3733
+#: ../src/calendar/gui/print.c:3709
 #, c-format
 msgid "Priority: %s"
 msgstr "Prednost: %s"
 
-#: ../src/calendar/gui/print.c:3748
+#: ../src/calendar/gui/print.c:3724
 #, c-format
 msgid "Percent Complete: %i"
 msgstr "Odstotkov opravljeno: %i"
 
-#: ../src/calendar/gui/print.c:3763
+#: ../src/calendar/gui/print.c:3739
 #, c-format
 msgid "URL: %s"
 msgstr "URL: %s"
 
-#: ../src/calendar/gui/print.c:3779
+#: ../src/calendar/gui/print.c:3755
 #, c-format
 msgid "Categories: %s"
 msgstr "Kategorije: %s"
 
-#: ../src/calendar/gui/print.c:3791
+#: ../src/calendar/gui/print.c:3767
 msgid "Contacts: "
 msgstr "Stiki: "
 
-#: ../src/calendar/gui/print.c:3905
+#: ../src/calendar/gui/print.c:3881
 msgid "Appointment"
 msgstr "Sestanek"
 
-#: ../src/calendar/gui/print.c:3907
+#: ../src/calendar/gui/print.c:3883
 msgid "Task"
 msgstr "Naloga"
 
-#: ../src/calendar/gui/print.c:3909
+#: ../src/calendar/gui/print.c:3885
 msgid "Memo"
 msgstr "Opomnik"
 
-#: ../src/calendar/gui/print.c:4330 ../src/calendar/gui/print.c:4463
-msgid "All Day"
-msgstr "Celodnevno"
-
-#: ../src/calendar/gui/print.c:4347 ../src/calendar/gui/print.c:4480
-#, c-format
-msgid "%s – %s"
-msgstr "%s – %s"
-
-#: ../src/calendar/gui/print.c:4381
+#: ../src/calendar/gui/print.c:4357
 msgid "No events in this period"
 msgstr "Ni dogodkov v tem obdobju"
 
@@ -13516,16 +13535,16 @@ msgstr "Uvažanje potrdila je spodletelo: %s"
 msgid "%s attachment"
 msgstr "priloga %s"
 
-#: ../src/e-util/ea-calendar-item.c:297 ../src/e-util/ea-calendar-item.c:306
+#: ../src/e-util/ea-calendar-item.c:239 ../src/e-util/ea-calendar-item.c:248
 msgid "%d %B %Y"
 msgstr "%d. %B %Y"
 
-#: ../src/e-util/ea-calendar-item.c:309
+#: ../src/e-util/ea-calendar-item.c:251
 #, c-format
 msgid "Calendar: from %s to %s"
 msgstr "Koledar: od %s do %s"
 
-#: ../src/e-util/ea-calendar-item.c:346
+#: ../src/e-util/ea-calendar-item.c:288
 msgid "evolution calendar item"
 msgstr "predmet koledarja evolution"
 
@@ -13540,7 +13559,7 @@ msgid "Address Books"
 msgstr "Imenik"
 
 #: ../src/e-util/e-accounts-window.c:559 ../src/e-util/e-accounts-window.c:700
-#: ../src/e-util/e-accounts-window.c:916 ../src/modules/calendar/e-calendar-preferences.ui.h:106
+#: ../src/e-util/e-accounts-window.c:916 ../src/modules/calendar/e-calendar-preferences.ui.h:108
 msgid "Calendars"
 msgstr "Koledarji"
 
@@ -13550,7 +13569,7 @@ msgid "Memo Lists"
 msgstr "Seznam opomnikov"
 
 #: ../src/e-util/e-accounts-window.c:571 ../src/e-util/e-accounts-window.c:702
-#: ../src/e-util/e-accounts-window.c:918 ../src/modules/calendar/e-calendar-preferences.ui.h:107
+#: ../src/e-util/e-accounts-window.c:918 ../src/modules/calendar/e-calendar-preferences.ui.h:109
 msgid "Task Lists"
 msgstr "Seznam nalog"
 
@@ -13855,7 +13874,7 @@ msgstr "Priloži URI"
 
 #: ../src/e-util/e-attachment-view.c:1134
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1168
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1454
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1458
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:620
 #: ../src/modules/calendar/e-task-shell-view-actions.c:784
 #: ../src/modules/mail/e-mail-shell-view-actions.c:1616
@@ -13904,31 +13923,31 @@ msgstr "Samodejno dopolnjevanje z imenikom"
 msgid "Copy book content locally for offline operation"
 msgstr "Kopiraj vsebino knjige krajevno za nepovezano opravilo"
 
-#: ../src/e-util/e-calendar.c:292
+#: ../src/e-util/e-calendar.c:907
 msgid "Previous month"
 msgstr "Predhodni mesec"
 
-#: ../src/e-util/e-calendar.c:311
+#: ../src/e-util/e-calendar.c:923
 msgid "Next month"
 msgstr "Naslednji mesec"
 
-#: ../src/e-util/e-calendar.c:331
+#: ../src/e-util/e-calendar.c:940
 msgid "Previous year"
 msgstr "Predhodno leto"
 
-#: ../src/e-util/e-calendar.c:350
+#: ../src/e-util/e-calendar.c:956
 msgid "Next year"
 msgstr "Naslednje leto"
 
-#: ../src/e-util/e-calendar.c:374
-msgid "Month Calendar"
-msgstr "Mesečni koledar"
-
 #. This is a strftime() format. %Y = Year.
-#: ../src/e-util/e-calendar-item.c:1271
+#: ../src/e-util/e-calendar.c:1736
 msgctxt "CalItem"
 msgid "%Y"
 msgstr "%Y"
+
+#: ../src/e-util/e-calendar.c:4241
+msgid "Month Calendar"
+msgstr "Mesečni koledar"
 
 #: ../src/e-util/e-cal-source-config.c:140
 msgid "Mark as default calendar"
@@ -14247,7 +14266,7 @@ msgid "Memo List"
 msgstr "Seznam opomnikov"
 
 #: ../src/e-util/e-collection-account-wizard.c:865
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:72
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:74
 msgid "Task List"
 msgstr "Seznam nalog"
 
@@ -14342,10 +14361,6 @@ msgstr "Kliknite ta gumb za prikaz koledarja"
 msgid "Drop-down combination box to select time"
 msgstr "Spustno polje za izbiro časa"
 
-#: ../src/e-util/e-dateedit.c:656 ../src/modules/calendar/e-calendar-preferences.ui.h:9
-msgid "Time"
-msgstr "Čas"
-
 #: ../src/e-util/e-dateedit.c:733
 msgid "No_w"
 msgstr "Zda_j"
@@ -14363,16 +14378,16 @@ msgstr "_Brez"
 
 #. Translators: "None" for date field of a date edit, shown when
 #. * there is no date set.
-#: ../src/e-util/e-dateedit.c:1915 ../src/e-util/e-dateedit.c:2168
+#: ../src/e-util/e-dateedit.c:1911 ../src/e-util/e-dateedit.c:2164
 msgctxt "date"
 msgid "None"
 msgstr "Brez"
 
-#: ../src/e-util/e-dateedit.c:2051 ../src/e-util/e-dateedit.c:2535
+#: ../src/e-util/e-dateedit.c:2047 ../src/e-util/e-dateedit.c:2531
 msgid "Invalid Date Value"
 msgstr "Neveljavna vrednost datuma"
 
-#: ../src/e-util/e-dateedit.c:2091 ../src/e-util/e-dateedit.c:2592
+#: ../src/e-util/e-dateedit.c:2087 ../src/e-util/e-dateedit.c:2588
 msgid "Invalid Time Value"
 msgstr "Neveljavna vrednost časa"
 
@@ -15834,7 +15849,7 @@ msgid "Background Image"
 msgstr "Slika ozadja"
 
 #: ../src/e-util/e-html-editor-page-dialog.c:499
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:109
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:111
 msgid "_Template:"
 msgstr "_Predloga:"
 
@@ -16109,7 +16124,7 @@ msgstr "ur"
 #. Translators: This is the last part of the sentence:
 #. * "Purge events older than <<spin-button>> days"
 #: ../src/e-util/e-interval-chooser.c:128 ../src/e-util/filter.ui.h:8
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:371
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:375
 #: ../src/plugins/publish-calendar/publish-calendar.ui.h:7
 msgid "days"
 msgstr "dni"
@@ -16188,7 +16203,7 @@ msgstr "_Zapiši"
 #. ** Menus **
 #: ../src/e-util/e-markdown-editor.c:1880 ../src/e-util/e-markdown-editor.c:2489
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1282
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1714
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1718
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:690
 #: ../src/modules/calendar/e-task-shell-view-actions.c:883
 #: ../src/modules/mail/e-mail-shell-view-actions.c:1842
@@ -16417,7 +16432,7 @@ msgstr "_Poišči:"
 
 #: ../src/e-util/e-name-selector-dialog.c:337 ../src/e-util/e-name-selector-dialog.c:1281
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1496
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1905
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1909
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:820
 #: ../src/modules/calendar/e-task-shell-view-actions.c:1020
 msgid "Any Category"
@@ -16501,7 +16516,7 @@ msgstr "Za_pomni si geslo"
 msgid "_Remember this password for the remainder of this session"
 msgstr "_Zapomni si geslo za trenutno sejo"
 
-#: ../src/e-util/e-preferences-window.c:324
+#: ../src/e-util/e-preferences-window.c:342
 msgid "Evolution Preferences"
 msgstr "Možnosti Evolution"
 
@@ -16752,7 +16767,7 @@ msgstr "Predlogi črkovanja"
 msgid "Not set"
 msgstr "Ni nastavljeno"
 
-#: ../src/e-util/e-split-date-edit.c:471 ../src/modules/calendar/e-cal-shell-view-actions.c:1758
+#: ../src/e-util/e-split-date-edit.c:471 ../src/modules/calendar/e-cal-shell-view-actions.c:1762
 msgid "Year"
 msgstr "Leto"
 
@@ -16868,10 +16883,6 @@ msgstr ""
 msgid "Failed to refresh list of account sources"
 msgstr "Osveževanje seznama virov računa je spodletelo."
 
-#: ../src/e-util/e-text.c:2057 ../src/e-util/e-tree-view-frame.c:600
-msgid "Select All"
-msgstr "Izberi vse"
-
 #: ../src/e-util/e-timezone-dialog.ui.h:1
 msgid "Select a Time Zone"
 msgstr "Izbor časovnega pasu"
@@ -16911,6 +16922,10 @@ msgstr "Premakni navzdol"
 #: ../src/e-util/e-tree-view-frame.c:595 ../src/e-util/e-virtual-tree-customize-popover.c:602
 msgid "Move to Bottom"
 msgstr "Premakni na dno"
+
+#: ../src/e-util/e-tree-view-frame.c:600
+msgid "Select All"
+msgstr "Izberi vse"
 
 #: ../src/e-util/e-ui-customize-dialog.c:600
 msgid "_Unset from other action"
@@ -17026,28 +17041,28 @@ msgstr "Orodna vrstica"
 msgid "Enter a URL here"
 msgstr "Vnesite naslov URL"
 
-#: ../src/e-util/e-virtual-tree.c:7049 ../src/e-util/e-virtual-tree.c:7157
+#: ../src/e-util/e-virtual-tree.c:7141 ../src/e-util/e-virtual-tree.c:7249
 msgid "Sort _Ascending"
 msgstr "Razvrsti _naraščajoče"
 
-#: ../src/e-util/e-virtual-tree.c:7051 ../src/e-util/e-virtual-tree.c:7158
+#: ../src/e-util/e-virtual-tree.c:7143 ../src/e-util/e-virtual-tree.c:7250
 msgid "Sort _Descending"
 msgstr "Razvrsti _padajoče"
 
-#: ../src/e-util/e-virtual-tree.c:7053 ../src/e-util/e-virtual-tree.c:7159
+#: ../src/e-util/e-virtual-tree.c:7145 ../src/e-util/e-virtual-tree.c:7251
 msgid "_Unsort"
 msgstr "Pre_kliči razvrstitev"
 
-#: ../src/e-util/e-virtual-tree.c:7055 ../src/e-util/e-virtual-tree.c:7164
+#: ../src/e-util/e-virtual-tree.c:7147 ../src/e-util/e-virtual-tree.c:7256
 msgid "_Remove This Column"
 msgstr "_Odstrani ta stolpec"
 
-#: ../src/e-util/e-virtual-tree.c:7057 ../src/e-util/e-virtual-tree.c:7191
+#: ../src/e-util/e-virtual-tree.c:7149 ../src/e-util/e-virtual-tree.c:7283
 #: ../src/shell/e-shell-view.c:1126
 msgid "Custo_mize Current View…"
 msgstr "_Prilagodi trenutni pogled …"
 
-#: ../src/e-util/e-virtual-tree.c:7187
+#: ../src/e-util/e-virtual-tree.c:7279
 msgid "Available _Columns"
 msgstr "_Razpoložljivi stolpci"
 
@@ -19269,7 +19284,7 @@ msgstr "Preveri izbrana sporočila za dvojnike"
 
 #: ../src/mail/e-mail-reader.c:3604 ../src/mail/e-mail-viewer.c:1884
 #: ../src/mail/em-composer-utils.c:4569 ../src/mail/mail.error.xml.h:28
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1671
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1675
 #: ../src/modules/mail/e-mail-attachment-handler.c:903
 msgid "Reply to _All"
 msgstr "Odgovori _vsem"
@@ -20004,7 +20019,7 @@ msgstr "neznan pošiljatelj"
 msgid "Alternative Reply"
 msgstr "Alternativni odgovor"
 
-#: ../src/mail/em-composer-utils.c:4512 ../src/modules/calendar/e-cal-shell-view-actions.c:1664
+#: ../src/mail/em-composer-utils.c:4512 ../src/modules/calendar/e-cal-shell-view-actions.c:1668
 msgid "_Reply"
 msgstr "Odgovo_ri"
 
@@ -21365,7 +21380,7 @@ msgstr "_Označi sporočila kot prebrana po"
 msgid "Highlight _quotations with"
 msgstr "Poudari _navedke z"
 
-#: ../src/mail/mail-config.ui.h:108 ../src/modules/calendar/e-calendar-preferences.ui.h:74
+#: ../src/mail/mail-config.ui.h:108 ../src/modules/calendar/e-calendar-preferences.ui.h:76
 msgid "Pick a color"
 msgstr "Izbor barve"
 
@@ -22741,7 +22756,7 @@ msgid "Address Book Properties"
 msgstr "Lastnosti imenika"
 
 #: ../src/modules/accounts-window/e-accounts-window-editors.c:535
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:310
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:314
 msgid "Calendar Properties"
 msgstr "Lastnosti koledarja"
 
@@ -22982,7 +22997,7 @@ msgid "Manage address book groups order and visibility"
 msgstr "Upravljanje razvrstitve in vidnosti skupin adresarjev"
 
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1140
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1440
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1444
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:606
 #: ../src/modules/calendar/e-task-shell-view-actions.c:770
 msgid "_Manage groups…"
@@ -23010,7 +23025,7 @@ msgid "Show properties of the selected address book"
 msgstr "Pokaže lastnosti izbranega imenika"
 
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1175
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1468
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1472
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:627
 #: ../src/modules/calendar/e-task-shell-view-actions.c:791
 msgid "Re_fresh"
@@ -23025,7 +23040,7 @@ msgid "Re_fresh list of account address books"
 msgstr "_Osveži seznam imenikov računa"
 
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1189
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1482
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1486
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:641
 #: ../src/modules/calendar/e-task-shell-view-actions.c:805
 #: ../src/modules/mail/e-mail-shell-view-actions.c:1708
@@ -23111,7 +23126,7 @@ msgstr "Pošlji sporočilo izbranim stikom"
 
 #. ** Menus **
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1275
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1713
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1717
 #: ../src/modules/calendar/e-task-shell-view-actions.c:882
 msgid "_Actions"
 msgstr "_Dejanja"
@@ -23129,7 +23144,7 @@ msgid "Show contact preview window"
 msgstr "Pokaže okno s predogledom stika"
 
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1309
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1768
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1772
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:697
 #: ../src/modules/calendar/e-task-shell-view-actions.c:890
 #: ../src/modules/mail/e-mail-shell-view-actions.c:1951
@@ -23141,7 +23156,7 @@ msgid "Show contact preview below the contact list"
 msgstr "Pokaži predogled stika pod seznamom stikov"
 
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1316
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1775
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1779
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:704
 #: ../src/modules/calendar/e-task-shell-view-actions.c:897
 #: ../src/modules/mail/e-mail-shell-view-actions.c:1958
@@ -23153,7 +23168,7 @@ msgid "Show contact preview alongside the contact list"
 msgstr "Pokaži predogled stika ob seznamu stikov"
 
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1326
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1785
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1789
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:714
 #: ../src/modules/calendar/e-task-shell-view-actions.c:907
 #: ../src/modules/mail/e-mail-shell-view-actions.c:1968 ../src/shell/e-shell-content.c:595
@@ -24039,11 +24054,11 @@ msgstr "nedelja"
 msgid "Use system setti_ng (%s)"
 msgstr "Uporabi sistemsko _nastavitev (%s)"
 
-#: ../src/modules/calendar/e-calendar-preferences.c:1346
+#: ../src/modules/calendar/e-calendar-preferences.c:1358
 msgid "Ti_me and date:"
 msgstr "_Čas in datum:"
 
-#: ../src/modules/calendar/e-calendar-preferences.c:1347
+#: ../src/modules/calendar/e-calendar-preferences.c:1359
 msgid "_Date only:"
 msgstr "Le _datum:"
 
@@ -24113,7 +24128,7 @@ msgid "Start events later"
 msgstr "Začni dogodke kasneje"
 
 #: ../src/modules/calendar/e-calendar-preferences.ui.h:23
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1751
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1755
 msgid "Work Week"
 msgstr "Delovni teden"
 
@@ -24198,157 +24213,166 @@ msgid "_Show appointment end times in week and month view"
 msgstr "Pokaži čase koncev _sestankov v tedenskih in mesečnih pogledih"
 
 #: ../src/modules/calendar/e-calendar-preferences.ui.h:61
+#, fuzzy
+msgid "Show appointments marked as _free with transparency"
+msgstr "Pokaži sestanke, označene kot _proste s prosojnostjo"
+
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:62
+msgid "Show appointment icons in day and _week views"
+msgstr "Pokaži ikone sestankov v dnevnem in _mesečnem pogledu"
+
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:63
 msgid "Show appointment _icons in the month view"
 msgstr "Pokaži _ikone sestankov v mesečnih pogledih"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:62
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:64
 msgid "_Compress weekends in month view"
 msgstr "_Stisni vikende v mesečnem pogledu"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:63
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:65
 msgid "Show week _numbers"
 msgstr "Pokaži _številke tednov"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:64
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:66
 msgid "Show r_ecurring events in italic in bottom left calendar"
 msgstr "Pokaži p_onavljajoče se dogodke v ležeči pisavi v spodnjem levem koledarju"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:65
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:67
 msgid "Sc_roll Month View by a week"
 msgstr "D_rsenje po tednih v mesečnem pogledu"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:66
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:68
 msgid "Start Month View with the c_urrent week"
 msgstr "Začni mesečni pogled s _trenutnim tednom"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:67
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:69
 msgid "Order days in Week View from _left to right"
 msgstr "Uredi dneve v tedenskem pogledu od _leve proti desni"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:68
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:70
 msgid "Hi_de cancelled events"
 msgstr "_Skrij preklicane naloge"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:69
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:71
 msgid "Alerts"
 msgstr "Opozorila"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:70
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:72
 msgid "_Ask for confirmation when deleting items"
 msgstr "_Vprašaj za potrditev ob brisanju predmetov"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:71
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:73
 msgid "Display"
 msgstr "Pokaži"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:73
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:75
 msgid "Highlight t_asks due today"
 msgstr "Poudari naloge, ki potečejo _danes"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:75
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:77
 msgid "Highlight _overdue tasks"
 msgstr "Poudari _zakasnele naloge"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:76
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:78
 msgid "_Hide completed tasks after"
 msgstr "_Skrij opravljene naloge po"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:77
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:79
 msgid "Hid_e cancelled tasks"
 msgstr "Skrij _preklicane naloge"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:78
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:80
 msgid "To Do bar"
 msgstr "Orodna vrstica opravil"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:79
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:81
 msgid "Show Tasks without _Due date"
 msgstr "Pokaži naloge brez datuma _zapadlosti"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:80
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:82
 msgid "Use smaller _font for time"
 msgstr "Uporabi manjšo _pisavo za čas"
 
 #. Translators: This constructs: Show [spinner] days
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:82
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:84
 msgctxt "to-do-bar-n-days"
 msgid "Show"
 msgstr "Pokaži"
 
 #. Translators: This constructs: Show [spinner] days
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:84
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:86
 msgctxt "to-do-bar-n-days"
 msgid "da_ys"
 msgstr "_dni"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:87
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:89
 msgid "Display Reminders window with _notifications"
 msgstr "Pokaži okno opomnikov v obvestilnem p_odročju"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:88
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:90
 msgid "Keep reminder notification _window always on top"
 msgstr "Pusti _okno obvestila opomnikov vedno na vrhu"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:89
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:91
 msgid "Enable de_sktop notifications"
 msgstr "Omogoči obvestila _namizja"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:90
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:92
 msgid "Enable _audio notifications"
 msgstr "Omogoči _zvočna obvestila"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:91
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:93
 msgid "Display reminders for completed _tasks"
 msgstr "Pokaži opomnike _opravljenih nalog"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:92
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:94
 msgid "Display reminders for _past events"
 msgstr "Pokaži opomnike _preteklih dogodkov"
 
 #. This is the first half of a user preference. "Set default reminder [time-period] before every new appointment"
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:94
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:96
 msgid "Set _default reminder"
 msgstr "Nastavi _privzet opomnik"
 
 #. This is the last half of a user preference. "Set default reminder [time-period] before every new appointment"
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:96
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:98
 msgid "before every new appointment"
 msgstr "pred vsakim sestankom"
 
 #. This is the first half of a user preference. "Show a reminder [time-period] before every anniversary/birthday"
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:98
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:100
 msgid "Show a _reminder"
 msgstr "Pokaži o_pomnik"
 
 #. This is the last half of a user preference. "Show a reminder [time-period] before every anniversary/birthday"
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:100
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:102
 msgid "before every anniversary/birthday"
 msgstr "pred vsako obletnico ali rojstnim dnem"
 
 #. This is the first half of a user preference. "Show a reminder [time-period] before every event in chosen calendars"
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:102
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:104
 msgid "Show a r_eminder"
 msgstr "Pokaži o_pomnik"
 
 #. This is the last half of a user preference. "Show a reminder [time-period] before every event in chosen calendars"
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:104
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:106
 msgid "before every event in chosen calendars"
 msgstr "pred vsakim dogodkom v izbranih koledarjih"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:105
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:107
 msgid "Select the sources for reminder notification:"
 msgstr "Izberite vire za obvestila opomnikov:"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:108
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:110
 msgid "Default Free/Busy Server"
 msgstr "Privzet strežnik zasedenosti"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:111
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:113
 #, no-c-format
 msgid "%u and %d will be replaced by user and domain from the email address."
 msgstr "Vpisa %u in %d bosta zamenjana s podatki uporabnika in domene iz elektronskega naslova."
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:112
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:114
 msgid ""
 "Specify login user name as part of the URL in case the server requires authentication, like: "
 "https://USER@example.com/"
@@ -24356,7 +24380,7 @@ msgstr ""
 "Navedite uporabniško ime za prijavo kot del naslova URL, če strežnik zahteva overitev, na "
 "primer: https: //UPORABNIŠKOIME@splet.si/"
 
-#: ../src/modules/calendar/e-calendar-preferences.ui.h:113
+#: ../src/modules/calendar/e-calendar-preferences.ui.h:115
 msgid "Publishing Information"
 msgstr "Objavi podrobnosti"
 
@@ -24370,7 +24394,7 @@ msgid "_Appointment"
 msgstr "_Sestanek"
 
 #: ../src/modules/calendar/e-cal-shell-backend.c:300
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1645
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1649
 msgid "Create a new appointment"
 msgstr "Ustvari nov sestanek"
 
@@ -24398,7 +24422,7 @@ msgid "Cale_ndar"
 msgstr "_Koledar"
 
 #: ../src/modules/calendar/e-cal-shell-backend.c:323
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1449
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1453
 msgid "Create a new calendar"
 msgstr "Ustvari nov koledar"
 
@@ -24406,7 +24430,7 @@ msgstr "Ustvari nov koledar"
 msgid "Print"
 msgstr "Natisni"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:341
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:345
 msgid ""
 "This operation will permanently erase all events older than the selected amount of time. If "
 "you continue, you will not be able to recover these events."
@@ -24416,21 +24440,21 @@ msgstr ""
 
 #. Translators: This is the first part of the sentence:
 #. * "Purge events older than <<spin-button>> days"
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:358
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:362
 msgid "Purge events older than"
 msgstr "Počisti dogodke starejše kot"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1014
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1018
 msgid "Making an occurrence movable"
 msgstr "Pojavitev naredi premakljivo"
 
 #. Translators: Default filename part saving an event to a file when
 #. * no summary is filed, the '.ics' extension is concatenated to it.
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1256
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1260
 msgid "event"
 msgstr "dogodek"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1258
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1262
 #: ../src/modules/calendar/e-cal-shell-view-memopad.c:201
 #: ../src/modules/calendar/e-cal-shell-view-taskpad.c:279
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:527
@@ -24438,159 +24462,159 @@ msgstr "dogodek"
 msgid "Save as iCalendar"
 msgstr "Shrani kot iCalendar"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1391
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1395
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:585
 #: ../src/modules/calendar/e-task-shell-view-actions.c:749
 msgid "_Copy…"
 msgstr "_Kopiraj …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1398
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1402
 msgid "D_elete Calendar…"
 msgstr "_Izbriši koledar …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1400
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1404
 msgid "Delete the selected calendar"
 msgstr "Izbriše izbrani koledar"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1405
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1409
 msgid "Previous"
 msgstr "Predhodni"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1407
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1411
 msgid "Go Back"
 msgstr "Pojdi nazaj"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1412
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1416
 msgid "Next"
 msgstr "Naprej"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1414
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1418
 msgid "Go Forward"
 msgstr "Pojdi naprej"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1421
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1425
 msgid "Select today"
 msgstr "Izbere danes"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1426
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1430
 msgid "Select _Date"
 msgstr "Izberi _datum"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1428
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1432
 msgid "Select a specific date"
 msgstr "Izberi določen datum"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1433
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1437
 msgid "_Manage Calendar groups…"
 msgstr "_Upravljanje skupin koledarjev …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1435
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1442
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1439
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1446
 msgid "Manage Calendar groups order and visibility"
 msgstr "Upravljanje razvrstitve in vidnost skupin seznamov koledarjev"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1447
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1451
 msgid "_New Calendar"
 msgstr "_Nov koledar"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1461
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1465
 #: ../src/modules/calendar/e-task-shell-view-actions.c:861
 msgid "Purg_e"
 msgstr "Poč_isti"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1463
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1467
 msgid "Purge old appointments and meetings"
 msgstr "Počisti stare sestanke in srečanja"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1470
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1474
 msgid "Refresh the selected calendar"
 msgstr "Osveži izbrani koledar"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1475
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1479
 msgid "Re_fresh list of account calendars"
 msgstr "_Osveži seznam koledarjev računa"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1484
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1488
 msgid "Rename the selected calendar"
 msgstr "Preimenuj izbrani koledar"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1489
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1493
 msgid "Find _Next"
 msgstr "Najdi _naslednje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1491
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1495
 msgid "Find next occurrence of the current search string"
 msgstr "Najde naslednjo pojavitev trenutnega iskalnega niza"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1496
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1500
 msgid "Find _Previous"
 msgstr "Najdi _predhodno"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1498
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1502
 msgid "Find previous occurrence of the current search string"
 msgstr "Najde predhodno pojavitev trenutnega iskalnega niza"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1503
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1507
 msgid "Stop _Running Search"
 msgstr "Zaustavi _trenutno iskanje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1505
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1509
 msgid "Stop currently running search"
 msgstr "Ustavi trenutno izvajajoče se iskanje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1510
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1514
 msgid "Sho_w All Calendars"
 msgstr "Po_kaži vse koledarje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1517
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1521
 msgid "Show _Only This Calendar"
 msgstr "Pokaži _le ta koledar"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1524
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1528
 msgid "Cop_y to Calendar…"
 msgstr "Kopiraj v _koledar …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1531
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1535
 msgid "_Delegate Meeting…"
 msgstr "_Poblaščeno zastopanje srečanja …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1545
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1549
 msgid "Delete This _Occurrence…"
 msgstr "Izbriši _pojavitev …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1547
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1551
 msgid "Delete this occurrence"
 msgstr "Izbriše pojavitev"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1554
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1558
 msgid "Delete this and any future occurrences"
 msgstr "Izbriše to in vse prihodnje pojavitve"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1559
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1563
 msgid "Delete All Occ_urrences…"
 msgstr "Izbriši _vse pojavitve …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1561
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1565
 msgid "Delete all occurrences"
 msgstr "Zbriše vse pojavitve"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1566
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1570
 msgid "Edit as Ne_w…"
 msgstr "Uredi kot _novo …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1568
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1572
 msgid "Edit the selected event as new"
 msgstr "Uredi izbrani dogodek kot nov"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1573
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1577
 msgid "New All Day _Event…"
 msgstr "Nov _celodnevni dogodek …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1575
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1579
 msgid "Create a new all day event"
 msgstr "Ustvari nov celodnevni sestanek"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1580
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1584
 #: ../src/modules/calendar/e-cal-shell-view-memopad.c:238
 #: ../src/modules/calendar/e-cal-shell-view-taskpad.c:322
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:578
@@ -24598,177 +24622,177 @@ msgstr "Ustvari nov celodnevni sestanek"
 msgid "_Forward as iCalendar…"
 msgstr "_Posreduj kot iCalendar …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1589
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1593
 msgid "Create a new meeting"
 msgstr "Ustvari novo srečanje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1594
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1598
 msgid "_Accept"
 msgstr "_Sprejmi"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1596
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1600
 msgid "Accept meeting request"
 msgstr "Sprejmi zahtevo za srečanje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1601
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1605
 msgid "A_ccept this instance"
 msgstr "_Sprejmi ponovitev"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1603
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1607
 msgid "Accept meeting request for selected instance only"
 msgstr "Sprejmi zahtevo za srečanje za izbrano ponovitev"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1608
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1612
 #: ../src/modules/itip-formatter/itip-view.c:1473
 msgid "_Decline"
 msgstr "_Odkloni"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1610
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1614
 msgid "Decline meeting request"
 msgstr "Zavrni zahtevek za srečanje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1615
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1619
 msgid "D_ecline this instance"
 msgstr "_Zavrni izbrano ponovitev"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1617
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1621
 msgid "Decline meeting request for selected instance only"
 msgstr "Zavrni zahtevo za srečanje za izbrano ponovitev"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1622
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1626
 msgid "_Tentatively accept"
 msgstr "_Začasno sprejmi"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1624
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1628
 msgid "Tentatively accept meeting request"
 msgstr "Začasno sprejmi zahtevo za srečanje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1629
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1633
 msgid "Te_ntatively accept this instance"
 msgstr "_Začasno sprejmi to ponovitev"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1631
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1635
 msgid "Tentatively accept meeting request for selected instance only"
 msgstr "Začasno sprejmi zahtevo za srečanje za izbrano ponovitev"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1636
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1640
 msgid "Mo_ve to Calendar…"
 msgstr "Premakni _v koledar …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1650
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1654
 msgid "Make this Occurrence _Movable"
 msgstr "Naredi pojavitev _premakljivo"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1659
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1663
 msgid "Edit the selected event"
 msgstr "Uredi izbrani dogodek"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1678
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1682
 msgid "_Schedule Meeting…"
 msgstr "_Načrtuj srečanje …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1680
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1684
 msgid "Converts an appointment to a meeting"
 msgstr "Pretvori sestanek v srečanje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1685
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1689
 msgid "Conv_ert to Appointment…"
 msgstr "_Pretvori v sestanek …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1687
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1691
 msgid "Converts a meeting to an appointment"
 msgstr "Pretvori srečanje v sestanek"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1692
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1696
 msgid "Quit"
 msgstr "Končaj"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1699
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1703
 msgid "Event _Preview"
 msgstr "_Predogled dogodkov"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1701
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1705
 msgid "Show event preview pane"
 msgstr "Pokaži pladenj predogleda dogodkov"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1706
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1710
 msgid "Show T_asks and Memos pane"
 msgstr "Pokaži pladenj predogleda nalog"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1708
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1712
 msgid "Show Tasks and Memos pane"
 msgstr "Pokaže pladenj in predogled nalog"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1715
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1719
 msgid "Send _RSVP"
 msgstr "Pošlji _povratnico"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1716
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1720
 msgid "Navigation buttons"
 msgstr "Gumbi za krmarjenje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1723
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1727
 msgid "Day"
 msgstr "Dan"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1725
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1729
 msgid "Show one day"
 msgstr "Pokaži en dan"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1730
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1734
 msgid "List"
 msgstr "Seznam"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1732
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1736
 msgid "Show as list"
 msgstr "Pokaži kot seznam"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1737
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1741
 msgid "Month"
 msgstr "Mesec"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1739
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1743
 msgid "Show one month"
 msgstr "Pokaži en mesec"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1744
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1748
 msgid "Week"
 msgstr "Teden"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1746
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1750
 msgid "Show one week"
 msgstr "Pokaži en teden"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1753
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1757
 msgid "Show one work week"
 msgstr "Pokaži en delovni teden"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1760
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1764
 msgid "Show as year"
 msgstr "Pokaži kot leto"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1770
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1774
 msgid "Show event preview below the calendar"
 msgstr "Pokaži predogled dogodkov pod koledarjem"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1777
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1781
 msgid "Show event preview alongside the calendar"
 msgstr "Pokaži predogled dogodkov ob koledarju"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1799
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1803
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:728
 #: ../src/modules/calendar/e-task-shell-view-actions.c:921
 msgid "Description contains"
 msgstr "Opis vsebuje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1806
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1810
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:735
 #: ../src/modules/calendar/e-task-shell-view-actions.c:928
 msgid "Summary contains"
 msgstr "Povzetek vsebuje"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1816
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1837
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1820
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1841
 #: ../src/modules/calendar/e-cal-shell-view-memopad.c:269
 #: ../src/modules/calendar/e-cal-shell-view-taskpad.c:367
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:745
@@ -24778,23 +24802,23 @@ msgstr "Povzetek vsebuje"
 msgid "Print…"
 msgstr "Natisni …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1818
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1822
 msgid "Print this calendar"
 msgstr "Natisni ta koledar"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1823
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1827
 msgid "Print _Details…"
 msgstr "Natisni podro_bnosti …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1825
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1829
 msgid "Print calendar with full event details"
 msgstr "Natisni koledar z vsemi podrobnostmi dogodkov"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1832
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1836
 msgid "Preview the calendar to be printed"
 msgstr "Predogled koledarja pred tiskanjem"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1847
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1851
 #: ../src/modules/calendar/e-cal-shell-view-memopad.c:279
 #: ../src/modules/calendar/e-cal-shell-view-taskpad.c:377
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:769
@@ -24802,46 +24826,46 @@ msgstr "Predogled koledarja pred tiskanjem"
 msgid "_Save as iCalendar…"
 msgstr "_Shrani kot iCalendar …"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1898
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1902
 msgid "Active Appointments"
 msgstr "Dejavni sestanki"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1912
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1916
 msgid "Next 7 Days’ Appointments"
 msgstr "Sestanki naslednjih 7 dni"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1919
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1923
 msgid "Occurs Less Than 5 Times"
 msgstr "Ponovi se manj kot petkrat"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1926
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1930
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:827
 #: ../src/modules/calendar/e-task-shell-view-actions.c:1076
 msgid "Without Category"
 msgstr "Brez kategorije"
 
-#: ../src/modules/calendar/e-cal-shell-view-actions.c:1928
+#: ../src/modules/calendar/e-cal-shell-view-actions.c:1932
 msgid "Show events with no category set"
 msgstr "Pokaži dogodke brez kategorije"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:704
+#: ../src/modules/calendar/e-cal-shell-view.c:703
 msgid "Calendar Context Menu"
 msgstr "Kontekstni meni koledarja"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:705
+#: ../src/modules/calendar/e-cal-shell-view.c:704
 msgid "Event Context Menu"
 msgstr "Kontekstni meni dogodka"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:706 ../src/modules/calendar/e-memo-shell-view.c:346
+#: ../src/modules/calendar/e-cal-shell-view.c:705 ../src/modules/calendar/e-memo-shell-view.c:346
 msgid "Memo Context Menu"
 msgstr "Kontekstni meni opomnika"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:707 ../src/modules/calendar/e-task-shell-view.c:542
+#: ../src/modules/calendar/e-cal-shell-view.c:706 ../src/modules/calendar/e-task-shell-view.c:542
 msgid "Task Context Menu"
 msgstr "Kontekstni meni opravila"
 
 #. Translators: It refers to a context menu shown when there is no event below the cursor nor selected; the opposite is the "Event Context Menu" text
-#: ../src/modules/calendar/e-cal-shell-view.c:709
+#: ../src/modules/calendar/e-cal-shell-view.c:708
 msgid "No Event Context Menu"
 msgstr "Kontekstni meni za nič dogodkov"
 
@@ -25854,7 +25878,7 @@ msgstr "_Pošlji podatke"
 msgid "_Update Attendee Status"
 msgstr "_Posodobi stanje udeleženca"
 
-#: ../src/modules/itip-formatter/itip-view.c:1494 ../src/smime/gui/certificate-manager.c:1590
+#: ../src/modules/itip-formatter/itip-view.c:1494 ../src/smime/gui/certificate-manager.c:1591
 msgid "_Update"
 msgstr "_Posodobi"
 
@@ -30325,19 +30349,19 @@ msgstr "Prstni odtis"
 msgid "Trust"
 msgstr "Zaupanje"
 
-#: ../src/smime/gui/certificate-manager.c:1580
+#: ../src/smime/gui/certificate-manager.c:1581
 msgid "_Edit Trust"
 msgstr "_Uredi zaupanje"
 
-#: ../src/smime/gui/certificate-manager.c:2010
+#: ../src/smime/gui/certificate-manager.c:2011
 msgid "All PKCS12 files"
 msgstr "Vse datoteke PKCS12"
 
-#: ../src/smime/gui/certificate-manager.c:2027
+#: ../src/smime/gui/certificate-manager.c:2028
 msgid "All email certificate files"
 msgstr "Datoteke potrdil za overjanje elektronske pošte"
 
-#: ../src/smime/gui/certificate-manager.c:2044
+#: ../src/smime/gui/certificate-manager.c:2045
 msgid "All CA certificate files"
 msgstr "Vsa CA potrdila"
 
