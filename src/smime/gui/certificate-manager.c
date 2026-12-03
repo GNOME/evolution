@@ -1563,9 +1563,10 @@ cm_add_mail_certificate_page (ECertManagerConfig *ecmc,
 		"hexpand", FALSE,
 		"vexpand", TRUE,
 		"halign", GTK_ALIGN_START,
-		"valign", GTK_ALIGN_START,
+		"valign", GTK_ALIGN_FILL,
 		"margin", 2,
 		"spacing", 6,
+		"layout-style", GTK_BUTTONBOX_START,
 		NULL);
 	gtk_grid_attach (grid, button_box, 1, 1, 1, 1);
 
