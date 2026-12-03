@@ -82,6 +82,7 @@ endforeach(_schema)
 
 add_custom_command(OUTPUT gschemas.compiled
 	COMMAND ${GLIB_COMPILE_SCHEMAS} .
+	DEPENDS ${BUILT_SCHEMAS}
 )
 
 add_custom_target(data-files ALL

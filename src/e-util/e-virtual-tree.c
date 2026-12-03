@@ -1522,6 +1522,8 @@ struct _EVirtualTree {
 	gpointer row_tooltip_markup_user_data;
 	GDestroyNotify row_tooltip_markup_destroy;
 
+	gboolean show_ellipsized_cell_tooltip;
+
 	gchar *empty_message;
 
 	gboolean pending_rebuild;
@@ -4340,13 +4342,25 @@ on_query_tooltip (GtkWidget *widget,
 		g_clear_object (&row_object);
 
 		if (markup) {
+			GdkRectangle tip_rect;
+			gint wx, wy;
+
+			tip_rect = cell_rect;
+			gtk_tree_view_convert_bin_window_to_widget_coords (self->tree_view, tip_rect.x, tip_rect.y, &wx, &wy);
+			tip_rect.x = wx;
+			tip_rect.y = wy;
 			gtk_tooltip_set_markup (tooltip, markup);
-			gtk_tooltip_set_tip_area (tooltip, &cell_rect);
+			gtk_tooltip_set_tip_area (tooltip, &tip_rect);
 			g_free (markup);
 			gtk_tree_path_free (path);
 
 			return TRUE;
 		}
+	}
+
+	if (!self->show_ellipsized_cell_tooltip) {
+		gtk_tree_path_free (path);
+		return FALSE;
 	}
 
 	cell_area = E_CELL_AREA_LINES (gtk_cell_layout_get_area (GTK_CELL_LAYOUT (col_info->tree_column)));
@@ -4474,6 +4488,7 @@ e_virtual_tree_constructed (GObject *object)
 	GtkCssProvider *css_provider;
 	GtkTreeSelection *selection;
 	GtkAdjustment *tv_vadj;
+	GSettings *settings;
 
 	G_OBJECT_CLASS (e_virtual_tree_parent_class)->constructed (object);
 
@@ -4561,6 +4576,9 @@ e_virtual_tree_constructed (GObject *object)
 		g_signal_connect (tv_vadj, "value-changed", G_CALLBACK (on_tv_vadjustment_changed), self);
 
 	/* Tooltip for ellipsized text */
+	settings = e_util_ref_settings ("org.gnome.evolution.shell");
+	self->show_ellipsized_cell_tooltip = g_settings_get_boolean (settings, "show-ellipsized-cell-tooltip");
+	g_clear_object (&settings);
 	gtk_widget_set_has_tooltip (GTK_WIDGET (self->tree_view), TRUE);
 	g_signal_connect (self->tree_view, "query-tooltip",
 		G_CALLBACK (on_query_tooltip), self);

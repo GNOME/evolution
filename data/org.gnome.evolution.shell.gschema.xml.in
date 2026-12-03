@@ -187,6 +187,11 @@
       <_summary>Additional argument to use with markdown-to-html-command when want to get source position in the output HTML</_summary>
       <_description>The markdown editor can ask to get also source position as additional `data-sourcepos` attributes, then this argument is added to the markdown-to-html-command command line to include them. It can be empty when not supported by that command.</_description>
     </key>
+    <key name="show-ellipsized-cell-tooltip" type="b">
+      <default>true</default>
+      <_summary>Show tooltip when a cell text is ellipsized</_summary>
+      <_description>Whether to show a tooltip with the full cell text when the text does not fit into the cell and is ellipsized. Column header tooltips are shown regardless of this option. Any change of this option requires restart of Evolution.</_description>
+    </key>
     <child name="window" schema="org.gnome.evolution.window"/>
   </schema>
 </schemalist>
