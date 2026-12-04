@@ -1589,7 +1589,7 @@ e_setup_theme_icons (void)
 }
 
 static void
-categories_icon_theme_hack (void)
+categories_icon_theme_hack (gpointer unused)
 {
 	GList *categories, *link;
 	GtkIconTheme *icon_theme;
@@ -1597,9 +1597,19 @@ categories_icon_theme_hack (void)
 	const gchar *category_name;
 	gchar *filename;
 	gchar *dirname;
+	gchar **search_path;
+	gint n_search_path, ii;
 
 	icon_theme = gtk_icon_theme_get_default ();
 	dirnames = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+
+	search_path = NULL;
+	n_search_path = 0;
+	gtk_icon_theme_get_search_path (icon_theme, &search_path, &n_search_path);
+	for (ii = 0; ii < n_search_path; ii++) {
+		g_hash_table_add (dirnames, g_strdup (search_path[ii]));
+	}
+	g_strfreev (search_path);
 
 	/* Get the icon file for some default category.  Doesn't matter
 	 * which, so long as it has an icon.  We're just interested in
@@ -1619,7 +1629,7 @@ categories_icon_theme_hack (void)
 				 * GtkIconTheme's legacy feature of using image files found
 				 * directly in the search path. */
 				gtk_icon_theme_append_search_path (icon_theme, dirname);
-				g_hash_table_insert (dirnames, dirname, NULL);
+				g_hash_table_add (dirnames, dirname);
 			} else {
 				g_free (dirname);
 			}
@@ -1906,7 +1916,8 @@ shell_activate (GApplication *application)
 		 * as both shell backends and certain plugins hook into this. */
 		e_shell_migrate_attempt (shell);
 
-		categories_icon_theme_hack ();
+		categories_icon_theme_hack (NULL);
+		e_categories_add_change_hook (categories_icon_theme_hack, NULL);
 		e_setup_theme_icons ();
 
 		e_shell_event (shell, "ready-to-start", NULL);

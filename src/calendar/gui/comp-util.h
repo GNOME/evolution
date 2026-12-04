@@ -28,10 +28,6 @@ gboolean	cal_comp_util_compare_event_timezones
 						 ECalClient *client,
 						 ICalTimezone *zone);
 
-/* Returns the number of icons owned by the ECalComponent */
-gint     	cal_comp_util_get_n_icons	(ECalComponent *comp,
-						 GSList **pixbufs);
-
 gboolean	cal_comp_is_on_server_sync	(ECalComponent *comp,
 						 ECalClient *client,
 						 GCancellable *cancellable,

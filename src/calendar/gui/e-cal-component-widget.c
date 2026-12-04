@@ -212,38 +212,25 @@ cal_component_widget_add_icon_widget (ECalComponentWidget *self,
 
 static void
 cal_component_widget_add_icon (ECalComponentWidget *self,
-			       const gchar *icon_name)
+			       GIcon *icon)
 {
-	GtkWidget *icon;
+	GtkWidget *icon_widget;
 
-	icon = gtk_image_new_from_icon_name (icon_name, GTK_ICON_SIZE_MENU);
-	g_object_set (icon, "pixel-size", self->icon_size, NULL);
+	icon_widget = gtk_image_new_from_gicon (icon, GTK_ICON_SIZE_MENU);
+	g_object_set (icon_widget, "pixel-size", self->icon_size, NULL);
 
-	cal_component_widget_add_icon_widget (self, icon);
+	cal_component_widget_add_icon_widget (self, icon_widget);
 }
 
 static void
-cal_component_widget_add_pixbuf_icon (ECalComponentWidget *self,
-				      GdkPixbuf *pixbuf)
+cal_component_widget_add_icon_name (ECalComponentWidget *self,
+				    const gchar *icon_name)
 {
-	GtkWidget *icon;
+	GIcon *icon;
 
-	if (gdk_pixbuf_get_width (pixbuf) != self->icon_size ||
-	    gdk_pixbuf_get_height (pixbuf) != self->icon_size) {
-		GdkPixbuf *scaled;
-
-		scaled = gdk_pixbuf_scale_simple (pixbuf, self->icon_size, self->icon_size, GDK_INTERP_BILINEAR);
-		if (scaled) {
-			icon = gtk_image_new_from_pixbuf (scaled);
-			g_object_unref (scaled);
-		} else {
-			icon = gtk_image_new_from_pixbuf (pixbuf);
-		}
-	} else {
-		icon = gtk_image_new_from_pixbuf (pixbuf);
-	}
-
-	cal_component_widget_add_icon_widget (self, icon);
+	icon = g_themed_icon_new (icon_name);
+	cal_component_widget_add_icon (self, icon);
+	g_object_unref (icon);
 }
 
 static const gchar *
@@ -365,30 +352,31 @@ cal_component_widget_update_icons (ECalComponentWidget *self)
 	}
 
 	if (e_cal_util_component_has_alarms (icomp))
-		cal_component_widget_add_icon (self, "stock_bell");
+		cal_component_widget_add_icon_name (self, "stock_bell");
 
 	if (e_cal_util_component_has_recurrences (icomp))
-		cal_component_widget_add_icon (self, "view-refresh");
+		cal_component_widget_add_icon_name (self, "view-refresh");
 	else if (e_cal_component_is_instance (self->component))
-		cal_component_widget_add_icon (self, "view-pin");
+		cal_component_widget_add_icon_name (self, "view-pin");
 
 	if (e_cal_component_has_attachments (self->component))
-		cal_component_widget_add_icon (self, "mail-attachment");
+		cal_component_widget_add_icon_name (self, "mail-attachment");
 
 	zone = e_cal_client_get_default_timezone (self->client);
 	if (zone && !cal_comp_util_compare_event_timezones (self->component, self->client, zone))
-		cal_component_widget_add_icon (self, "stock_timezone");
+		cal_component_widget_add_icon_name (self, "stock_timezone");
 
 	if (e_cal_component_has_attendees (self->component))
-		cal_component_widget_add_icon (self, "stock_people");
+		cal_component_widget_add_icon_name (self, "stock_people");
 
 	categories = e_cal_component_get_categories_list (self->component);
 	for (elem = categories; elem; elem = elem->next) {
-		GdkPixbuf *pixbuf = NULL;
+		GIcon *icon;
 
-		if (e_categories_config_get_icon_for (elem->data, &pixbuf) && pixbuf) {
-			cal_component_widget_add_pixbuf_icon (self, pixbuf);
-			g_object_unref (pixbuf);
+		icon = e_categories_config_dup_icon (elem->data);
+		if (icon != NULL) {
+			cal_component_widget_add_icon (self, icon);
+			g_object_unref (icon);
 		}
 	}
 	g_slist_free_full (categories, g_free);

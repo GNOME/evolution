@@ -12,84 +12,94 @@
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 
+#include <libedataserver/libedataserver.h>
+
 #include "e-categories-dialog.h"
-#include "e-icon-factory.h"
-#include "e-misc-utils.h"
-
-static GHashTable *pixbufs_cache = NULL;
-
-static void
-categories_changed_cb (gpointer object,
-                       gpointer user_data)
-{
-	if (pixbufs_cache)
-		g_hash_table_remove_all (pixbufs_cache);
-}
-
-static void
-free_pixbuf_cb (gpointer ptr)
-{
-	GdkPixbuf *pixbuf = ptr;
-
-	if (pixbuf)
-		g_object_unref (pixbuf);
-}
 
 /**
- * e_categories_config_get_icon_for:
+ * e_categories_config_dup_icon:
  * @category: Category for which to get the icon.
- * @pixbuf: A pointer to where the pixbuf will be returned.
  *
- * Returns the icon configured for the given category.
+ * Returns the icon configured for the given category as a #GIcon. Categories
+ * with an icon theme name return a #GThemedIcon, categories with a custom
+ * icon file return a #GFileIcon.
  *
- * Returns: the icon configured for the given category
- */
-gboolean
-e_categories_config_get_icon_for (const gchar *category,
-                                  GdkPixbuf **pixbuf)
+ * Free the returned pointer with g_object_unref().
+ *
+ * Returns: (nullable) (transfer full): an icon, or %NULL when the category
+ *    has no icon.
+ *
+ * Since: 3.64
+ **/
+GIcon *
+e_categories_config_dup_icon (const gchar *category)
 {
+	GIcon *icon = NULL;
+	GFile *file;
+	gchar *icon_name;
 	gchar *icon_file;
 
-	g_return_val_if_fail (pixbuf != NULL, FALSE);
-	g_return_val_if_fail (category != NULL, FALSE);
+	g_return_val_if_fail (category != NULL, NULL);
 
-	if (!pixbufs_cache) {
-		pixbufs_cache = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, free_pixbuf_cb);
-		e_categories_add_change_hook (
-			(GHookFunc) categories_changed_cb, NULL);
-	} else {
-		gpointer key = NULL, value = NULL;
-
-		if (g_hash_table_lookup_extended (pixbufs_cache, category, &key, &value)) {
-			*pixbuf = value;
-			if (*pixbuf)
-				g_object_ref (*pixbuf);
-			return *pixbuf != NULL;
-		}
+	icon_name = e_categories_dup_icon_name_for (category);
+	if (icon_name != NULL) {
+		icon = g_themed_icon_new (icon_name);
+		g_free (icon_name);
+		return icon;
 	}
 
 	icon_file = e_categories_dup_icon_file_for (category);
-	if (!icon_file) {
-		*pixbuf = NULL;
-	} else {
-		GdkPixbuf *icon;
+	if (icon_file != NULL) {
+		file = g_file_new_for_path (icon_file);
+		icon = g_file_icon_new (file);
 
-		/* load the icon in our list */
-		icon = gdk_pixbuf_new_from_file (icon_file, NULL);
-
-		if (icon) {
-			/* ensure icon size */
-			*pixbuf = e_icon_factory_pixbuf_scale (icon, 16, 16);
-			g_object_unref (icon);
-		} else {
-			*pixbuf = NULL;
-		}
+		g_object_unref (file);
+		g_free (icon_file);
 	}
+
+	return icon;
+}
+
+/**
+ * e_categories_config_dup_icon_name:
+ * @category: Category for which to get the icon name.
+ *
+ * Returns the icon theme name to use for the given category. Categories
+ * with a custom icon file return the file name without the directory and
+ * the extension, which is what the icon theme can resolve the file by.
+ *
+ * Free the returned pointer with g_free().
+ *
+ * Returns: (nullable): icon name, or %NULL when the category has no icon.
+ *
+ * Since: 3.64
+ **/
+gchar *
+e_categories_config_dup_icon_name (const gchar *category)
+{
+	gchar *icon_name;
+	gchar *icon_file;
+	gchar *basename;
+	gchar *cp;
+
+	g_return_val_if_fail (category != NULL, NULL);
+
+	icon_name = e_categories_dup_icon_name_for (category);
+	if (icon_name != NULL)
+		return icon_name;
+
+	icon_file = e_categories_dup_icon_file_for (category);
+	if (icon_file == NULL)
+		return NULL;
+
+	basename = g_path_get_basename (icon_file);
 	g_free (icon_file);
 
-	g_hash_table_insert (pixbufs_cache, g_strdup (category), *pixbuf == NULL ? NULL : g_object_ref (*pixbuf));
+	cp = strrchr (basename, '.');
+	if (cp != NULL)
+		*cp = '\0';
 
-	return *pixbuf != NULL;
+	return basename;
 }
 
 /**

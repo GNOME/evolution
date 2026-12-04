@@ -1541,7 +1541,7 @@ e_book_shell_view_update_search_filter (EBookShellView *book_shell_view)
 	list = e_util_dup_searchable_categories ();
 	for (iter = list, ii = 0; iter != NULL; iter = iter->next, ii++) {
 		const gchar *category_name = iter->data;
-		gchar *filename;
+		gchar *icon_name;
 		gchar action_name[128];
 
 		g_warn_if_fail (g_snprintf (action_name, sizeof (action_name), "contact-filter-category-%d", ii) < sizeof (action_name));
@@ -1552,24 +1552,11 @@ e_book_shell_view_update_search_filter (EBookShellView *book_shell_view)
 		e_ui_action_set_usable_for_kinds (action, 0);
 		e_ui_action_set_radio_group (action, radio_group);
 
-		/* Convert the category icon file to a themed icon name. */
-		filename = e_categories_dup_icon_file_for (category_name);
-		if (filename != NULL && *filename != '\0') {
-			gchar *basename;
-			gchar *cp;
-
-			basename = g_path_get_basename (filename);
-
-			/* Lose the file extension. */
-			if ((cp = strrchr (basename, '.')) != NULL)
-				*cp = '\0';
-
-			e_ui_action_set_icon_name (action, basename);
-
-			g_free (basename);
+		icon_name = e_categories_config_dup_icon_name (category_name);
+		if (icon_name != NULL) {
+			e_ui_action_set_icon_name (action, icon_name);
+			g_free (icon_name);
 		}
-
-		g_free (filename);
 
 		e_ui_action_group_add (action_group, action);
 

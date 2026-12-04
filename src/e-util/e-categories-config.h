@@ -15,7 +15,8 @@
 
 G_BEGIN_DECLS
 
-gboolean e_categories_config_get_icon_for (const gchar *category, GdkPixbuf **pixbuf);
+GIcon *  e_categories_config_dup_icon (const gchar *category);
+gchar *  e_categories_config_dup_icon_name (const gchar *category);
 void     e_categories_config_open_dialog_for_entry (GtkEntry *entry);
 
 G_END_DECLS

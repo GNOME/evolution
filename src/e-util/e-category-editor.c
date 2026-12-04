@@ -357,7 +357,9 @@ e_category_editor_edit_category (ECategoryEditor *editor,
 		gchar *category_icon;
 
 		category_icon = gtk_file_chooser_get_filename (file_chooser);
-		e_categories_set_icon_file_for (category, category_icon);
+		if (category_icon != NULL) {
+			e_categories_set_icon_file_for (category, category_icon);
+		}
 
 		gtk_dialog_set_response_sensitive (
 			GTK_DIALOG (editor), GTK_RESPONSE_OK, TRUE);

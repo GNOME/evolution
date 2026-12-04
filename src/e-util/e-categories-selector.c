@@ -54,7 +54,7 @@ categories_selector_build_model (ECategoriesSelector *selector)
 	GList *list, *link;
 
 	store = gtk_list_store_new (
-		N_COLUMNS, G_TYPE_BOOLEAN, GDK_TYPE_PIXBUF, G_TYPE_STRING, G_TYPE_BOOLEAN);
+		N_COLUMNS, G_TYPE_BOOLEAN, G_TYPE_ICON, G_TYPE_STRING, G_TYPE_BOOLEAN);
 
 	gtk_tree_sortable_set_sort_column_id (
 		GTK_TREE_SORTABLE (store),
@@ -63,7 +63,7 @@ categories_selector_build_model (ECategoriesSelector *selector)
 	list = e_categories_dup_list ();
 	for (link = list; link != NULL; link = g_list_next (link)) {
 		const gchar *category_name = link->data;
-		GdkPixbuf *pixbuf = NULL;
+		GIcon *icon;
 		GtkTreeIter iter;
 		gboolean active;
 
@@ -75,21 +75,19 @@ categories_selector_build_model (ECategoriesSelector *selector)
 				selector->priv->selected_categories,
 				category_name) != NULL);
 
-		if (!e_categories_config_get_icon_for (category_name, &pixbuf))
-			pixbuf = NULL;
+		icon = e_categories_config_dup_icon (category_name);
 
 		gtk_list_store_append (store, &iter);
 
 		gtk_list_store_set (
 			store, &iter,
 			COLUMN_ACTIVE, active,
-			COLUMN_ICON, pixbuf,
+			COLUMN_ICON, icon,
 			COLUMN_CATEGORY, category_name,
 			COLUMN_INCONSISTENT, selector->priv->use_inconsistent,
 			-1);
 
-		if (pixbuf != NULL)
-			g_object_unref (pixbuf);
+		g_clear_object (&icon);
 	}
 
 	gtk_tree_view_set_model (
@@ -339,7 +337,7 @@ e_categories_selector_init (ECategoriesSelector *selector)
 
 	renderer = gtk_cell_renderer_pixbuf_new ();
 	column = gtk_tree_view_column_new_with_attributes (
-		_("Icon"), renderer, "pixbuf", COLUMN_ICON, NULL);
+		_("Icon"), renderer, "gicon", COLUMN_ICON, NULL);
 	gtk_tree_view_append_column (GTK_TREE_VIEW (selector), column);
 
 	renderer = gtk_cell_renderer_text_new ();

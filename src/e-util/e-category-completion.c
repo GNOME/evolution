@@ -24,7 +24,7 @@ struct _ECategoryCompletionPrivate {
 };
 
 enum {
-	COLUMN_PIXBUF,
+	COLUMN_ICON,
 	COLUMN_CATEGORY,
 	COLUMN_NORMALIZED,
 	NUM_COLUMNS
@@ -44,14 +44,14 @@ category_completion_build_model (GtkEntryCompletion *completion)
 	GList *list;
 
 	store = gtk_list_store_new (
-		NUM_COLUMNS, GDK_TYPE_PIXBUF, G_TYPE_STRING, G_TYPE_STRING);
+		NUM_COLUMNS, G_TYPE_ICON, G_TYPE_STRING, G_TYPE_STRING);
 
 	list = e_categories_dup_list ();
 	while (list != NULL) {
 		const gchar *category = list->data;
 		gchar *normalized;
 		gchar *casefolded;
-		GdkPixbuf *pixbuf = NULL;
+		GIcon *icon;
 		GtkTreeIter iter;
 
 		/* Only add user-visible categories. */
@@ -61,8 +61,7 @@ category_completion_build_model (GtkEntryCompletion *completion)
 			continue;
 		}
 
-		if (!e_categories_config_get_icon_for (category, &pixbuf))
-			pixbuf = NULL;
+		icon = e_categories_config_dup_icon (category);
 
 		normalized = g_utf8_normalize (
 			category, -1, G_NORMALIZE_DEFAULT);
@@ -71,15 +70,14 @@ category_completion_build_model (GtkEntryCompletion *completion)
 		gtk_list_store_append (store, &iter);
 
 		gtk_list_store_set (
-			store, &iter, COLUMN_PIXBUF, pixbuf,
+			store, &iter, COLUMN_ICON, icon,
 			COLUMN_CATEGORY, category, COLUMN_NORMALIZED,
 			casefolded, -1);
 
 		g_free (normalized);
 		g_free (casefolded);
 
-		if (pixbuf != NULL)
-			g_object_unref (pixbuf);
+		g_clear_object (&icon);
 
 		g_free (list->data);
 		list = g_list_delete_link (list, list);
@@ -369,7 +367,7 @@ category_completion_constructed (GObject *object)
 		GTK_CELL_LAYOUT (completion), renderer, FALSE);
 	gtk_cell_layout_add_attribute (
 		GTK_CELL_LAYOUT (completion),
-		renderer, "pixbuf", COLUMN_PIXBUF);
+		renderer, "gicon", COLUMN_ICON);
 	gtk_cell_layout_reorder (
 		GTK_CELL_LAYOUT (completion), renderer, 0);
 

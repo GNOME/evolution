@@ -18,6 +18,8 @@
 #include "e-cal-ops.h"
 #include "itip-utils.h"
 
+#include "e-util/e-util.h"
+
 #include "shell/e-shell-window.h"
 #include "shell/e-shell-view.h"
 
@@ -576,51 +578,6 @@ cal_comp_update_time_by_active_window (ECalComponent *comp,
 			g_object_unref (itt);
 		}
 	}
-}
-
-/**
- * cal_comp_util_get_n_icons:
- * @comp: A calendar component object.
- * @pixbufs: List of pixbufs to use. Can be NULL.
- *
- * Get the number of icons owned by the component.
- * Each member of pixmaps should be freed with g_object_unref
- * and the list itself should be freed too.
- *
- * Returns: the number of icons owned by the component.
- **/
-gint
-cal_comp_util_get_n_icons (ECalComponent *comp,
-                           GSList **pixbufs)
-{
-	GSList *categories_list, *elem;
-	gint num_icons = 0;
-
-	g_return_val_if_fail (comp != NULL, 0);
-	g_return_val_if_fail (E_IS_CAL_COMPONENT (comp), 0);
-
-	categories_list = e_cal_component_get_categories_list (comp);
-	for (elem = categories_list; elem; elem = elem->next) {
-		const gchar *category;
-		GdkPixbuf *pixbuf = NULL;
-
-		category = elem->data;
-		if (e_categories_config_get_icon_for (category, &pixbuf)) {
-			if (!pixbuf)
-				continue;
-
-			num_icons++;
-
-			if (pixbufs) {
-				*pixbufs = g_slist_append (*pixbufs, pixbuf);
-			} else {
-				g_object_unref (pixbuf);
-			}
-		}
-	}
-	g_slist_free_full (categories_list, g_free);
-
-	return num_icons;
 }
 
 /**
@@ -3148,21 +3105,34 @@ cal_comp_util_write_to_html (GString *html_buffer,
 			g_string_append (string, ", ");
 
 		if ((flags & E_COMP_TO_HTML_FLAG_ALLOW_ICONS) != 0) {
-			gchar *icon_file;
+			gchar *icon_name;
 
-			icon_file = e_categories_dup_icon_file_for (category);
-			if (icon_file && g_file_test (icon_file, G_FILE_TEST_EXISTS)) {
-				gchar *uri;
+			icon_name = e_categories_dup_icon_name_for (category);
+			if (icon_name != NULL) {
+				e_util_markup_append_escaped (
+					string,
+					"<img src=\"gtk-stock://%s?size=%d\" width=\"16px\" height=\"16px\"> ",
+					icon_name, GTK_ICON_SIZE_MENU);
+				g_free (icon_name);
+			} else {
+				gchar *icon_file;
 
-				uri = g_filename_to_uri (icon_file, NULL, NULL);
+				icon_file = e_categories_dup_icon_file_for (category);
+				if (icon_file != NULL && g_file_test (icon_file, G_FILE_TEST_EXISTS)) {
+					gchar *uri;
 
-				g_string_append_printf (
-					string, "<img src=\"evo-%s\" width=\"16px\" height=\"16px\"> ",
-					uri);
-				g_free (uri);
+					uri = g_filename_to_uri (icon_file, NULL, NULL);
+					if (uri != NULL) {
+						e_util_markup_append_escaped (
+							string, "<img src=\"evo-%s\" width=\"16px\" height=\"16px\"> ",
+							uri);
+					}
+
+					g_free (uri);
+				}
+
+				g_free (icon_file);
 			}
-
-			g_free (icon_file);
 		}
 
 		markup = g_markup_escape_text (category, -1);
