@@ -324,9 +324,9 @@ month_view_banner_ensure_label (EMonthView *self,
 	self->banner_label[day_index] = gtk_label_new (NULL);
 	g_object_set (self->banner_label[day_index],
 		"visible", TRUE,
-		"halign", GTK_ALIGN_END,
+		"halign", GTK_ALIGN_CENTER,
 		"hexpand", TRUE,
-		"margin-end", 4,
+		"margin", 4,
 		NULL);
 }
 
@@ -394,6 +394,8 @@ e_month_view_update_banner (EMonthView *self)
 
 		gtk_widget_set_visible (self->banner_label[dd], TRUE);
 	}
+
+	gtk_widget_queue_draw (self->banner_grid);
 }
 
 static void
@@ -409,6 +411,39 @@ e_month_view_update_colors (EMonthView *self)
 
 	for (ii = 0; ii < 6; ii++)
 		e_month_view_week_row_update_colors (self->week_rows[ii], &theme_colors);
+}
+
+static gboolean
+e_month_view_banner_draw_cb (GtkWidget *widget,
+			     cairo_t *cr,
+			     gpointer user_data)
+{
+	EMonthView *self = user_data;
+	ECalendarViewThemeColors theme_colors;
+	gint width, height, num_columns, cc;
+
+	width = gtk_widget_get_allocated_width (widget);
+	height = gtk_widget_get_allocated_height (widget);
+	num_columns = self->week_rows[0] &&
+		e_month_view_week_row_get_compressed_pair_first (self->week_rows[0]) >= 0 ? 6 : 7;
+
+	e_calendar_view_get_theme_colors (E_CALENDAR_VIEW (self), &theme_colors);
+
+	gdk_cairo_set_source_rgba (cr, &theme_colors.dark);
+	cairo_set_line_width (cr, 0.5);
+
+	for (cc = 1; cc <= num_columns; cc++) {
+		gint xx = width * cc / num_columns;
+
+		cairo_move_to (cr, xx - 0.5, 0);
+		cairo_line_to (cr, xx - 0.5, height);
+	}
+
+	cairo_move_to (cr, 0, height - 0.5);
+	cairo_line_to (cr, width, height - 0.5);
+	cairo_stroke (cr);
+
+	return GDK_EVENT_PROPAGATE;
 }
 
 static gint
@@ -2560,6 +2595,10 @@ e_month_view_style_updated (GtkWidget *widget)
 
 	GTK_WIDGET_CLASS (e_month_view_parent_class)->style_updated (widget);
 
+	e_month_view_update_colors (self);
+
+	gtk_widget_queue_draw (self->banner_grid);
+
 	font_desc = pango_context_get_font_description (gtk_widget_get_pango_context (widget));
 
 	if (self->header_font_desc && pango_font_description_equal (self->header_font_desc, font_desc))
@@ -2665,6 +2704,7 @@ e_month_view_init (EMonthView *self)
 		"halign", GTK_ALIGN_FILL,
 		"hexpand", TRUE,
 		NULL);
+	g_signal_connect (self->banner_grid, "draw", G_CALLBACK (e_month_view_banner_draw_cb), self);
 	gtk_grid_attach (GTK_GRID (self), self->banner_grid, 0, 0, 1, 1);
 
 	self->weeks_grid = gtk_grid_new ();

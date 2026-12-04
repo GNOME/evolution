@@ -2352,6 +2352,8 @@ e_week_view_style_updated (GtkWidget *widget)
 
 	GTK_WIDGET_CLASS (e_week_view_parent_class)->style_updated (widget);
 
+	e_week_view_update_day_colors (self);
+
 	font_desc = pango_context_get_font_description (gtk_widget_get_pango_context (widget));
 
 	if (self->header_font_desc && pango_font_description_equal (self->header_font_desc, font_desc))

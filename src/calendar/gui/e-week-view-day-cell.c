@@ -1355,7 +1355,7 @@ day_cell_overflow_button_key_press_cb (GtkWidget *button,
 }
 
 static void
-week_view_day_cell_add_header_css (GtkStyleContext *context)
+week_view_day_cell_add_css (GtkStyleContext *context)
 {
 	GtkCssProvider *provider;
 
@@ -1375,8 +1375,6 @@ e_week_view_day_cell_init (EWeekViewDayCell *self)
 {
 	self->items = g_ptr_array_new_with_free_func (day_cell_item_free);
 	self->with_transparency = TRUE;
-
-	week_view_day_cell_add_header_css (gtk_widget_get_style_context (GTK_WIDGET (self)));
 
 	gtk_widget_set_has_window (GTK_WIDGET (self), TRUE);
 	gtk_widget_set_can_focus (GTK_WIDGET (self), TRUE);
@@ -1402,6 +1400,7 @@ e_week_view_day_cell_init (EWeekViewDayCell *self)
 		"margin", E_WEEK_VIEW_DAY_CELL_HEADER_MARGIN,
 		NULL);
 	gtk_style_context_add_class (gtk_widget_get_style_context (self->header), "e-week-view-day-cell-header");
+	week_view_day_cell_add_css (gtk_widget_get_style_context (self->header));
 	gtk_fixed_put (GTK_FIXED (self->inner_fixed), self->header, 0, 0);
 
 	self->overflow_button = gtk_button_new ();
@@ -1414,6 +1413,7 @@ e_week_view_day_cell_init (EWeekViewDayCell *self)
 		"margin-bottom", 2,
 		NULL);
 	gtk_style_context_add_class (gtk_widget_get_style_context (self->overflow_button), "e-week-view-day-cell-overflow");
+	week_view_day_cell_add_css (gtk_widget_get_style_context (self->overflow_button));
 	g_signal_connect (self->overflow_button, "clicked",
 		G_CALLBACK (day_cell_overflow_button_clicked_cb), self);
 	g_signal_connect (self->overflow_button, "key-press-event",
