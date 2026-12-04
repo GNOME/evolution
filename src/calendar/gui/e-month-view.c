@@ -51,6 +51,7 @@ struct _EMonthView {
 	gint bags_frozen; /* depth of week row bag repack deferral */
 	gboolean compress_weekend;
 	gboolean show_event_end_times;
+	gboolean show_week_numbers;
 
 	GHashTable *known_components; /* gchar * -> KnownComponent *; everything currently in the subscribed range */
 
@@ -74,6 +75,7 @@ struct _EMonthView {
 
 	PangoFontDescription *header_font_desc;
 	gint month_format_widths[2]; /* indexed by use_full_month_name; worst-case pixel width needed for that format */
+	gint week_number_width;
 	gboolean month_format_widths_valid;
 	gint month_header_last_width; /* day-cell width the current month_use_full_name was picked for, -1 when unknown */
 	gboolean month_use_full_name;
@@ -97,6 +99,7 @@ enum {
 	PROP_0,
 	PROP_COMPRESS_WEEKEND,
 	PROP_SHOW_EVENT_END_TIMES,
+	PROP_SHOW_WEEK_NUMBERS,
 	PROP_IS_EDITING,
 	N_PROPS
 };
@@ -2019,6 +2022,7 @@ e_month_view_rebuild (EMonthView *self)
 
 			row = e_month_view_week_row_new (registry);
 			e_binding_bind_property (self, "show-event-end-times", row, "show-end-time", G_BINDING_SYNC_CREATE);
+			e_binding_bind_property (self, "show-week-numbers", row, "show-week-numbers", G_BINDING_SYNC_CREATE);
 			e_binding_bind_property (self, "allow-direct-summary-edit", row, "editable", G_BINDING_SYNC_CREATE);
 			e_binding_bind_property (self, "show-icons", row, "show-icons", G_BINDING_SYNC_CREATE);
 			e_binding_bind_property (self, "with-transparency", row, "with-transparency", G_BINDING_SYNC_CREATE);
@@ -2395,6 +2399,9 @@ e_month_view_get_property (GObject *object,
 		case PROP_SHOW_EVENT_END_TIMES:
 			g_value_set_boolean (value, self->show_event_end_times);
 			break;
+		case PROP_SHOW_WEEK_NUMBERS:
+			g_value_set_boolean (value, self->show_week_numbers);
+			break;
 		case PROP_IS_EDITING:
 			g_value_set_boolean (value, e_month_view_compute_is_editing (self));
 			break;
@@ -2425,6 +2432,14 @@ e_month_view_set_property (GObject *object,
 			if (!self->show_event_end_times != !g_value_get_boolean (value)) {
 				self->show_event_end_times = g_value_get_boolean (value);
 				g_object_notify_by_pspec (object, properties[PROP_SHOW_EVENT_END_TIMES]);
+			}
+			break;
+		case PROP_SHOW_WEEK_NUMBERS:
+			if (!self->show_week_numbers != !g_value_get_boolean (value)) {
+				self->show_week_numbers = g_value_get_boolean (value);
+				self->month_header_last_width = -1;
+				gtk_widget_queue_resize (GTK_WIDGET (self));
+				g_object_notify_by_pspec (object, properties[PROP_SHOW_WEEK_NUMBERS]);
 			}
 			break;
 		default:
@@ -2530,6 +2545,7 @@ e_month_view_recompute_month_format_widths (EMonthView *self)
 
 	self->month_format_widths[0] = digit_width + space_width + abbr_month_width + 2 * MONTH_VIEW_HEADER_TEXT_MARGIN;
 	self->month_format_widths[1] = digit_width + space_width + full_month_width + 2 * MONTH_VIEW_HEADER_TEXT_MARGIN;
+	self->week_number_width = digit_width + MONTH_VIEW_HEADER_TEXT_MARGIN;
 
 	self->month_format_widths_valid = TRUE;
 }
@@ -2539,19 +2555,25 @@ e_month_view_update_month_format (EMonthView *self,
 				  gint available_width)
 {
 	gboolean use_full_name;
+	gint effective_width;
 	gint ii;
 
-	if (available_width == self->month_header_last_width)
+	effective_width = available_width;
+
+	if (self->show_week_numbers)
+		effective_width -= self->week_number_width;
+
+	if (effective_width == self->month_header_last_width)
 		return;
 
-	if (available_width > self->month_header_last_width &&
+	if (effective_width > self->month_header_last_width &&
 	    self->month_header_last_width >= 0 &&
 	    self->month_use_full_name)
 		return;
 
-	self->month_header_last_width = available_width;
+	self->month_header_last_width = effective_width;
 
-	use_full_name = self->month_format_widths[1] <= available_width;
+	use_full_name = self->month_format_widths[1] <= effective_width;
 
 	if (self->month_use_full_name == use_full_name)
 		return;
@@ -2665,9 +2687,25 @@ e_month_view_class_init (EMonthViewClass *klass)
 		G_PARAM_STATIC_STRINGS |
 		G_PARAM_EXPLICIT_NOTIFY);
 
+	/**
+	 * EMonthView:show-week-numbers:
+	 *
+	 * Whether to show the ISO 8601 week number in the first cell of
+	 * each week row.
+	 *
+	 * Since: 3.64
+	 **/
+	properties[PROP_SHOW_WEEK_NUMBERS] = g_param_spec_boolean ("show-week-numbers", NULL, NULL,
+		FALSE,
+		G_PARAM_READWRITE |
+		G_PARAM_STATIC_STRINGS |
+		G_PARAM_EXPLICIT_NOTIFY);
+
 	g_object_class_install_property (object_class, PROP_COMPRESS_WEEKEND, properties[PROP_COMPRESS_WEEKEND]);
 
 	g_object_class_install_property (object_class, PROP_SHOW_EVENT_END_TIMES, properties[PROP_SHOW_EVENT_END_TIMES]);
+
+	g_object_class_install_property (object_class, PROP_SHOW_WEEK_NUMBERS, properties[PROP_SHOW_WEEK_NUMBERS]);
 
 	g_object_class_override_property (object_class, PROP_IS_EDITING, "is-editing");
 }

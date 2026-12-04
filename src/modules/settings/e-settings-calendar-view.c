@@ -99,6 +99,11 @@ settings_calendar_view_constructed (GObject *object)
 			G_SETTINGS_BIND_GET);
 
 		g_settings_bind (
+			settings, "show-week-numbers",
+			extensible, "show-week-numbers",
+			G_SETTINGS_BIND_GET);
+
+		g_settings_bind (
 			settings, "show-icons-day-week-view",
 			extensible, "show-icons",
 			G_SETTINGS_BIND_GET);
@@ -116,6 +121,11 @@ settings_calendar_view_constructed (GObject *object)
 		g_settings_bind (
 			settings, "show-event-end",
 			extensible, "show-event-end-times",
+			G_SETTINGS_BIND_GET);
+
+		g_settings_bind (
+			settings, "show-week-numbers",
+			extensible, "show-week-numbers",
 			G_SETTINGS_BIND_GET);
 
 		g_settings_bind (

@@ -82,9 +82,11 @@ struct _EWeekView {
 
 	gboolean days_left_to_right; /* "days-left-to-right" property, default FALSE */
 	gboolean show_event_end_times;
+	gboolean show_week_numbers;
 
 	PangoFontDescription *header_font_desc; /* used to tell a real font change from a spurious style-updated emission */
 	gint header_format_widths[3]; /* indexed by EWeekViewDayCellHeaderFormat; worst-case pixel width needed for that format */
+	gint week_number_width;
 	gboolean header_format_widths_valid;
 	gint header_last_width; /* day cell width the current header_format was picked for, -1 when unknown */
 	EWeekViewDayCellHeaderFormat header_format;
@@ -94,6 +96,7 @@ enum {
 	PROP_0,
 	PROP_DAYS_LEFT_TO_RIGHT,
 	PROP_SHOW_EVENT_END_TIMES,
+	PROP_SHOW_WEEK_NUMBERS,
 	PROP_IS_EDITING,
 	N_PROPS
 };
@@ -419,6 +422,8 @@ e_week_view_rebuild_grid (EWeekView *self)
 
 		cell = e_week_view_day_cell_new (registry);
 		e_binding_bind_property (self, "show-event-end-times", cell, "show-end-time", G_BINDING_SYNC_CREATE);
+		if (ii == 0)
+			e_binding_bind_property (self, "show-week-numbers", cell, "show-week-numbers", G_BINDING_SYNC_CREATE);
 		e_binding_bind_property (self, "allow-direct-summary-edit", cell, "editable", G_BINDING_SYNC_CREATE);
 		e_binding_bind_property (self, "show-icons", cell, "show-icons", G_BINDING_SYNC_CREATE);
 		e_binding_bind_property (self, "with-transparency", cell, "with-transparency", G_BINDING_SYNC_CREATE);
@@ -2288,6 +2293,8 @@ e_week_view_recompute_header_widths (EWeekView *self)
 	self->header_format_widths[E_WEEK_VIEW_DAY_CELL_HEADER_SHORT] =
 		digit_width + space_width + abbr_month_width + 2 * E_WEEK_VIEW_DAY_CELL_HEADER_MARGIN;
 
+	self->week_number_width = digit_width + E_WEEK_VIEW_DAY_CELL_HEADER_MARGIN;
+
 	self->header_format_widths_valid = TRUE;
 }
 
@@ -2296,22 +2303,28 @@ e_week_view_update_header_formats (EWeekView *self,
 				   gint available_width)
 {
 	EWeekViewDayCellHeaderFormat format;
+	gint effective_width;
 	gint ii;
 
-	if (available_width == self->header_last_width)
+	effective_width = available_width;
+
+	if (self->show_week_numbers)
+		effective_width -= self->week_number_width;
+
+	if (effective_width == self->header_last_width)
 		return;
 
 	/* Growing while already at the full format never needs a change. */
-	if (available_width > self->header_last_width &&
+	if (effective_width > self->header_last_width &&
 	    self->header_last_width >= 0 &&
 	    self->header_format == E_WEEK_VIEW_DAY_CELL_HEADER_FULL)
 		return;
 
-	self->header_last_width = available_width;
+	self->header_last_width = effective_width;
 
-	if (self->header_format_widths[E_WEEK_VIEW_DAY_CELL_HEADER_FULL] <= available_width)
+	if (self->header_format_widths[E_WEEK_VIEW_DAY_CELL_HEADER_FULL] <= effective_width)
 		format = E_WEEK_VIEW_DAY_CELL_HEADER_FULL;
-	else if (self->header_format_widths[E_WEEK_VIEW_DAY_CELL_HEADER_ABBREVIATED] <= available_width)
+	else if (self->header_format_widths[E_WEEK_VIEW_DAY_CELL_HEADER_ABBREVIATED] <= effective_width)
 		format = E_WEEK_VIEW_DAY_CELL_HEADER_ABBREVIATED;
 	else
 		format = E_WEEK_VIEW_DAY_CELL_HEADER_SHORT;
@@ -2384,6 +2397,9 @@ e_week_view_get_property (GObject *object,
 		case PROP_SHOW_EVENT_END_TIMES:
 			g_value_set_boolean (value, self->show_event_end_times);
 			break;
+		case PROP_SHOW_WEEK_NUMBERS:
+			g_value_set_boolean (value, self->show_week_numbers);
+			break;
 		case PROP_IS_EDITING:
 			g_value_set_boolean (value, FALSE);
 			break;
@@ -2409,6 +2425,14 @@ e_week_view_set_property (GObject *object,
 			if (!self->show_event_end_times != !g_value_get_boolean (value)) {
 				self->show_event_end_times = g_value_get_boolean (value);
 				g_object_notify_by_pspec (object, properties[PROP_SHOW_EVENT_END_TIMES]);
+			}
+			break;
+		case PROP_SHOW_WEEK_NUMBERS:
+			if (!self->show_week_numbers != !g_value_get_boolean (value)) {
+				self->show_week_numbers = g_value_get_boolean (value);
+				self->header_last_width = -1;
+				gtk_widget_queue_resize (GTK_WIDGET (self));
+				g_object_notify_by_pspec (object, properties[PROP_SHOW_WEEK_NUMBERS]);
 			}
 			break;
 		default:
@@ -2567,9 +2591,24 @@ e_week_view_class_init (EWeekViewClass *klass)
 		G_PARAM_STATIC_STRINGS |
 		G_PARAM_EXPLICIT_NOTIFY);
 
+	/**
+	 * EWeekView:show-week-numbers:
+	 *
+	 * Whether to show the ISO 8601 week number in the first day cell.
+	 *
+	 * Since: 3.64
+	 **/
+	properties[PROP_SHOW_WEEK_NUMBERS] = g_param_spec_boolean ("show-week-numbers", NULL, NULL,
+		FALSE,
+		G_PARAM_READWRITE |
+		G_PARAM_STATIC_STRINGS |
+		G_PARAM_EXPLICIT_NOTIFY);
+
 	g_object_class_install_property (object_class, PROP_DAYS_LEFT_TO_RIGHT, properties[PROP_DAYS_LEFT_TO_RIGHT]);
 
 	g_object_class_install_property (object_class, PROP_SHOW_EVENT_END_TIMES, properties[PROP_SHOW_EVENT_END_TIMES]);
+
+	g_object_class_install_property (object_class, PROP_SHOW_WEEK_NUMBERS, properties[PROP_SHOW_WEEK_NUMBERS]);
 
 	g_object_class_override_property (object_class, PROP_IS_EDITING, "is-editing");
 }

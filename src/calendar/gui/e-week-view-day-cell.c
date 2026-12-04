@@ -40,6 +40,7 @@ struct _EWeekViewDayCell {
 	GtkWidget *overlay;
 	GtkWidget *inner_fixed;
 	GtkWidget *header;
+	GtkWidget *week_number_label;
 	GtkWidget *overflow_button;
 	GtkWidget *overflow_popover;
 
@@ -63,6 +64,7 @@ struct _EWeekViewDayCell {
 	gboolean editable;
 	gboolean show_icons;
 	gboolean with_transparency;
+	gboolean show_week_numbers;
 };
 
 enum {
@@ -81,7 +83,8 @@ enum {
 	PROP_SHOW_END_TIME,
 	PROP_EDITABLE,
 	PROP_SHOW_ICONS,
-	PROP_WITH_TRANSPARENCY
+	PROP_WITH_TRANSPARENCY,
+	PROP_SHOW_WEEK_NUMBERS
 };
 
 static void	day_cell_popover_switch_to_day_view_cb
@@ -246,6 +249,28 @@ week_view_day_cell_update_header_text (EWeekViewDayCell *self)
 	gtk_label_set_text (GTK_LABEL (self->header), buffer);
 }
 
+static void
+week_view_day_cell_update_week_number (EWeekViewDayCell *self)
+{
+	ICalTime *tt;
+	struct tm tm;
+	GDate date;
+	gchar buffer[16];
+
+	if (!self->week_number_label)
+		return;
+
+	tt = i_cal_time_new_from_timet_with_zone (self->day_start, FALSE, self->zone);
+	tm = e_cal_util_icaltime_to_tm (tt);
+	g_clear_object (&tt);
+
+	g_date_clear (&date, 1);
+	g_date_set_dmy (&date, tm.tm_mday, tm.tm_mon + 1, tm.tm_year + 1900);
+
+	g_snprintf (buffer, sizeof (buffer), "%d", g_date_get_iso8601_week_of_year (&date));
+	gtk_label_set_text (GTK_LABEL (self->week_number_label), buffer);
+}
+
 void
 e_week_view_day_cell_set_day (EWeekViewDayCell *self,
 			      time_t day_start,
@@ -260,6 +285,7 @@ e_week_view_day_cell_set_day (EWeekViewDayCell *self,
 	g_set_object (&self->zone, zone);
 
 	week_view_day_cell_update_header_text (self);
+	week_view_day_cell_update_week_number (self);
 }
 
 void
@@ -689,10 +715,13 @@ e_week_view_day_cell_set_time_selected (EWeekViewDayCell *self,
 
 	self->is_time_selected = selected;
 
-	if (selected)
+	if (selected) {
 		gtk_style_context_add_class (gtk_widget_get_style_context (self->header), "selected");
-	else
+		gtk_style_context_add_class (gtk_widget_get_style_context (self->week_number_label), "selected");
+	} else {
 		gtk_style_context_remove_class (gtk_widget_get_style_context (self->header), "selected");
+		gtk_style_context_remove_class (gtk_widget_get_style_context (self->week_number_label), "selected");
+	}
 
 	atk_object_notify_state_change (gtk_widget_get_accessible (GTK_WIDGET (self)), ATK_STATE_SELECTED, selected);
 
@@ -881,6 +910,14 @@ e_week_view_day_cell_size_allocate (GtkWidget *widget,
 
 	gtk_widget_size_allocate (self->header, &child_allocation);
 	gtk_fixed_move (GTK_FIXED (self->inner_fixed), self->header, child_allocation.x, child_allocation.y);
+
+	child_allocation.x = E_WEEK_VIEW_DAY_CELL_HEADER_MARGIN;
+	child_allocation.y = 0;
+	child_allocation.width = MAX (1, allocation->width - 2 * E_WEEK_VIEW_DAY_CELL_HEADER_MARGIN);
+	child_allocation.height = header_req.height;
+
+	gtk_widget_size_allocate (self->week_number_label, &child_allocation);
+	gtk_fixed_move (GTK_FIXED (self->inner_fixed), self->week_number_label, child_allocation.x, child_allocation.y);
 
 	yy = header_req.height + E_WEEK_VIEW_DAY_CELL_PADDING;
 
@@ -1143,6 +1180,13 @@ e_week_view_day_cell_set_property (GObject *object,
 			g_object_notify (object, "with-transparency");
 		}
 		break;
+	case PROP_SHOW_WEEK_NUMBERS:
+		if (!self->show_week_numbers != !g_value_get_boolean (value)) {
+			self->show_week_numbers = g_value_get_boolean (value);
+			gtk_widget_set_visible (self->week_number_label, self->show_week_numbers);
+			g_object_notify (object, "show-week-numbers");
+		}
+		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
 		break;
@@ -1169,6 +1213,9 @@ e_week_view_day_cell_get_property (GObject *object,
 		break;
 	case PROP_WITH_TRANSPARENCY:
 		g_value_set_boolean (value, self->with_transparency);
+		break;
+	case PROP_SHOW_WEEK_NUMBERS:
+		g_value_set_boolean (value, self->show_week_numbers);
 		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -1214,6 +1261,10 @@ e_week_view_day_cell_class_init (EWeekViewDayCellClass *klass)
 
 	g_object_class_install_property (object_class, PROP_WITH_TRANSPARENCY,
 		g_param_spec_boolean ("with-transparency", NULL, NULL, TRUE,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+
+	g_object_class_install_property (object_class, PROP_SHOW_WEEK_NUMBERS,
+		g_param_spec_boolean ("show-week-numbers", NULL, NULL, FALSE,
 			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
 	widget_class = GTK_WIDGET_CLASS (klass);
@@ -1362,6 +1413,7 @@ week_view_day_cell_add_css (GtkStyleContext *context)
 	provider = gtk_css_provider_new ();
 	gtk_css_provider_load_from_data (provider,
 		"label.e-week-view-day-cell-header.selected { color: @theme_selected_fg_color; }"
+		"label.e-week-view-day-cell-week-number.selected { color: @theme_selected_fg_color; }"
 		"button.e-week-view-day-cell-overflow { padding: 4px; min-height: 0; min-width: 0; font-size: smaller; }",
 		-1, NULL);
 	gtk_style_context_add_provider (context,
@@ -1373,6 +1425,8 @@ week_view_day_cell_add_css (GtkStyleContext *context)
 static void
 e_week_view_day_cell_init (EWeekViewDayCell *self)
 {
+	PangoAttrList *attr_list;
+
 	self->items = g_ptr_array_new_with_free_func (day_cell_item_free);
 	self->with_transparency = TRUE;
 
@@ -1402,6 +1456,26 @@ e_week_view_day_cell_init (EWeekViewDayCell *self)
 	gtk_style_context_add_class (gtk_widget_get_style_context (self->header), "e-week-view-day-cell-header");
 	week_view_day_cell_add_css (gtk_widget_get_style_context (self->header));
 	gtk_fixed_put (GTK_FIXED (self->inner_fixed), self->header, 0, 0);
+
+	self->week_number_label = gtk_label_new (NULL);
+
+	attr_list = pango_attr_list_new ();
+	pango_attr_list_insert (attr_list, pango_attr_font_features_new ("tnum=1"));
+
+	g_object_set (self->week_number_label,
+		"visible", FALSE,
+		"xalign", 0.0,
+		"yalign", 0.5,
+		"ellipsize", PANGO_ELLIPSIZE_END,
+		"attributes", attr_list,
+		NULL);
+	pango_attr_list_unref (attr_list);
+
+	gtk_style_context_add_class (gtk_widget_get_style_context (self->week_number_label), "dim-label");
+	gtk_style_context_add_class (gtk_widget_get_style_context (self->week_number_label), "e-week-view-day-cell-week-number");
+	week_view_day_cell_add_css (gtk_widget_get_style_context (self->week_number_label));
+
+	gtk_fixed_put (GTK_FIXED (self->inner_fixed), self->week_number_label, 0, 0);
 
 	self->overflow_button = gtk_button_new ();
 	g_object_set (self->overflow_button,

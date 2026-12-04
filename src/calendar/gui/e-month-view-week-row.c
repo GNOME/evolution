@@ -26,7 +26,8 @@ enum {
 	PROP_SHOW_END_TIME,
 	PROP_EDITABLE,
 	PROP_SHOW_ICONS,
-	PROP_WITH_TRANSPARENCY
+	PROP_WITH_TRANSPARENCY,
+	PROP_SHOW_WEEK_NUMBERS
 };
 
 typedef enum {
@@ -53,6 +54,7 @@ struct _EMonthViewWeekRow {
 	gboolean editable;
 	gboolean show_icons;
 	gboolean with_transparency;
+	gboolean show_week_numbers;
 
 	ICalTimezone *zone;
 	time_t day_starts[8]; /* 7 entries + 1 end sentinel */
@@ -65,6 +67,7 @@ struct _EMonthViewWeekRow {
 	GtkWidget *inner_fixed;
 
 	GtkWidget *header_area[7]; /* GtkDrawingArea, created once, repositioned/updated in place */
+	GtkWidget *week_number_label;
 	gint header_height;
 	gchar day_label[7][32];
 	gboolean day_is_today[7];
@@ -212,6 +215,77 @@ month_view_week_row_ensure_header_area (EMonthViewWeekRow *self,
 }
 
 static void
+month_view_week_row_ensure_week_number_css (GtkStyleContext *context)
+{
+	GtkCssProvider *provider;
+
+	provider = gtk_css_provider_new ();
+	gtk_css_provider_load_from_data (provider,
+		"label.e-month-view-week-row-week-number.selected { color: @theme_selected_fg_color; }",
+		-1, NULL);
+	gtk_style_context_add_provider (context,
+		GTK_STYLE_PROVIDER (provider),
+		GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+	g_object_unref (provider);
+}
+
+static void
+month_view_week_row_ensure_week_number_label (EMonthViewWeekRow *self)
+{
+	PangoAttrList *attr_list;
+	GtkWidget *label;
+
+	if (self->week_number_label)
+		return;
+
+	label = gtk_label_new (NULL);
+
+	attr_list = pango_attr_list_new ();
+	pango_attr_list_insert (attr_list, pango_attr_font_features_new ("tnum=1"));
+
+	g_object_set (label,
+		"visible", self->show_week_numbers,
+		"xalign", 0.0,
+		"attributes", attr_list,
+		NULL);
+	pango_attr_list_unref (attr_list);
+
+	gtk_style_context_add_class (gtk_widget_get_style_context (label), "dim-label");
+	gtk_style_context_add_class (gtk_widget_get_style_context (label), "e-month-view-week-row-week-number");
+	month_view_week_row_ensure_week_number_css (gtk_widget_get_style_context (label));
+
+	if (self->day_is_selected[0])
+		gtk_style_context_add_class (gtk_widget_get_style_context (label), "selected");
+
+	self->week_number_label = label;
+
+	gtk_fixed_put (GTK_FIXED (self->inner_fixed), label, 0, 0);
+}
+
+static void
+month_view_week_row_update_week_number (EMonthViewWeekRow *self,
+					ICalTimezone *zone)
+{
+	ICalTime *tt;
+	struct tm tm;
+	GDate date;
+	gchar buffer[16];
+
+	if (!self->week_number_label)
+		return;
+
+	tt = i_cal_time_new_from_timet_with_zone (self->day_starts[0], FALSE, zone);
+	tm = e_cal_util_icaltime_to_tm (tt);
+	g_clear_object (&tt);
+
+	g_date_clear (&date, 1);
+	g_date_set_dmy (&date, tm.tm_mday, tm.tm_mon + 1, tm.tm_year + 1900);
+
+	g_snprintf (buffer, sizeof (buffer), "%d", g_date_get_iso8601_week_of_year (&date));
+	gtk_label_set_text (GTK_LABEL (self->week_number_label), buffer);
+}
+
+static void
 e_month_view_week_row_update_headers (EMonthViewWeekRow *self,
 				      ECalModel *model,
 				      ICalTimezone *zone)
@@ -243,6 +317,9 @@ e_month_view_week_row_update_headers (EMonthViewWeekRow *self,
 	}
 
 	g_clear_object (&today_tt);
+
+	month_view_week_row_ensure_week_number_label (self);
+	month_view_week_row_update_week_number (self, zone);
 
 	gtk_widget_queue_resize (GTK_WIDGET (self));
 }
@@ -607,6 +684,17 @@ month_view_week_row_place_header (EMonthViewWeekRow *self,
 	child_allocation.height = header_height;
 
 	month_view_week_row_size_allocate_child (GTK_FIXED (self->inner_fixed), self->header_area[dd], &child_allocation);
+
+	if (dd == 0 && self->week_number_label) {
+		GtkAllocation label_allocation;
+
+		label_allocation.x = child_allocation.x + MONTH_VIEW_HEADER_MARGIN;
+		label_allocation.y = child_allocation.y;
+		label_allocation.width = MAX (1, child_allocation.width - 2 * MONTH_VIEW_HEADER_MARGIN);
+		label_allocation.height = child_allocation.height;
+
+		month_view_week_row_size_allocate_child (GTK_FIXED (self->inner_fixed), self->week_number_label, &label_allocation);
+	}
 }
 
 static gboolean
@@ -1615,6 +1703,13 @@ e_month_view_week_row_set_time_selected (EMonthViewWeekRow *self,
 			gtk_widget_queue_draw (self->header_area[dd]);
 	}
 
+	if (self->week_number_label) {
+		if (selected_days[0])
+			gtk_style_context_add_class (gtk_widget_get_style_context (self->week_number_label), "selected");
+		else
+			gtk_style_context_remove_class (gtk_widget_get_style_context (self->week_number_label), "selected");
+	}
+
 	gtk_widget_queue_draw (GTK_WIDGET (self));
 }
 
@@ -2026,6 +2121,14 @@ e_month_view_week_row_set_property (GObject *object,
 			g_object_notify (object, "with-transparency");
 		}
 		break;
+	case PROP_SHOW_WEEK_NUMBERS:
+		if (!self->show_week_numbers != !g_value_get_boolean (value)) {
+			self->show_week_numbers = g_value_get_boolean (value);
+			if (self->week_number_label)
+				gtk_widget_set_visible (self->week_number_label, self->show_week_numbers);
+			g_object_notify (object, "show-week-numbers");
+		}
+		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
 		break;
@@ -2052,6 +2155,9 @@ e_month_view_week_row_get_property (GObject *object,
 		break;
 	case PROP_WITH_TRANSPARENCY:
 		g_value_set_boolean (value, self->with_transparency);
+		break;
+	case PROP_SHOW_WEEK_NUMBERS:
+		g_value_set_boolean (value, self->show_week_numbers);
 		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -2101,6 +2207,10 @@ e_month_view_week_row_class_init (EMonthViewWeekRowClass *klass)
 
 	g_object_class_install_property (object_class, PROP_WITH_TRANSPARENCY,
 		g_param_spec_boolean ("with-transparency", NULL, NULL, TRUE,
+			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+
+	g_object_class_install_property (object_class, PROP_SHOW_WEEK_NUMBERS,
+		g_param_spec_boolean ("show-week-numbers", NULL, NULL, FALSE,
 			G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
 
 	widget_class = GTK_WIDGET_CLASS (klass);
