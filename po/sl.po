@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: evolution master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
-"POT-Creation-Date: 2026-12-03 21:25+0000\n"
-"PO-Revision-Date: 2026-12-03 23:02+0100\n"
+"POT-Creation-Date: 2026-12-04 04:54+0000\n"
+"PO-Revision-Date: 2026-12-04 09:27+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenščina <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -774,10 +774,9 @@ msgid "Show appointment transparency in calendar views"
 msgstr "Pokaži prosojnost sestankov v pogledih koledarja"
 
 #: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:114
-#, fuzzy
-#| msgid "Whether to hide cancelled events in the calendar view"
 msgid "Whether to draw appointments marked as free with transparency in the calendar views"
-msgstr "Ali naj bodo preklicani dogodki skriti v pogledu koledarja."
+msgstr ""
+"Ali naj se v koledarskih pogledih sestanki, označeni kot prosti, prikažejo s prosojnostjo"
 
 #: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:115
 msgid "Show appointment icons in the month view"
@@ -1185,6 +1184,8 @@ msgid ""
 "Whether to show a multi-day event in the all-day area of the Day/Work Week view also for the "
 "days it only partially covers, and not only for the days it covers completely"
 msgstr ""
+"Ali naj se večdnevni dogodek v celodnevnem področju v pogledu dneva/delovnega tedna prikaže "
+"tudi za dneve, ki jih zajema le delno, in ne le za dneve, ki jih zajema v celoti"
 
 #: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:201
 msgid "(Deprecated) First day of the week, from Sunday (0) to Saturday (6)"
@@ -3847,6 +3848,9 @@ msgid ""
 "is ellipsized. Column header tooltips are shown regardless of this option. Any change of this "
 "option requires restart of Evolution."
 msgstr ""
+"Ali naj se prikaže namig z celotnim besedilom celice, kadar se besedilo ne prilega v celico in "
+"je skrajšano s tripičjem. Namigi v naslovih stolpcev se prikažejo ne glede na to nastavitev. "
+"Vsaka sprememba te nastavitve zahteva ponovni zagon programa Evolution."
 
 #: ../data/org.gnome.evolution.spamassassin.gschema.xml.in.h:1
 msgid "Use only local spam tests."
@@ -8005,11 +8009,10 @@ msgstr "Celodnevno"
 #. * readers; the %s is the weekday and date of the first day of the row,
 #. * like "Monday 10 May"
 #: ../src/calendar/gui/ea-month-view-week-row.c:317
-#, fuzzy, c-format
-#| msgid "Wee_k starts on:"
+#, c-format
 msgctxt "MonthViewA11yWeekRowName"
 msgid "Week starting %s"
-msgstr "_Začetek tedna:"
+msgstr "Teden, ki se začne %s"
 
 #: ../src/calendar/gui/ea-week-view-day-cell.c:68 ../src/calendar/gui/e-year-view.c:1006
 #: ../src/calendar/gui/e-year-view.c:1055
@@ -8026,7 +8029,6 @@ msgstr[3] "%u dogodki"
 #. * %s is the number of events in that day, like "3 events"
 #: ../src/calendar/gui/ea-week-view-day-cell.c:72
 #, c-format
-#| msgid "%s, %s"
 msgctxt "WeekViewA11yDayCellName"
 msgid "%s, %s"
 msgstr "%s, %s"
@@ -8159,7 +8161,7 @@ msgid "Task: %s"
 msgstr "Naloga: %s"
 
 #: ../src/calendar/gui/e-cal-component-widget.c:671
-#, fuzzy, c-format
+#, c-format
 msgctxt "CalComponentWidgetA11yName"
 msgid "Memo: %s"
 msgstr "Opomnik: %s"
@@ -8388,7 +8390,7 @@ msgstr "%d.%m.%Y"
 #. Translators: strftime format %d = day of month, %b = abbreviated
 #. * month name. Don't use any other specifiers.
 #: ../src/calendar/gui/e-calendar-view.c:1225 ../src/calendar/gui/e-month-view-common.c:124
-#: ../src/calendar/gui/e-week-view-day-cell.c:229
+#: ../src/calendar/gui/e-week-view-day-cell.c:232
 #, no-c-format
 msgid "%d %b"
 msgstr "%d. %b."
@@ -10059,7 +10061,7 @@ msgid "Week %d"
 msgstr "Teden %d"
 
 #: ../src/calendar/gui/e-day-view.c:4674 ../src/calendar/gui/e-day-view.c:4683
-#: ../src/calendar/gui/e-week-view.c:2068 ../src/calendar/gui/e-week-view.c:2074
+#: ../src/calendar/gui/e-week-view.c:2073 ../src/calendar/gui/e-week-view.c:2079
 msgid "%A %d %B %Y"
 msgstr "%A, %d. %m. %Y"
 
@@ -10268,9 +10270,7 @@ msgstr ""
 msgid "Summary: %s"
 msgstr "Povzetek: %s"
 
-#: ../src/calendar/gui/e-month-view.c:2170
-#| msgctxt "partial-date"
-#| msgid "%B %Y"
+#: ../src/calendar/gui/e-month-view.c:2209
 msgid "%B %Y"
 msgstr "%B %Y"
 
@@ -10378,7 +10378,7 @@ msgstr "Pokaži naloge brez datuma _zapadlosti"
 msgid "To Do"
 msgstr "Seznam opravil"
 
-#: ../src/calendar/gui/e-week-view-day-cell.c:859
+#: ../src/calendar/gui/e-week-view-day-cell.c:888
 #, c-format
 msgid "+%u"
 msgstr "+%u"
@@ -24213,9 +24213,8 @@ msgid "_Show appointment end times in week and month view"
 msgstr "Pokaži čase koncev _sestankov v tedenskih in mesečnih pogledih"
 
 #: ../src/modules/calendar/e-calendar-preferences.ui.h:61
-#, fuzzy
 msgid "Show appointments marked as _free with transparency"
-msgstr "Pokaži sestanke, označene kot _proste s prosojnostjo"
+msgstr "Sestanke, označene kot _proste, pokaži s prosojnostjo"
 
 #: ../src/modules/calendar/e-calendar-preferences.ui.h:62
 msgid "Show appointment icons in day and _week views"
