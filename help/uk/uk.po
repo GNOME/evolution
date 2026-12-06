@@ -2,21 +2,21 @@
 # Copyright (C) 2020 evolution's COPYRIGHT HOLDER
 # This file is distributed under the same license as the evolution package.
 #
-# Yuri Chornoivan <yurchor@ukr.net>, 2020, 2021, 2022, 2023, 2024, 2025.
+# SPDX-FileCopyrightText: 2020, 2021, 2022, 2023, 2024, 2025, 2026 Yuri Chornoivan <yurchor@ukr.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: evolution master\n"
-"POT-Creation-Date: 2025-11-26 15:04+0000\n"
-"PO-Revision-Date: 2025-11-28 21:00+0200\n"
+"POT-Creation-Date: 2026-12-06 12:00+0000\n"
+"PO-Revision-Date: 2026-12-06 21:27+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
-"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Lokalize 23.04.3\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n%10>="
+"2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Lokalize 25.12.1\n"
 
 #. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
 msgctxt "_"
@@ -330,9 +330,30 @@ msgstr ""
 "позначено, <app>Evolution</app> надсилає електронний лист самостійно."
 
 #. (itstool) path: item/p
-#: C/calendar-caldav.page:64 C/calendar-google.page:55 C/calendar-local.page:46
+#: C/calendar-caldav.page:64
+msgid ""
+"Keep <gui>Use quick synchronization (if server supports it)</gui> selected "
+"to let <app>Evolution</app> fetch only the changes made since the previous "
+"synchronization. This uses less network traffic. Clear the option if your "
+"calendar does not show recent changes or if synchronization fails, because "
+"some servers claim to support quick synchronization (RFC 6578) but do not "
+"implement it correctly. If the server does not support it, the option has no "
+"effect."
+msgstr ""
+"Залиште позначеним пункт <gui>Використовувати швидку синхронізацію (якщо підт"
+"римку передбачено на сервері)</gui>, щоб <app>Evolution</app> отримував лише "
+"ті зміни, що відбулися з моменту попередньої синхронізації. Це надає змогу за"
+"ощадити обмін даними мережею. Зніміть позначку з цього пункту, якщо у вашому "
+"календарі не показано останні зміни або якщо синхронізація завершується помил"
+"кою; це може статися, оскільки деякі сервери заявляють про підтримку швидкої "
+"синхронізації (RFC 6578), але реалізують її некоректно. Якщо на сервері не пе"
+"редбачено підтримки цієї можливості, позначення цього пункту ні на що не впли"
+"не."
+
+#. (itstool) path: item/p
+#: C/calendar-caldav.page:70 C/calendar-google.page:55 C/calendar-local.page:46
 #: C/calendar-meetings-delegating.page:41 C/calendar-weather.page:56
-#: C/calendar-webdav.page:55 C/contacts-carddav.page:45
+#: C/calendar-webdav.page:55 C/contacts-carddav.page:51
 #: C/contacts-google.page:49 C/contacts-ldap.page:114 C/contacts-local.page:37
 #: C/contacts-usage-add-contact.page:43 C/contacts-usage-edit-contact.page:34
 #: C/contacts-using-contact-lists.page:69 C/mail-attachments-sending.page:32
@@ -341,13 +362,13 @@ msgstr ""
 #: C/mail-encryption-gpg-signing-encrypting.page:40
 #: C/mail-encryption-s-mime-signing-encrypting.page:36 C/mail-filters.page:50
 #: C/mail-filters.page:71 C/mail-search-folders-add.page:47
-#: C/tasks-caldav.page:40 C/tasks-local.page:28 C/tasks-webdav.page:34
+#: C/tasks-caldav.page:46 C/tasks-local.page:28 C/tasks-webdav.page:34
 #: C/using-categories.page:51 C/using-categories.page:53
 msgid "Click <gui style=\"button\">OK</gui>."
 msgstr "Натисніть кнопку <gui style=\"button\">Гаразд</gui>."
 
 #. (itstool) path: page/p
-#: C/calendar-caldav.page:68 C/calendar-google.page:59 C/calendar-local.page:50
+#: C/calendar-caldav.page:74 C/calendar-google.page:59 C/calendar-local.page:50
 #: C/calendar-weather.page:60 C/calendar-webdav.page:59
 msgid ""
 "The calendar will be added to the list of calendars in <app>Evolution</app>."
@@ -355,13 +376,13 @@ msgstr "Календар буде додано до списку календа�
 
 #. (itstool) path: section/title
 #. (itstool) path: item/p
-#: C/calendar-caldav.page:71 C/contacts-using-several-addressbooks.page:33
-#: C/intro-account-types.page:35 C/tasks-caldav.page:46
+#: C/calendar-caldav.page:77 C/contacts-using-several-addressbooks.page:33
+#: C/intro-account-types.page:35 C/tasks-caldav.page:52
 msgid "Collection accounts"
 msgstr "Облікові записи збірок"
 
 #. (itstool) path: section/p
-#: C/calendar-caldav.page:72 C/tasks-caldav.page:47
+#: C/calendar-caldav.page:78 C/tasks-caldav.page:53
 msgid ""
 "Different types of mail, address books, calendars, task and memo lists, "
 "belonging to the same user, can be added in one step by utilizing a <link "
@@ -2076,8 +2097,29 @@ msgstr ""
 "результаті буде попередньо заповнено поля <gui>Назва</gui>, <gui>URL</gui>. "
 "Цей крок необов’язковий, і ви можете перезаписати всі виявлені налаштування."
 
+#. (itstool) path: item/p
+#: C/contacts-carddav.page:45
+msgid ""
+"Keep <gui>Use quick synchronization (if server supports it)</gui> selected "
+"to let <app>Evolution</app> fetch only the changes made since the previous "
+"synchronization. This uses less network traffic. Clear the option if your "
+"address book does not show recent changes or if synchronization fails, "
+"because some servers claim to support quick synchronization (RFC 6578) but "
+"do not implement it correctly. If the server does not support it, the option "
+"has no effect."
+msgstr ""
+"Залиште позначеним пункт <gui>Використовувати швидку синхронізацію (якщо підт"
+"римку передбачено на сервері)</gui>, щоб <app>Evolution</app> отримував лише "
+"ті зміни, що відбулися з моменту попередньої синхронізації. Це надає змогу за"
+"ощадити обмін даними мережею. Зніміть позначку з цього пункту, якщо у вашій а"
+"дресній книзі не показано останні зміни або якщо синхронізація завершується п"
+"омилкою; це може статися, оскільки деякі сервери заявляють про підтримку швид"
+"кої синхронізації (RFC 6578), але реалізують її некоректно. Якщо на сервері н"
+"е передбачено підтримки цієї можливості, позначення цього пункту ні на що не "
+"вплине."
+
 #. (itstool) path: page/p
-#: C/contacts-carddav.page:49
+#: C/contacts-carddav.page:55
 msgid ""
 "The address book will be added to the list of address books in "
 "<app>Evolution</app>, <app>GNOME Contacts</app>."
@@ -14933,19 +14975,15 @@ msgstr ""
 
 #. (itstool) path: page/p
 #: C/problems-debug-how-to.page:25
-#| msgid ""
-#| "To further track down a problem, some debug options are listed on the "
-#| "<link href=\"https://wiki.gnome.org/Apps/Evolution/"
-#| "Debugging\"><app>Evolution</app> project website</link>."
 msgid ""
 "To further track down a problem, some debug options are listed on the <link "
 "href=\"https://gitlab.gnome.org/GNOME/evolution/-/wikis/"
 "Debugging\"><app>Evolution</app> project website</link>."
 msgstr ""
 "Щоб виконати подальші кроки з пошуку причини проблеми, скористайтеся "
-"параметрами діагностики зі списку на <link"
-" href=\"https://gitlab.gnome.org/GNOME/evolution/-/wikis/Debugging\">сайті"
-" проєкту <app>Evolution</app></link>."
+"параметрами діагностики зі списку на <link href=\"https://gitlab.gnome.org/"
+"GNOME/evolution/-/wikis/Debugging\">сайті проєкту <app>Evolution</app></"
+"link>."
 
 #. (itstool) path: page/p
 #: C/problems-debug-how-to.page:27
@@ -15002,15 +15040,6 @@ msgstr "Як звітувати про вади"
 
 #. (itstool) path: page/p
 #: C/problems-reporting-bugs.page:23
-#| msgid ""
-#| "If you do not need help for configuration but you are sure that you have "
-#| "found a mistake or wrong behavior in the <app>Evolution</app> software, "
-#| "or if you want to request a feature, you can file a report in the <link "
-#| "href=\"https://gitlab.gnome.org/GNOME/evolution/issues/\">GNOME bug "
-#| "tracking system</link>. Note that this requires registration first. "
-#| "Please try to avoid filing duplicates and check the <link href=\"https://"
-#| "wiki.gnome.org/Community/GettingInTouch/BugReportingGuidelines\">bug "
-#| "writing guidelines</link> first."
 msgid ""
 "If you do not need help for configuration but you are sure that you have "
 "found a mistake or wrong behavior in the <app>Evolution</app> software, or "
@@ -15027,18 +15056,11 @@ msgstr ""
 "створити звіт у <link href=\"https://gitlab.gnome.org/GNOME/evolution/issues/"
 "\">системі стеження за вадами у GNOME</link>. Зауважте, що це потребує "
 "реєстрації. Будь ласка, спробуйте уникнути створення звітів-дублікатів і "
-"ознайомтеся із <link href=\"https://handbook.gnome.org/issues/reporting.html"
-"\">настановами щодо написання звітів щодо вад</link>."
+"ознайомтеся із <link href=\"https://handbook.gnome.org/issues/"
+"reporting.html\">настановами щодо написання звітів щодо вад</link>."
 
 #. (itstool) path: page/p
 #: C/problems-reporting-bugs.page:23
-#| msgid ""
-#| "Also note that GNOME distributions sometimes introduce their own changes "
-#| "in <app>Evolution</app> that are not included in GNOME <app>Evolution</"
-#| "app>. This is hard to recognize for users but if you are aware of it "
-#| "please file a bug report in <link href=\"https://wiki.gnome.org/Bugsquad/"
-#| "TriageGuide/NonGnome#Bug_trackers_for_distributions\">the bug tracker of "
-#| "your GNOME distribution</link> instead."
 msgid ""
 "Also note that GNOME distributions sometimes introduce their own changes in "
 "<app>Evolution</app> that are not included in GNOME <app>Evolution</app>. "
@@ -15048,21 +15070,11 @@ msgstr ""
 "Також слід зауважити, що автори дистрибутивів GNOME іноді впроваджують "
 "власні зміни до <app>Evolution</app>, які не включено до <app>Evolution</"
 "app> у GNOME. Користувачам важко у цьому розібратися, але якщо ви впевнені, "
-"що причина у додаткових зміна, будь ласка, створіть звіт щодо вади у системі"
-" стеження за вадами у "
-"вашому дистрибутиві."
+"що причина у додаткових зміна, будь ласка, створіть звіт щодо вади у системі "
+"стеження за вадами у вашому дистрибутиві."
 
 #. (itstool) path: page/p
 #: C/problems-reporting-bugs.page:25
-#| msgid ""
-#| "When reporting bugs exact information is welcome as it makes it easier "
-#| "for others to reproduce and fix the issue. If possible please include "
-#| "information such as the <app>Evolution</app> version (under "
-#| "<guiseq><gui>Help</gui><gui>About</gui></guiseq>), your distribution, and "
-#| "exact steps to reproduce the problem, click by click. See the <link "
-#| "href=\"https://wiki.gnome.org/Community/GettingInTouch/"
-#| "BugReportingGuidelines\">Bug Writing Guidelines</link> for more "
-#| "information."
 msgid ""
 "When reporting bugs exact information is welcome as it makes it easier for "
 "others to reproduce and fix the issue. If possible please include "
@@ -15077,9 +15089,9 @@ msgstr ""
 "включіть відомості, зокрема про версію <app>Evolution</app> (можна визначити "
 "за допомогою пункту меню <guiseq><gui>Довідка</gui><gui>Про програму</gui></"
 "guiseq>), про ваш дистрибутив і про точні кроки щодо відтворення проблеми, "
-"крок за кроком. Щоб дізнатися більше, ознайомтеся із <link"
-" href=\"https://handbook.gnome.org/issues/reporting.html\">настановами "
-"щодо написання звітів щодо вад</link>."
+"крок за кроком. Щоб дізнатися більше, ознайомтеся із <link href=\"https://"
+"handbook.gnome.org/issues/reporting.html\">настановами щодо написання звітів "
+"щодо вад</link>."
 
 #. (itstool) path: info/desc
 #: C/searching-items.page:5
@@ -15310,8 +15322,29 @@ msgstr ""
 "завдання і припускає, що сервер інформує інших учасників. Якщо цей пункт не "
 "позначено, <app>Evolution</app> надсилає електронний лист самостійно."
 
+#. (itstool) path: item/p
+#: C/tasks-caldav.page:41
+msgid ""
+"Keep <gui>Use quick synchronization (if server supports it)</gui> selected "
+"to let <app>Evolution</app> fetch only the changes made since the previous "
+"synchronization. This uses less network traffic. Clear the option if your "
+"task list does not show recent changes or if synchronization fails, because "
+"some servers claim to support quick synchronization (RFC 6578) but do not "
+"implement it correctly. If the server does not support it, the option has no "
+"effect."
+msgstr ""
+"Залиште позначеним пункт <gui>Використовувати швидку синхронізацію (якщо підт"
+"римку передбачено на сервері)</gui>, щоб <app>Evolution</app> отримував лише "
+"ті зміни, що відбулися з моменту попередньої синхронізації. Це надає змогу за"
+"ощадити обмін даними мережею. Зніміть позначку з цього пункту, якщо у вашому "
+"списку завдань не показано останні зміни або якщо синхронізація завершується "
+"помилкою; це може статися, оскільки деякі сервери заявляють про підтримку шви"
+"дкої синхронізації (RFC 6578), але реалізують її некоректно. Якщо на сервері "
+"не передбачено підтримки цієї можливості, позначення цього пункту ні на що не"
+" вплине."
+
 #. (itstool) path: page/p
-#: C/tasks-caldav.page:43 C/tasks-local.page:31
+#: C/tasks-caldav.page:49 C/tasks-local.page:31
 msgid ""
 "The task list will be added to the list of task lists in <app>Evolution</"
 "app>."
