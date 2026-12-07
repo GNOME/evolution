@@ -104,17 +104,6 @@ def evo_account_assistant_receiving_email_dialog_from_table(context, sending_or_
         return
     visible_btns[0].click()
 
-    # Confirm all certificates by clicking 'Accept Permanently' until dialog is visible
-    apps = [x.name for x in root.applications()]
-    if 'evolution-user-prompter' in apps:
-        prompter = root.application('evolution-user-prompter')
-        dialog = prompter.child(roleName='dialog')
-        while dialog.showing:
-            if prompter.findChild(lambda x: x.name == 'Accept Permanently', retry=False, requireResult=False):
-                prompter.button('Accept Permanently').click()
-            else:
-                sleep(0.1)
-
     # Wait until Cancel button disappears
     cancel = filler.findChildren(lambda x: x.name == 'Cancel')[0]
     while cancel.showing:
