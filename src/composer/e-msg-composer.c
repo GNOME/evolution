@@ -6880,7 +6880,7 @@ gboolean
 e_msg_composer_can_close (EMsgComposer *composer,
                           gboolean can_save_draft)
 {
-	gboolean res = FALSE;
+	gboolean res = FALSE, is_draft;
 	EHTMLEditor *editor;
 	EContentEditor *cnt_editor;
 	EComposerHeaderTable *table;
@@ -6908,10 +6908,19 @@ e_msg_composer_can_close (EMsgComposer *composer,
 	table = e_msg_composer_get_header_table (composer);
 	subject = e_composer_header_table_get_subject (table);
 
-	if (subject == NULL || *subject == '\0')
-		message_name = "mail-composer:exit-unsaved-no-subject";
-	else
-		message_name = "mail-composer:exit-unsaved";
+	is_draft = e_msg_composer_get_header (composer, "X-Evolution-Draft-Message", 0) != NULL;
+
+	if (subject == NULL || *subject == '\0') {
+		if (is_draft)
+			message_name = "mail-composer:exit-unsaved-draft-no-subject";
+		else
+			message_name = "mail-composer:exit-unsaved-no-subject";
+	} else {
+		if (is_draft)
+			message_name = "mail-composer:exit-unsaved-draft";
+		else
+			message_name = "mail-composer:exit-unsaved";
+	}
 
 	response = e_alert_run_dialog_for_args (
 		GTK_WINDOW (composer),
