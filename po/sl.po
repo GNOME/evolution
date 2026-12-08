@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: evolution master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
-"POT-Creation-Date: 2026-12-04 04:54+0000\n"
-"PO-Revision-Date: 2026-12-04 09:27+0100\n"
+"POT-Creation-Date: 2026-12-08 13:48+0000\n"
+"PO-Revision-Date: 2026-12-08 15:54+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenščina <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -3581,7 +3581,7 @@ msgstr "Filter stiskanja za program autoar"
 msgid "Compression filter used when compressing attached directories with autoar."
 msgstr "Filter stiskanja, ki je v uporabi za stiskanje vsebine map s programom autoar."
 
-#: ../data/org.gnome.evolution.shell.gschema.xml.in.h:11 ../src/shell/e-shell.c:2036
+#: ../data/org.gnome.evolution.shell.gschema.xml.in.h:11 ../src/shell/e-shell.c:2047
 msgid "Start in offline mode"
 msgstr "Začni v načinu brez povezave"
 
@@ -3941,7 +3941,7 @@ msgstr "Sestavi sporočilo"
 #: ../data/org.gnome.Evolution.desktop.in.in.h:8
 #: ../data/org.gnome.Evolution.metainfo.xml.in.in.h:27 ../src/e-util/e-name-selector-dialog.c:424
 #: ../src/modules/addressbook/e-book-shell-backend.c:257
-#: ../src/modules/addressbook/e-book-shell-view.c:448
+#: ../src/modules/addressbook/e-book-shell-view.c:453
 msgid "Contacts"
 msgstr "Stiki"
 
@@ -4356,7 +4356,7 @@ msgid ""
 msgstr "Seznam stikov »{0}« že obstaja na tem seznamu. Ali ga želite vseeno dodati?"
 
 #: ../src/addressbook/addressbook.error.xml.h:39
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1598
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1657
 msgid "Failed to delete contact"
 msgstr "Izbris stika je spodletel"
 
@@ -4449,8 +4449,8 @@ msgstr "Stik »{0}« v imeniku »{1}« že obstaja. ALi želite raje dodati kopi
 #: ../src/addressbook/gui/widgets/eab-contact-merging.c:601
 #: ../src/addressbook/gui/widgets/eab-contact-merging.c:869
 #: ../src/addressbook/gui/widgets/eab-gui-util.c:270
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1678
-#: ../src/calendar/calendar.error.xml.h:190 ../src/calendar/gui/comp-util.c:3980
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1737
+#: ../src/calendar/calendar.error.xml.h:190 ../src/calendar/gui/comp-util.c:3950
 #: ../src/calendar/gui/e-cal-dialogs.c:930
 #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:322
 #: ../src/composer/e-composer-actions.c:248 ../src/e-util/e-activity-bar.c:347
@@ -4559,7 +4559,7 @@ msgstr "Možnosti"
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:4614
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor-certificate.c:370
 #: ../src/addressbook/gui/widgets/eab-contact-merging.c:872
-#: ../src/calendar/calendar.error.xml.h:56 ../src/calendar/gui/comp-util.c:3983
+#: ../src/calendar/calendar.error.xml.h:56 ../src/calendar/gui/comp-util.c:3953
 #: ../src/calendar/gui/e-comp-editor.c:2398 ../src/composer/e-composer-actions.c:248
 #: ../src/composer/e-composer-actions.c:423 ../src/e-util/e-attachment-store.c:815
 #: ../src/e-util/e-attachment-store.c:822 ../src/e-util/e-mail-signature-script-dialog.c:334
@@ -4863,7 +4863,7 @@ msgstr "Delovno mesto"
 #: ../src/addressbook/gui/contact-editor/contact-editor.ui.h:75
 #: ../src/addressbook/gui/widgets/eab-contact-formatter.c:70
 #: ../src/addressbook/gui/widgets/eab-contact-formatter.c:1187
-#: ../src/addressbook/gui/widgets/e-bulk-edit-contacts.c:548 ../src/calendar/gui/comp-util.c:1938
+#: ../src/addressbook/gui/widgets/e-bulk-edit-contacts.c:548 ../src/calendar/gui/comp-util.c:1895
 msgid "Other"
 msgstr "Drugi"
 
@@ -5869,7 +5869,7 @@ msgstr "se konča z"
 
 #: ../src/addressbook/gui/widgets/addresstypes.xml.h:10 ../src/calendar/gui/caltypes.xml.in.h:15
 #: ../src/calendar/gui/memotypes.xml.in.h:13 ../src/calendar/gui/tasktypes.xml.in.h:24
-#: ../src/e-util/e-categories-selector.c:347
+#: ../src/e-util/e-categories-selector.c:345
 msgid "Category"
 msgstr "Kategorija"
 
@@ -6540,11 +6540,11 @@ msgstr "Poiščite stik."
 msgid "There are no items to show in this view."
 msgstr "V tem pogledu ni predmetov za prikaz."
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:291
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:348
 msgid "No contacts"
 msgstr "Ni stikov"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:294
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:351
 #, c-format
 msgid "%u contact"
 msgid_plural "%u contacts"
@@ -6553,68 +6553,68 @@ msgstr[1] "%u stik"
 msgstr[2] "%u stika"
 msgstr[3] "%u stiki"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:706
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:765
 msgid "Cut selected contacts to the clipboard"
 msgstr "Izreži izbrane stike v odložišče"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:712
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:771
 msgid "Copy selected contacts to the clipboard"
 msgstr "Kopiraj izbrane stike v odložišče"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:718
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:777
 msgid "Paste contacts from the clipboard"
 msgstr "Prilepi stike iz odložišča"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:724
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:783
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:1219
 msgid "Delete selected contacts"
 msgstr "Izbriši izbrane stike"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:730
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:789
 msgid "Select all visible contacts"
 msgstr "Izberi vse vidne stike"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1105
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1126
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1164
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1185
 msgid "Failed to get contacts with unknown error"
 msgstr "Stikov ni bilo mogoče dobiti ob neznani napaki"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1304 ../src/calendar/gui/print.c:3988
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1363 ../src/calendar/gui/print.c:3988
 #, c-format
 msgid "Page %d/%d"
 msgstr "Stran %d od %d"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1515
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1574
 msgid "Loading contacts…"
 msgstr "Nalaganje stikov …"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1646
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1705
 msgid "Are you sure you want to delete these contact lists?"
 msgstr "Ali ste prepričani, da želite izbrisati sezname stikov?"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1650
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1709
 msgid "Are you sure you want to delete this contact list?"
 msgstr "Ali ste prepričani, da želite izbrisati seznam stikov?"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1654
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1713
 #, c-format
 msgid "Are you sure you want to delete this contact list (%s)?"
 msgstr "Ali ste prepričani, da želite izbrisati seznam stikov (%s)?"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1660
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1719
 msgid "Are you sure you want to delete these contacts?"
 msgstr "Ali ste prepričani, da želite izbrisati te stike?"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1664
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1723
 msgid "Are you sure you want to delete this contact?"
 msgstr "Ali ste prepričani, da želite izbrisati ta stik?"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1668
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1727
 #, c-format
 msgid "Are you sure you want to delete this contact (%s)?"
 msgstr "Ali ste prepričani, da želite izbrisati stik (%s)?"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1679
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1738
 #: ../src/calendar/gui/e-comp-editor.c:2274 ../src/e-util/e-accounts-window.c:1760
 #: ../src/e-util/e-webdav-browser.c:2889 ../src/e-util/evolution-source-viewer.c:790
 #: ../src/mail/e-mail-account-manager.c:717
@@ -6625,7 +6625,7 @@ msgid "_Delete"
 msgstr "_Izbriši"
 
 #. Translators: This is shown for > 5 contacts.
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1855
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1914
 #, c-format
 msgid ""
 "Opening %d contacts will open %d new windows as well.\n"
@@ -6646,11 +6646,11 @@ msgstr[3] ""
 "Odpiranje %d stikov bo odprlo %d nova okna.\n"
 "Ali zares želite prikazati vse te stike?"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1863
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1922
 msgid "_Don’t Display"
 msgstr "_Ne pokaži"
 
-#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1864
+#: ../src/addressbook/gui/widgets/e-addressbook-view.c:1923
 msgid "Display _All Contacts"
 msgstr "Pokaži _vse stike"
 
@@ -7082,7 +7082,7 @@ msgstr "Srečanje ste spremenili, vendar ga še niste shranili."
 msgid "_Save Changes"
 msgstr "_Shrani spremembe"
 
-#: ../src/calendar/calendar.error.xml.h:40 ../src/composer/mail-composer.error.xml.h:15
+#: ../src/calendar/calendar.error.xml.h:40 ../src/composer/mail-composer.error.xml.h:22
 msgid "_Discard Changes"
 msgstr "_Prezri spremembe"
 
@@ -7119,7 +7119,7 @@ msgid "Email invitations will be sent to all participants and allow them to repl
 msgstr ""
 "Povabila bodo po elektronski pošti poslana vsem sodelujočim in jim bodo omogočila odgovor."
 
-#: ../src/calendar/calendar.error.xml.h:49 ../src/composer/mail-composer.error.xml.h:40
+#: ../src/calendar/calendar.error.xml.h:49 ../src/composer/mail-composer.error.xml.h:44
 #: ../src/mail/mail.error.xml.h:8
 #: ../src/plugins/attachment-reminder/org-gnome-attachment-reminder.error.xml.h:5
 msgid "_Send"
@@ -7621,12 +7621,12 @@ msgstr "Razvrstitev"
 msgid "Public"
 msgstr "Javno"
 
-#: ../src/calendar/gui/caltypes.xml.in.h:10 ../src/calendar/gui/comp-util.c:3196
+#: ../src/calendar/gui/caltypes.xml.in.h:10 ../src/calendar/gui/comp-util.c:3166
 #: ../src/calendar/gui/e-cal-model.c:462 ../src/calendar/gui/memotypes.xml.in.h:11
 msgid "Private"
 msgstr "Zasebno"
 
-#: ../src/calendar/gui/caltypes.xml.in.h:11 ../src/calendar/gui/comp-util.c:3199
+#: ../src/calendar/gui/caltypes.xml.in.h:11 ../src/calendar/gui/comp-util.c:3169
 #: ../src/calendar/gui/e-cal-model.c:464 ../src/calendar/gui/memotypes.xml.in.h:12
 #: ../src/e-util/e-html-editor-page-dialog.c:97
 msgid "Confidential"
@@ -7692,7 +7692,7 @@ msgstr "Povzetek vsebuje"
 msgid "Description Contains"
 msgstr "Opis vsebuje"
 
-#: ../src/calendar/gui/comp-util.c:1589 ../src/calendar/gui/comp-util.c:3326
+#: ../src/calendar/gui/comp-util.c:1546 ../src/calendar/gui/comp-util.c:3296
 #: ../src/calendar/importers/icalendar-importer.c:1540
 #: ../src/modules/itip-formatter/itip-view.c:3263
 #, c-format
@@ -7703,92 +7703,92 @@ msgstr[1] "s skupno %d gostom"
 msgstr[2] "s skupno %d gostoma"
 msgstr[3] "s skupno %d gosti"
 
-#: ../src/calendar/gui/comp-util.c:1648
+#: ../src/calendar/gui/comp-util.c:1605
 #, c-format
 msgid "Comments: %s"
 msgstr "Opombe: %s:"
 
-#: ../src/calendar/gui/comp-util.c:1662 ../src/calendar/gui/comp-util.c:1665
+#: ../src/calendar/gui/comp-util.c:1619 ../src/calendar/gui/comp-util.c:1622
 msgctxt "iCalendarStatus"
 msgid "None"
 msgstr "Brez"
 
-#: ../src/calendar/gui/comp-util.c:1663
+#: ../src/calendar/gui/comp-util.c:1620
 msgctxt "iCalendarStatus"
 msgid "Tentative"
 msgstr "Začasno"
 
-#: ../src/calendar/gui/comp-util.c:1664
+#: ../src/calendar/gui/comp-util.c:1621
 msgctxt "iCalendarStatus"
 msgid "Confirmed"
 msgstr "Potrjeno"
 
-#: ../src/calendar/gui/comp-util.c:1666
+#: ../src/calendar/gui/comp-util.c:1623
 msgctxt "iCalendarStatus"
 msgid "Draft"
 msgstr "Osnutek"
 
-#: ../src/calendar/gui/comp-util.c:1667
+#: ../src/calendar/gui/comp-util.c:1624
 msgctxt "iCalendarStatus"
 msgid "Final"
 msgstr "Končno"
 
-#: ../src/calendar/gui/comp-util.c:1668
+#: ../src/calendar/gui/comp-util.c:1625
 msgctxt "iCalendarStatus"
 msgid "Not Started"
 msgstr "Ni začeto"
 
-#: ../src/calendar/gui/comp-util.c:1669
+#: ../src/calendar/gui/comp-util.c:1626
 msgctxt "iCalendarStatus"
 msgid "Needs Action"
 msgstr "Zahteva dejanje"
 
-#: ../src/calendar/gui/comp-util.c:1670
+#: ../src/calendar/gui/comp-util.c:1627
 msgctxt "iCalendarStatus"
 msgid "In Progress"
 msgstr "V teku"
 
-#: ../src/calendar/gui/comp-util.c:1671
+#: ../src/calendar/gui/comp-util.c:1628
 msgctxt "iCalendarStatus"
 msgid "Completed"
 msgstr "Končano"
 
-#: ../src/calendar/gui/comp-util.c:1672
+#: ../src/calendar/gui/comp-util.c:1629
 msgctxt "iCalendarStatus"
 msgid "Cancelled"
 msgstr "Preklicano"
 
-#: ../src/calendar/gui/comp-util.c:1933 ../src/calendar/gui/e-meeting-list-view.c:181
+#: ../src/calendar/gui/comp-util.c:1890 ../src/calendar/gui/e-meeting-list-view.c:181
 #: ../src/calendar/gui/e-meeting-store.c:166 ../src/calendar/gui/e-meeting-store.c:189
 #: ../src/modules/itip-formatter/itip-view.c:7867
 msgid "Accepted"
 msgstr "Sprejeto"
 
-#: ../src/calendar/gui/comp-util.c:1934 ../src/calendar/gui/e-meeting-list-view.c:182
+#: ../src/calendar/gui/comp-util.c:1891 ../src/calendar/gui/e-meeting-list-view.c:182
 #: ../src/calendar/gui/e-meeting-store.c:168 ../src/calendar/gui/e-meeting-store.c:191
 #: ../src/modules/itip-formatter/itip-view.c:7873
 msgid "Declined"
 msgstr "Odklonjeno"
 
-#: ../src/calendar/gui/comp-util.c:1935 ../src/calendar/gui/e-meeting-list-view.c:183
+#: ../src/calendar/gui/comp-util.c:1892 ../src/calendar/gui/e-meeting-list-view.c:183
 #: ../src/calendar/gui/e-meeting-store.c:170 ../src/calendar/gui/e-meeting-store.c:193
 #: ../src/calendar/gui/e-meeting-time-sel.c:522
 msgid "Tentative"
 msgstr "Začasno"
 
-#: ../src/calendar/gui/comp-util.c:1936 ../src/calendar/gui/e-meeting-list-view.c:184
+#: ../src/calendar/gui/comp-util.c:1893 ../src/calendar/gui/e-meeting-list-view.c:184
 #: ../src/calendar/gui/e-meeting-store.c:172 ../src/calendar/gui/e-meeting-store.c:195
 #: ../src/modules/itip-formatter/itip-view.c:7876
 msgid "Delegated"
 msgstr "Pooblaščeno zastopanje"
 
-#: ../src/calendar/gui/comp-util.c:1937
+#: ../src/calendar/gui/comp-util.c:1894
 msgid "Needs action"
 msgstr "Zahteva dejanje"
 
 #. Translators: 'Status' here means the state of the attendees, the resulting string will be in a form:
 #. * Status: Accepted: X   Declined: Y   ...
-#: ../src/calendar/gui/comp-util.c:2002 ../src/calendar/gui/e-cal-table-events.c:28
+#: ../src/calendar/gui/comp-util.c:1959 ../src/calendar/gui/e-cal-table-events.c:28
 #: ../src/calendar/gui/e-cal-table-memos.c:25 ../src/calendar/gui/e-cal-table-tasks.c:29
 #: ../src/calendar/gui/e-meeting-list-view.c:672 ../src/calendar/gui/tasktypes.xml.in.h:8
 #: ../src/mail/e-message-list.c:2529 ../src/mail/e-message-list.c:2530
@@ -7798,7 +7798,7 @@ msgid "Status"
 msgstr "Stanje"
 
 #. String to use in 12-hour time format for times in the morning.
-#: ../src/calendar/gui/comp-util.c:2067 ../src/calendar/gui/e-cal-time-column.c:1173
+#: ../src/calendar/gui/comp-util.c:2024 ../src/calendar/gui/e-cal-time-column.c:1173
 #: ../src/calendar/gui/e-day-view.c:1055 ../src/calendar/gui/e-to-do-pane.c:261
 #: ../src/calendar/gui/print.c:1109 ../src/calendar/gui/print.c:1128
 #: ../src/calendar/gui/print.c:2706 ../src/calendar/gui/print.c:2726
@@ -7807,7 +7807,7 @@ msgid "am"
 msgstr "dop"
 
 #. String to use in 12-hour time format for times in the afternoon.
-#: ../src/calendar/gui/comp-util.c:2071 ../src/calendar/gui/e-cal-time-column.c:1174
+#: ../src/calendar/gui/comp-util.c:2028 ../src/calendar/gui/e-cal-time-column.c:1174
 #: ../src/calendar/gui/e-day-view.c:1055 ../src/calendar/gui/e-to-do-pane.c:265
 #: ../src/calendar/gui/print.c:1114 ../src/calendar/gui/print.c:1130
 #: ../src/calendar/gui/print.c:2711 ../src/calendar/gui/print.c:2728
@@ -7815,154 +7815,154 @@ msgstr "dop"
 msgid "pm"
 msgstr "pop"
 
-#: ../src/calendar/gui/comp-util.c:2100 ../src/calendar/gui/comp-util.c:2104
-#: ../src/calendar/gui/comp-util.c:2218 ../src/calendar/gui/e-cal-component-widget.c:632
+#: ../src/calendar/gui/comp-util.c:2057 ../src/calendar/gui/comp-util.c:2061
+#: ../src/calendar/gui/comp-util.c:2175 ../src/calendar/gui/e-cal-component-widget.c:620
 #: ../src/calendar/gui/e-comp-editor.c:1347
 msgid "No Summary"
 msgstr "Brez povzetka"
 
 #. Translators: It will display "Organizer: NameOfTheUser <email@ofuser.com>"
-#: ../src/calendar/gui/comp-util.c:2229
+#: ../src/calendar/gui/comp-util.c:2186
 #, c-format
 msgid "Organizer: %s <%s>"
 msgstr "Organizator: %s <%s>"
 
 #. Translators: It will display "Organizer: NameOfTheUser"
-#: ../src/calendar/gui/comp-util.c:2232
+#: ../src/calendar/gui/comp-util.c:2189
 #, c-format
 msgid "Organizer: %s"
 msgstr "Organizator: %s"
 
 #. Translators: It will display "Location: PlaceOfTheMeeting"
 #. Translators: It will display "Location: LocationOfTheAppointment"
-#: ../src/calendar/gui/comp-util.c:2247 ../src/calendar/gui/e-meeting-time-sel.c:2701
+#: ../src/calendar/gui/comp-util.c:2204 ../src/calendar/gui/e-meeting-time-sel.c:2701
 #: ../src/calendar/gui/e-to-do-pane.c:394 ../src/calendar/gui/print.c:3617
 #, c-format
 msgid "Location: %s"
 msgstr "Mesto: %s"
 
 #. Translators: It will display "Start: ActualStartDateAndTime (DurationOfTheMeeting)"
-#: ../src/calendar/gui/comp-util.c:2302
+#: ../src/calendar/gui/comp-util.c:2259
 #, c-format
 msgid "Start: %s (%s)"
 msgstr "Začni: %s (%s)"
 
 #. Translators: It will display "Start: ActualStartDateAndTime"
 #. Translators: It will display "Start: StartDateAndTime"
-#: ../src/calendar/gui/comp-util.c:2306 ../src/calendar/gui/e-to-do-pane.c:424
+#: ../src/calendar/gui/comp-util.c:2263 ../src/calendar/gui/e-to-do-pane.c:424
 #, c-format
 msgid "Start: %s"
 msgstr "Začetek: %s"
 
 #. Translators: It's for a task due date, it will display "Due: DateAndTime"
 #. Translators: It will display "Due: DueDateAndTime"
-#: ../src/calendar/gui/comp-util.c:2341 ../src/calendar/gui/e-to-do-pane.c:446
+#: ../src/calendar/gui/comp-util.c:2298 ../src/calendar/gui/e-to-do-pane.c:446
 #, c-format
 msgid "Due: %s"
 msgstr "Zapade: %s"
 
 #. Translators: It's for a task completed date, it will display "Completed: DateAndTime"
 #. Translators: It will display "Completed: DateAndTimeWhenCompleted"
-#: ../src/calendar/gui/comp-util.c:2366 ../src/calendar/gui/e-to-do-pane.c:460
+#: ../src/calendar/gui/comp-util.c:2323 ../src/calendar/gui/e-to-do-pane.c:460
 #, c-format
 msgid "Completed: %s"
 msgstr "Končano: %s"
 
-#: ../src/calendar/gui/comp-util.c:2403 ../src/calendar/gui/e-to-do-pane.c:632
+#: ../src/calendar/gui/comp-util.c:2360 ../src/calendar/gui/e-to-do-pane.c:632
 #: ../src/e-util/e-misc-utils.c:4352 ../src/e-util/e-web-view.c:4262
 msgid "…"
 msgstr "…"
 
 #. Translators: Default attachment filename.
-#: ../src/calendar/gui/comp-util.c:2674 ../src/e-util/e-attachment.c:2526
+#: ../src/calendar/gui/comp-util.c:2631 ../src/e-util/e-attachment.c:2526
 #: ../src/e-util/e-attachment.c:3091 ../src/e-util/e-attachment.c:3649
 #: ../src/e-util/e-attachment-store.c:881
 msgid "attachment.dat"
 msgstr "priloga.dat"
 
-#: ../src/calendar/gui/comp-util.c:2977 ../src/e-util/e-filter-rule.c:1027
+#: ../src/calendar/gui/comp-util.c:2934 ../src/e-util/e-filter-rule.c:1027
 #: ../src/mail/e-mail-config-page.c:102
 msgid "Untitled"
 msgstr "Neimenovano"
 
-#: ../src/calendar/gui/comp-util.c:2990
+#: ../src/calendar/gui/comp-util.c:2947
 #: ../src/modules/cal-config-weather/evolution-cal-config-weather.c:245
 #: ../src/modules/itip-formatter/itip-view.c:2301 ../src/modules/itip-formatter/itip-view.c:2522
 msgid "Location:"
 msgstr "Mesto:"
 
-#: ../src/calendar/gui/comp-util.c:3023 ../src/modules/itip-formatter/itip-view.c:2302
+#: ../src/calendar/gui/comp-util.c:2980 ../src/modules/itip-formatter/itip-view.c:2302
 #: ../src/modules/itip-formatter/itip-view.c:2525
 msgid "GEO Location:"
 msgstr "Geolokacija:"
 
-#: ../src/calendar/gui/comp-util.c:3048 ../src/modules/itip-formatter/itip-view.c:2310
+#: ../src/calendar/gui/comp-util.c:3005 ../src/modules/itip-formatter/itip-view.c:2310
 #: ../src/modules/itip-formatter/itip-view.c:2448 ../src/modules/itip-formatter/itip-view.c:2549
 msgid "Comment:"
 msgstr "Opomba:"
 
-#: ../src/calendar/gui/comp-util.c:3066
+#: ../src/calendar/gui/comp-util.c:3023
 msgid "Start Date:"
 msgstr "Datum začetka:"
 
-#: ../src/calendar/gui/comp-util.c:3078
+#: ../src/calendar/gui/comp-util.c:3035
 msgid "End Date:"
 msgstr "Končni datum:"
 
-#: ../src/calendar/gui/comp-util.c:3090 ../src/modules/itip-formatter/itip-view.c:2306
+#: ../src/calendar/gui/comp-util.c:3047 ../src/modules/itip-formatter/itip-view.c:2306
 #: ../src/modules/itip-formatter/itip-view.c:2537
 msgid "Recurs:"
 msgstr "Ponavljajoče:"
 
-#: ../src/calendar/gui/comp-util.c:3099
+#: ../src/calendar/gui/comp-util.c:3056
 msgid "Due Date:"
 msgstr "Datum zapadlosti:"
 
-#: ../src/calendar/gui/comp-util.c:3116 ../src/modules/itip-formatter/itip-view.c:2308
+#: ../src/calendar/gui/comp-util.c:3073 ../src/modules/itip-formatter/itip-view.c:2308
 #: ../src/modules/itip-formatter/itip-view.c:2543
 msgid "Estimated duration:"
 msgstr "Ocenjeno trajanje:"
 
-#: ../src/calendar/gui/comp-util.c:3132 ../src/modules/itip-formatter/itip-view.c:2309
+#: ../src/calendar/gui/comp-util.c:3089 ../src/modules/itip-formatter/itip-view.c:2309
 #: ../src/modules/itip-formatter/itip-view.c:2546
 msgid "Status:"
 msgstr "Stanje:"
 
-#: ../src/calendar/gui/comp-util.c:3140 ../src/modules/itip-formatter/itip-view.c:2311
+#: ../src/calendar/gui/comp-util.c:3097 ../src/modules/itip-formatter/itip-view.c:2311
 #: ../src/modules/itip-formatter/itip-view.c:2552
 msgid "Categories:"
 msgstr "Kategorije:"
 
-#: ../src/calendar/gui/comp-util.c:3183 ../src/calendar/gui/tasktypes.xml.in.h:20
+#: ../src/calendar/gui/comp-util.c:3153 ../src/calendar/gui/tasktypes.xml.in.h:20
 msgid "High"
 msgstr "Visoka"
 
-#: ../src/calendar/gui/comp-util.c:3185 ../src/calendar/gui/tasktypes.xml.in.h:21
+#: ../src/calendar/gui/comp-util.c:3155 ../src/calendar/gui/tasktypes.xml.in.h:21
 msgid "Normal"
 msgstr "Običajno"
 
-#: ../src/calendar/gui/comp-util.c:3187 ../src/calendar/gui/tasktypes.xml.in.h:22
+#: ../src/calendar/gui/comp-util.c:3157 ../src/calendar/gui/tasktypes.xml.in.h:22
 msgid "Low"
 msgstr "nizka"
 
-#: ../src/calendar/gui/comp-util.c:3189
+#: ../src/calendar/gui/comp-util.c:3159
 msgid "Priority:"
 msgstr "Prednost:"
 
-#: ../src/calendar/gui/comp-util.c:3207
+#: ../src/calendar/gui/comp-util.c:3177
 msgid "Classification:"
 msgstr "Razvrstitev:"
 
-#: ../src/calendar/gui/comp-util.c:3220
+#: ../src/calendar/gui/comp-util.c:3190
 msgid "Organizer:"
 msgstr "Organizator:"
 
-#: ../src/calendar/gui/comp-util.c:3262 ../src/modules/itip-formatter/itip-view.c:2312
+#: ../src/calendar/gui/comp-util.c:3232 ../src/modules/itip-formatter/itip-view.c:2312
 #: ../src/modules/itip-formatter/itip-view.c:2555
 msgid "Attendees:"
 msgstr "Navzoči:"
 
-#: ../src/calendar/gui/comp-util.c:3386
+#: ../src/calendar/gui/comp-util.c:3356
 msgid "Web Page:"
 msgstr "Spletna stran:"
 
@@ -8150,37 +8150,37 @@ msgstr "_Datum začetka:"
 msgid "_Categories"
 msgstr "_Kategorije"
 
-#: ../src/calendar/gui/e-cal-component-widget.c:632
+#: ../src/calendar/gui/e-cal-component-widget.c:620
 msgid "Saving…"
 msgstr "Poteka shranjevanje …"
 
-#: ../src/calendar/gui/e-cal-component-widget.c:669
+#: ../src/calendar/gui/e-cal-component-widget.c:657
 #, c-format
 msgctxt "CalComponentWidgetA11yName"
 msgid "Task: %s"
 msgstr "Naloga: %s"
 
-#: ../src/calendar/gui/e-cal-component-widget.c:671
+#: ../src/calendar/gui/e-cal-component-widget.c:659
 #, c-format
 msgctxt "CalComponentWidgetA11yName"
 msgid "Memo: %s"
 msgstr "Opomnik: %s"
 
-#: ../src/calendar/gui/e-cal-component-widget.c:673
+#: ../src/calendar/gui/e-cal-component-widget.c:661
 #, c-format
 msgctxt "CalComponentWidgetA11yName"
 msgid "Event: %s"
 msgstr "Dogodek: %s"
 
-#: ../src/calendar/gui/e-cal-component-widget.c:679
+#: ../src/calendar/gui/e-cal-component-widget.c:667
 msgid "It has reminders."
 msgstr "Ima opomnike."
 
-#: ../src/calendar/gui/e-cal-component-widget.c:682
+#: ../src/calendar/gui/e-cal-component-widget.c:670
 msgid "It has recurrences."
 msgstr "Ima ponovitve."
 
-#: ../src/calendar/gui/e-cal-component-widget.c:685
+#: ../src/calendar/gui/e-cal-component-widget.c:673
 msgid "It is a meeting."
 msgstr "Je srečanje."
 
@@ -12872,6 +12872,10 @@ msgstr ""
 "Zapiranje okna sestavljalnika bo trajno izbrisalo sporočilo, razen če ga shranite v mapo "
 "Osnutki. V tem primeru boste lahko sporočilo kasneje dokončali in poslali."
 
+#: ../src/composer/mail-composer.error.xml.h:15
+msgid "_Discard Message"
+msgstr "_Zavrni sporočilo"
+
 #. Response codes were chosen somewhat arbitrarily.
 #: ../src/composer/mail-composer.error.xml.h:17
 msgid "_Continue Editing"
@@ -12886,10 +12890,28 @@ msgid "Are you sure you want to discard the message you are composing?"
 msgstr "Ali ste prepričani, da želite opustiti sporočilo, ki ga pripravljate?"
 
 #: ../src/composer/mail-composer.error.xml.h:20
+msgid "Are you sure you want to discard the changes to the draft, titled “{0}”, you are editing?"
+msgstr ""
+"Ali ste prepričani, da želite zavreči spremembe v osnutku z naslovom »{0}«, ki ga trenutno "
+"urejate?"
+
+#: ../src/composer/mail-composer.error.xml.h:21
+msgid ""
+"Closing this composer window will discard the changes you made to the draft. Its last saved "
+"version will remain in your Drafts folder."
+msgstr ""
+"Če zaprete to okno urejevalnika, se bodo spremembe, ki ste jih vnesli v osnutek, izgubile. "
+"Zadnja shranjena različica bo ostala v mapi Osnutki."
+
+#: ../src/composer/mail-composer.error.xml.h:23
+msgid "Are you sure you want to discard the changes to the draft you are editing?"
+msgstr "Ali ste prepričani, da želite zavreči spremembe v osnutku, ki ga urejate?"
+
+#: ../src/composer/mail-composer.error.xml.h:24
 msgid "Could not create message."
 msgstr "Ni mogoče ustvariti sporočila."
 
-#: ../src/composer/mail-composer.error.xml.h:21
+#: ../src/composer/mail-composer.error.xml.h:25
 msgid ""
 "You may need to select different mail options.\n"
 "\n"
@@ -12899,59 +12921,59 @@ msgstr ""
 "\n"
 "Podrobnosti napake: {0}"
 
-#: ../src/composer/mail-composer.error.xml.h:24
+#: ../src/composer/mail-composer.error.xml.h:28
 msgid "Could not read signature file “{0}”."
 msgstr "Ni mogoče prebrati datoteke podpisa »{0}«.."
 
-#: ../src/composer/mail-composer.error.xml.h:25
+#: ../src/composer/mail-composer.error.xml.h:29
 msgid "All accounts have been removed."
 msgstr "Vsi računi so bili odstranjeni."
 
-#: ../src/composer/mail-composer.error.xml.h:26
+#: ../src/composer/mail-composer.error.xml.h:30
 msgid "You need to configure an account before you can compose mail."
 msgstr "Pred sestavljanjem pošte morate nastaviti račun."
 
-#: ../src/composer/mail-composer.error.xml.h:27
+#: ../src/composer/mail-composer.error.xml.h:31
 msgid "An error occurred while saving to your Outbox folder."
 msgstr "Prišlo je do napake med shranjevanjem v osebno mapo poslane pošte."
 
-#: ../src/composer/mail-composer.error.xml.h:28
+#: ../src/composer/mail-composer.error.xml.h:32
 msgid "The reported error was “{0}”. The message has not been sent."
 msgstr "Javljena napaka je »{0}«. Sporočilo ni bilo poslano."
 
-#: ../src/composer/mail-composer.error.xml.h:29
+#: ../src/composer/mail-composer.error.xml.h:33
 msgid "An error occurred while saving to your Drafts folder."
 msgstr "Prišlo je do napake med shranjevanjem v mapo Osnutki"
 
-#: ../src/composer/mail-composer.error.xml.h:30
+#: ../src/composer/mail-composer.error.xml.h:34
 msgid "The reported error was “{0}”. The message has most likely not been saved."
 msgstr "Javljena napaka je »{0}«. Sporočilo najverjetneje ni bilo shranjeno."
 
-#: ../src/composer/mail-composer.error.xml.h:31
+#: ../src/composer/mail-composer.error.xml.h:35
 msgid "An error occurred while sending. How do you want to proceed?"
 msgstr "Prišlo je do napake med pošiljanje. Kako želite nadaljevati?"
 
-#: ../src/composer/mail-composer.error.xml.h:32 ../src/mail/mail.error.xml.h:181
+#: ../src/composer/mail-composer.error.xml.h:36 ../src/mail/mail.error.xml.h:181
 msgid "The reported error was “{0}”."
 msgstr "Javljena napaka je »{0}«."
 
-#: ../src/composer/mail-composer.error.xml.h:33
+#: ../src/composer/mail-composer.error.xml.h:37
 msgid "_Save to Outbox"
 msgstr "_Shrani v mapo odhodne pošte"
 
-#: ../src/composer/mail-composer.error.xml.h:34 ../src/e-util/e-collection-account-wizard.c:718
+#: ../src/composer/mail-composer.error.xml.h:38 ../src/e-util/e-collection-account-wizard.c:718
 msgid "_Try Again"
 msgstr "_Poskusi znova"
 
-#: ../src/composer/mail-composer.error.xml.h:35
+#: ../src/composer/mail-composer.error.xml.h:39
 msgid "Your message was sent, but an error occurred during post-processing."
 msgstr "Sporočilo je poslano, vendar je prišlo do napake med obdelavo."
 
-#: ../src/composer/mail-composer.error.xml.h:36
+#: ../src/composer/mail-composer.error.xml.h:40
 msgid "Saving message to Outbox."
 msgstr "Shranjevanje sporočila v mapo odhodne pošte."
 
-#: ../src/composer/mail-composer.error.xml.h:37
+#: ../src/composer/mail-composer.error.xml.h:41
 msgid ""
 "The message will be saved to your local Outbox folder, because the destination service is "
 "currently unavailable. You can send the message by clicking the Send/Receive button in "
@@ -12960,11 +12982,11 @@ msgstr ""
 "Ker ni povezave v omrežje, bo sporočilo shranjeno v krajevni mapi odhodne pošte. Ob povezavi "
 "bo sporočilo mogoče poslati s klikom na gumb Pošlji/Prejmi v orodni vrstici programa."
 
-#: ../src/composer/mail-composer.error.xml.h:38
+#: ../src/composer/mail-composer.error.xml.h:42
 msgid "Are you sure you want to send the message?"
 msgstr "Ali ste prepričani, da želite poslati sporočilo?"
 
-#: ../src/composer/mail-composer.error.xml.h:39
+#: ../src/composer/mail-composer.error.xml.h:43
 msgid ""
 "A keyboard accelerator to send the message has been pressed. Either cancel sending the "
 "message, if it was done by an accident, or send the message."
@@ -12972,82 +12994,82 @@ msgstr ""
 "Pospeševalna tipka za pošiljanje sporočila je bila pritisnjena. Ali prekličite pošiljanje "
 "sporočila, če je bilo pošiljanje sproženo po pomoti, ali pa zares pošljite sporočilo."
 
-#: ../src/composer/mail-composer.error.xml.h:41
+#: ../src/composer/mail-composer.error.xml.h:45
 msgid "Are you sure you want to change the composer format?"
 msgstr "Ali res želite spremeniti oblikovanje sporočila?"
 
-#: ../src/composer/mail-composer.error.xml.h:42
+#: ../src/composer/mail-composer.error.xml.h:46
 msgid ""
 "Switching to Plain Text format will cause the text to lose all the HTML formatting. Do you "
 "want to continue?"
 msgstr "Z izključitvijo načina HTML bo besedilu odstranjeno oblikovanje. Ali želite nadaljevati?"
 
-#: ../src/composer/mail-composer.error.xml.h:43
+#: ../src/composer/mail-composer.error.xml.h:47
 msgid "_Don’t lose formatting"
 msgstr "_Ne odstrani oblikovanja"
 
-#: ../src/composer/mail-composer.error.xml.h:44
+#: ../src/composer/mail-composer.error.xml.h:48
 msgid "Lose _formatting"
 msgstr "Odstrani _oblikovanje"
 
-#: ../src/composer/mail-composer.error.xml.h:45
+#: ../src/composer/mail-composer.error.xml.h:49
 msgid "An error occurred while saving to your Templates folder."
 msgstr "Prišlo je do napake med shranjevanjem sporočila v mapo Osnutkov"
 
-#: ../src/composer/mail-composer.error.xml.h:46
+#: ../src/composer/mail-composer.error.xml.h:50
 msgid "Are you sure you want to convert the message into a meeting?"
 msgstr "Ali ste prepričani, da želite pretvoriti sporočilo v dogodek?"
 
-#: ../src/composer/mail-composer.error.xml.h:47
+#: ../src/composer/mail-composer.error.xml.h:51
 msgid ""
 "By converting the message into the meeting the composed message will be closed and the changes "
 "being done discarded."
 msgstr ""
 "S pretvarjanjem sporočila v vpis sestanka bo okno sporočilo zaprto, spremembe pa zavržene."
 
-#: ../src/composer/mail-composer.error.xml.h:48
+#: ../src/composer/mail-composer.error.xml.h:52
 msgid "Convert to _Meeting"
 msgstr "Pretvori v _srečanje"
 
-#: ../src/composer/mail-composer.error.xml.h:49
+#: ../src/composer/mail-composer.error.xml.h:53
 msgid "Are you sure you want to convert the event into a message?"
 msgstr "Ali ste prepričani, da želite pretvoriti dogodek v sporočilo?"
 
-#: ../src/composer/mail-composer.error.xml.h:50
+#: ../src/composer/mail-composer.error.xml.h:54
 msgid ""
 "By converting the event into the message the editing window will be closed and the changes "
 "being done discarded."
 msgstr "S pretvarjanjem dogodka v sporočilo bo okno sporočilo zaprto, spremembe pa zavržene."
 
-#: ../src/composer/mail-composer.error.xml.h:51
+#: ../src/composer/mail-composer.error.xml.h:55
 msgid "Convert to _Message"
 msgstr "Pretvori v _sporočilo"
 
-#: ../src/composer/mail-composer.error.xml.h:52
+#: ../src/composer/mail-composer.error.xml.h:56
 msgid "Are you sure you want to convert the memo into a message?"
 msgstr "Ali ste prepričani, da želite pretvoriti opomnik v sporočilo?"
 
-#: ../src/composer/mail-composer.error.xml.h:53
+#: ../src/composer/mail-composer.error.xml.h:57
 msgid ""
 "By converting the memo into the message the editing window will be closed and the changes "
 "being done discarded."
 msgstr "S pretvarjanjem opomnika v sporočilo bo okno sporočilo zaprto, spremembe pa zavržene."
 
-#: ../src/composer/mail-composer.error.xml.h:54
+#: ../src/composer/mail-composer.error.xml.h:58
 msgid "Are you sure you want to convert the task into a message?"
 msgstr "Ali ste prepričani, da želite pretvoriti nalogo v sporočilo?"
 
-#: ../src/composer/mail-composer.error.xml.h:55
+#: ../src/composer/mail-composer.error.xml.h:59
 msgid ""
 "By converting the task into the message the editing window will be closed and the changes "
 "being done discarded."
 msgstr "S pretvarjanjem naloge v sporočilo bo okno sporočilo zaprto, spremembe pa zavržene."
 
-#: ../src/composer/mail-composer.error.xml.h:56
+#: ../src/composer/mail-composer.error.xml.h:60
 msgid "Something has gone wrong when editing the message"
 msgstr "Prišlo je do napake med urejanjem sporočila"
 
-#: ../src/composer/mail-composer.error.xml.h:57
+#: ../src/composer/mail-composer.error.xml.h:61
 msgid ""
 "A WebKitWebProcess crashed when editing the message. You can try again by closing the composer "
 "window and opening a new one. If the issue persists, please file a bug report in GNOME GitLab."
@@ -13056,15 +13078,15 @@ msgstr ""
 "sestavljalnika in ga zagnati znova. Če se bo napaka še naprej pojavljala, pošljite poročilo o "
 "hrošču na GNOME Gitlab."
 
-#: ../src/composer/mail-composer.error.xml.h:58
+#: ../src/composer/mail-composer.error.xml.h:62
 msgid "An error occurred while creating message composer."
 msgstr "Prišlo je do napake med ustvarjanjem sporočila."
 
-#: ../src/composer/mail-composer.error.xml.h:59
+#: ../src/composer/mail-composer.error.xml.h:63
 msgid "Message Redirection"
 msgstr "Preusmeritev sporočila"
 
-#: ../src/composer/mail-composer.error.xml.h:60
+#: ../src/composer/mail-composer.error.xml.h:64
 msgid ""
 "This message is a redirection, which allows you to change the recipients, subject and other "
 "message attributes, but not the contents of the message."
@@ -13072,11 +13094,11 @@ msgstr ""
 "To sporočilo je preusmeritev, ki vam omogoča, da spremenite prejemnike, zadevo in druge "
 "atribute sporočila, ne pa tudi vsebine sporočila."
 
-#: ../src/composer/mail-composer.error.xml.h:61
+#: ../src/composer/mail-composer.error.xml.h:65
 msgid "Not adding OpenPGP public key into the mail."
 msgstr "Brez dodajanja javnega ključa OpenPGP v pošto."
 
-#: ../src/composer/mail-composer.error.xml.h:62
+#: ../src/composer/mail-composer.error.xml.h:66
 msgid "The OpenPGP public key for “{0}” is too large for the transfer."
 msgstr "Javni ključ OpenPGP za »{0}« je prevelik za prenos."
 
@@ -14004,11 +14026,11 @@ msgctxt "category"
 msgid "_Delete"
 msgstr "_Izbriši"
 
-#: ../src/e-util/e-categories-selector.c:342
+#: ../src/e-util/e-categories-selector.c:340
 msgid "Icon"
 msgstr "Ikona"
 
-#: ../src/e-util/e-category-completion.c:279
+#: ../src/e-util/e-category-completion.c:277
 #, c-format
 msgid "Create category “%s”"
 msgstr "Ustvari kategorijo »%s«"
@@ -22966,7 +22988,7 @@ msgid "Save as vCard"
 msgstr "Shrani kot VCard"
 
 #: ../src/modules/addressbook/e-book-shell-view-actions.c:532
-#: ../src/modules/addressbook/e-book-shell-view.c:669
+#: ../src/modules/addressbook/e-book-shell-view.c:674
 msgid "Retrieving selected contacts…"
 msgstr "Pridobivanje izbranih stikov ..."
 
@@ -23230,23 +23252,23 @@ msgstr "Kontekstni meni adresarja"
 msgid "Contact Context Menu"
 msgstr "Kontekstni meni stika"
 
-#: ../src/modules/addressbook/e-book-shell-view.c:381
+#: ../src/modules/addressbook/e-book-shell-view.c:386
 msgid "_Forward Contacts"
 msgstr "Posreduj _stike"
 
-#: ../src/modules/addressbook/e-book-shell-view.c:383
+#: ../src/modules/addressbook/e-book-shell-view.c:388
 msgid "_Forward Contact"
 msgstr "P_osreduj stik"
 
-#: ../src/modules/addressbook/e-book-shell-view.c:414
+#: ../src/modules/addressbook/e-book-shell-view.c:419
 msgid "_Send Message to Contacts"
 msgstr "_Pošlji sporočilo stikom"
 
-#: ../src/modules/addressbook/e-book-shell-view.c:416
+#: ../src/modules/addressbook/e-book-shell-view.c:421
 msgid "_Send Message to List"
 msgstr "_Pošlji sporočilo seznamu"
 
-#: ../src/modules/addressbook/e-book-shell-view.c:418
+#: ../src/modules/addressbook/e-book-shell-view.c:423
 msgid "_Send Message to Contact"
 msgstr "_Pošlji sporočilo stiku"
 
@@ -27932,13 +27954,13 @@ msgstr "Prikaži del kot stik imenika"
 msgid "Failed to retrieve message content"
 msgstr "Pridobivanje vsebine poročila je spodletelo"
 
-#: ../src/modules/webkit-editor/e-webkit-editor.c:5664
+#: ../src/modules/webkit-editor/e-webkit-editor.c:5666
 #, c-format
 msgid "Ctrl-click to go to the section “%s” of the message"
 msgstr "Kliknite ob pritisnjeni krmilki za skok na del sporočila »%s«"
 
 #. Translators: The "%s" is replaced with a link, constructing a text like: "Ctrl-click to open a link “http://www.example.com”"
-#: ../src/modules/webkit-editor/e-webkit-editor.c:5667
+#: ../src/modules/webkit-editor/e-webkit-editor.c:5669
 #, c-format
 msgid "Ctrl-click to open a link “%s”"
 msgstr "S Ctrl+klikom se odpre povezava »%s«"
@@ -29107,7 +29129,7 @@ msgstr "Za povezavo s ciljnim gostiteljem so zahtevana posebna poverila."
 
 #. Translators: Do NOT translate the five component
 #. * names, they MUST remain in English!
-#: ../src/shell/e-shell.c:2030
+#: ../src/shell/e-shell.c:2041
 msgid ""
 "Start Evolution showing the specified component. Available options are “mail”, “calendar”, "
 "“contacts”, “tasks”, and “memos”"
@@ -29115,43 +29137,43 @@ msgstr ""
 "Zaženi program s privzetim pogledom. Na voljo so pogledi »pošta«, »koledar«, »stiki«, »naloge« "
 "in »opomniki«"
 
-#: ../src/shell/e-shell.c:2034
+#: ../src/shell/e-shell.c:2045
 msgid "Apply the given geometry to the main window"
 msgstr "Uveljavi podane nastavitve velikosti na glavnem oknu"
 
-#: ../src/shell/e-shell.c:2038
+#: ../src/shell/e-shell.c:2049
 msgid "Start in online mode"
 msgstr "Začni v povezanemu načinu"
 
-#: ../src/shell/e-shell.c:2040
+#: ../src/shell/e-shell.c:2051
 msgid "Ignore network availability"
 msgstr "Prezri razpoložljivost omrežja"
 
-#: ../src/shell/e-shell.c:2043
+#: ../src/shell/e-shell.c:2054
 msgid "Forcibly shut down Evolution and background Evolution-Data-Server processes"
 msgstr "Prisilno zaustavite procese Evolution in Evolution-Data-Server v ozadju"
 
-#: ../src/shell/e-shell.c:2046
+#: ../src/shell/e-shell.c:2057
 msgid "Disable loading of any plugins."
 msgstr "Onemogoči nalaganje vseh vstavkov."
 
-#: ../src/shell/e-shell.c:2048
+#: ../src/shell/e-shell.c:2059
 msgid "Disable preview pane of Mail, Contacts and Tasks."
 msgstr "Onemogoči pladenj predogleda za pošto, stike in naloge."
 
-#: ../src/shell/e-shell.c:2052
+#: ../src/shell/e-shell.c:2063
 msgid "Import URIs or filenames given as rest of arguments."
 msgstr "Uvozi naslove URI ali imena datotek podana kot argumenti."
 
-#: ../src/shell/e-shell.c:2054
+#: ../src/shell/e-shell.c:2065
 msgid "View URIs or filenames given as rest of arguments."
 msgstr "Oglejte si URI-je ali imena datotek, ki so navedena kot preostali argumenti."
 
-#: ../src/shell/e-shell.c:2056
+#: ../src/shell/e-shell.c:2067
 msgid "Request a running Evolution process to quit"
 msgstr "Zahteva po končanju programa Evolution"
 
-#: ../src/shell/e-shell.c:2166
+#: ../src/shell/e-shell.c:2177
 #, c-format
 msgid ""
 "%s: --online and --offline cannot be used together.\n"
@@ -29160,7 +29182,7 @@ msgstr ""
 "%s: možnosti --online in --offline ni mogoče uporabiti sočasno.\n"
 " Za več podrobnosti zaženite ukaz »%s --help«.\n"
 
-#: ../src/shell/e-shell.c:2172
+#: ../src/shell/e-shell.c:2183
 #, c-format
 msgid ""
 "%s: --force-online and --offline cannot be used together.\n"
