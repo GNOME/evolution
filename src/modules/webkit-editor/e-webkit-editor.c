@@ -3378,11 +3378,13 @@ static void
 webkit_editor_set_block_format (EWebKitEditor *wk_editor,
                                 EContentEditorBlockFormat value)
 {
+	JSCValue *jsc_value;
+
 	g_return_if_fail (E_IS_WEBKIT_EDITOR (wk_editor));
 
-	e_web_view_jsc_run_script (WEBKIT_WEB_VIEW (wk_editor), wk_editor->priv->cancellable,
-		"EvoEditor.SetBlockFormat(%d);",
-		value);
+	jsc_value = webkit_editor_call_jsc_sync (wk_editor, "EvoEditor.SetBlockFormat(%d);", value);
+
+	g_clear_object (&jsc_value);
 }
 
 static EContentEditorBlockFormat
