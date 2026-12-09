@@ -328,7 +328,8 @@ composer_presend_check_recipients (EMsgComposer *composer,
 
 					if (!camel_internet_address_get (cia, j, &name, &eml) ||
 					    !eml ||
-					    strchr (eml, '@') <= eml) {
+					    strchr (eml, '@') <= eml ||
+					    g_str_has_suffix (eml, ".")) {
 						if (!invalid_addrs)
 							invalid_addrs = g_string_new ("");
 						else
