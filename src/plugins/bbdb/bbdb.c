@@ -282,6 +282,7 @@ bbdb_do_it (EBookClient *client,
 {
 	gchar *query_string, *temp_name = NULL;
 	const gchar *delim;
+	EBookQuery *query;
 	GSList *contacts = NULL;
 	gboolean status;
 	EContact *contact;
@@ -360,7 +361,9 @@ bbdb_do_it (EBookClient *client,
 		}
 
 		/* If any contacts exists with this email address, don't do anything */
-		query_string = g_strdup_printf ("(contains \"email\" \"%s\")", email);
+		query = e_book_query_field_test (E_CONTACT_EMAIL, E_BOOK_QUERY_CONTAINS, email);
+		query_string = e_book_query_to_string (query);
+		e_book_query_unref (query);
 		status = e_book_client_get_contacts_sync (client_addressbook, query_string, &contacts, NULL, NULL);
 		g_free (query_string);
 		if (contacts != NULL || !status) {
