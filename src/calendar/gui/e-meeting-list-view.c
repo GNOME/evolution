@@ -896,11 +896,13 @@ process_section (EMeetingListView *view,
 				if (book_client) {
 					GSList *contacts;
 					EContact *n_con = NULL;
+					EBookQuery *book_query;
 					gchar *query;
 
-					query = g_strdup_printf (
-						"(is \"full_name\" \"%s\")",
-						(gchar *) e_contact_get (contact, E_CONTACT_FULL_NAME));
+					book_query = e_book_query_field_test (E_CONTACT_FULL_NAME, E_BOOK_QUERY_IS,
+						e_contact_get_const (contact, E_CONTACT_FULL_NAME));
+					query = e_book_query_to_string (book_query);
+					e_book_query_unref (book_query);
 
 					if (!e_book_client_get_contacts_sync (book_client, query, &contacts, NULL, NULL)) {
 						g_warning ("Could not get contact from the book \n");
