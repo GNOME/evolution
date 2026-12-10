@@ -212,16 +212,18 @@ cal_shell_view_execute_search (EShellView *shell_view)
 		{
 			GList *categories;
 			const gchar *category_name;
+			GString *encoded;
 
 			have_search = TRUE;
 			categories = e_util_dup_searchable_categories ();
 			category_name = g_list_nth_data (categories, value);
 
-			temp = g_strdup_printf (
-				"(and (has-categories? \"%s\") %s)",
-				category_name, query);
+			encoded = g_string_sized_new (strlen (query) + 64);
+			g_string_append (encoded, "(and (has-categories?");
+			e_sexp_encode_string (encoded, category_name);
+			g_string_append_printf (encoded, ") %s)", query);
 			g_free (query);
-			query = temp;
+			query = g_string_free (encoded, FALSE);
 
 			g_list_free_full (categories, g_free);
 			break;
