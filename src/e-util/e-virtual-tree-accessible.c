@@ -14,7 +14,8 @@
 guint		_e_virtual_tree_get_n_columns	(EVirtualTree *self);
 const gchar *	_e_virtual_tree_get_column_title (EVirtualTree *self,
 						  guint column_index);
-gchar *		_e_virtual_tree_get_cell_text	(EVirtualTree *self,
+gchar *		_e_virtual_tree_get_cell_accessible_text
+						(EVirtualTree *self,
 						 guint row_index,
 						 guint column_index);
 
@@ -294,7 +295,7 @@ evta_table_ref_at (AtkTable *table,
 	if (!vtree)
 		return NULL;
 
-	text = _e_virtual_tree_get_cell_text (vtree, (guint) row, (guint) column);
+	text = _e_virtual_tree_get_cell_accessible_text (vtree, (guint) row, (guint) column);
 
 	cell = g_object_new (EVTA_TYPE_CELL_ACCESSIBLE, NULL);
 	cell->vtree = vtree;

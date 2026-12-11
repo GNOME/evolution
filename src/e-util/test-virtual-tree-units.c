@@ -19,6 +19,10 @@ GtkAdjustment *	_e_virtual_tree_get_vadjustment		(EVirtualTree *self);
 gchar *		_e_virtual_tree_get_cell_text		(EVirtualTree *self,
 							 guint row_index,
 							 guint column_index);
+gchar *		_e_virtual_tree_get_cell_accessible_text
+							(EVirtualTree *self,
+							 guint row_index,
+							 guint column_index);
 
 static guint event_processing_delay_ms = 25;
 static gboolean in_background = FALSE;
@@ -4168,6 +4172,98 @@ prefix_data_func (EVirtualTree *tree,
 }
 
 static void
+icon_data_func (EVirtualTree *tree,
+		GtkCellRenderer *renderer,
+		GObject *row_object,
+		guint visible_row,
+		gpointer user_data)
+{
+	gboolean has_icon = g_strcmp0 (TEST_NODE (row_object)->label, "A") == 0;
+
+	g_object_set (renderer, "icon-name", has_icon ? "mail-attachment" : NULL, NULL);
+	e_virtual_tree_util_renderer_set_accessible_text (renderer, has_icon ? "Icon" : NULL);
+}
+
+static void
+test_a11y_cell_icon_text (TestFixture *fixture)
+{
+	EVirtualTree *vtree;
+	AtkObject *cell;
+	guint col;
+	gchar *text;
+
+	vtree = E_VIRTUAL_TREE (
+		e_virtual_tree_new (E_VIRTUAL_TREE_MODEL (fixture->model)));
+	col = e_virtual_tree_add_column (vtree, "composite", "Composite");
+	e_virtual_tree_column_pack_start (vtree, col, 0, gtk_cell_renderer_pixbuf_new (), FALSE,
+		icon_data_func, NULL, NULL);
+	e_virtual_tree_column_pack_start (vtree, col, 0, gtk_cell_renderer_text_new (), TRUE,
+		prefix_data_func, (gpointer) "X:", NULL);
+
+	/* Row 0 is "A", with the icon; row 1 is "A1", without it */
+	text = _e_virtual_tree_get_cell_accessible_text (vtree, 0, 0);
+	g_assert_cmpstr (text, ==, "Icon X:A");
+	g_free (text);
+
+	text = _e_virtual_tree_get_cell_accessible_text (vtree, 1, 0);
+	g_assert_cmpstr (text, ==, "X:A1");
+	g_free (text);
+
+	text = _e_virtual_tree_get_cell_text (vtree, 0, 0);
+	g_assert_cmpstr (text, ==, "X:A");
+	g_free (text);
+
+	cell = atk_table_ref_at (ATK_TABLE (gtk_widget_get_accessible (GTK_WIDGET (vtree))), 0, 0);
+	g_assert_cmpstr (atk_object_get_name (cell), ==, "Icon X:A");
+	g_object_unref (cell);
+
+	g_object_ref_sink (vtree);
+	g_object_unref (vtree);
+}
+
+static void
+leaky_icon_data_func (EVirtualTree *tree,
+		      GtkCellRenderer *renderer,
+		      GObject *row_object,
+		      guint visible_row,
+		      gpointer user_data)
+{
+	/* Sets accessible text for one row only and does nothing for the
+	   next row, so a leftover value must not leak across rows. */
+	if (g_strcmp0 (TEST_NODE (row_object)->label, "A") == 0)
+		e_virtual_tree_util_renderer_set_accessible_text (renderer, "Icon");
+}
+
+static void
+test_a11y_cell_icon_text_no_leak (TestFixture *fixture)
+{
+	EVirtualTree *vtree;
+	guint col;
+	gchar *text;
+
+	vtree = E_VIRTUAL_TREE (
+		e_virtual_tree_new (E_VIRTUAL_TREE_MODEL (fixture->model)));
+	col = e_virtual_tree_add_column (vtree, "composite", "Composite");
+	e_virtual_tree_column_pack_start (vtree, col, 0, gtk_cell_renderer_pixbuf_new (), FALSE,
+		leaky_icon_data_func, NULL, NULL);
+	e_virtual_tree_column_pack_start (vtree, col, 0, gtk_cell_renderer_text_new (), TRUE,
+		prefix_data_func, (gpointer) "X:", NULL);
+
+	/* Row 0 is "A", with the icon; row 1 is "A1", without it, and its
+	   data function sets no accessible text at all */
+	text = _e_virtual_tree_get_cell_accessible_text (vtree, 0, 0);
+	g_assert_cmpstr (text, ==, "Icon X:A");
+	g_free (text);
+
+	text = _e_virtual_tree_get_cell_accessible_text (vtree, 1, 0);
+	g_assert_cmpstr (text, ==, "X:A1");
+	g_free (text);
+
+	g_object_ref_sink (vtree);
+	g_object_unref (vtree);
+}
+
+static void
 test_a11y_cell_text_rtl (TestFixture *fixture)
 {
 	EVirtualTree *vtree;
@@ -4333,6 +4429,8 @@ main (gint argc,
 	add_test ("/a11y/selection-clear", test_a11y_selection_clear);
 	add_test ("/a11y/cell-hierarchy-states", test_a11y_cell_hierarchy_states);
 	add_test ("/a11y/cell-text-rtl", test_a11y_cell_text_rtl);
+	add_test ("/a11y/cell-icon-text", test_a11y_cell_icon_text);
+	add_test ("/a11y/cell-icon-text-no-leak", test_a11y_cell_icon_text_no_leak);
 
 	return g_test_run ();
 }

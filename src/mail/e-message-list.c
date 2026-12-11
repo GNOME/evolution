@@ -756,6 +756,7 @@ status_icon_data_func (EVirtualTree *tree,
 {
 	EMessageListNode *node = E_MESSAGE_LIST_NODE (row_object);
 	const gchar *icon_name = NULL;
+	GString *accessible_text;
 	guint32 flags;
 
 	if (!node->row)
@@ -777,6 +778,16 @@ status_icon_data_func (EVirtualTree *tree,
 		icon_name = "mail-read";
 
 	g_object_set (renderer, "icon-name", icon_name, NULL);
+
+	accessible_text = g_string_new (
+		(flags & CAMEL_MESSAGE_SEEN) ? _("Read") : _("Unread"));
+	if (flags & CAMEL_MESSAGE_ANSWERED)
+		g_string_append_printf (accessible_text, ", %s", _("Answered"));
+	if (flags & CAMEL_MESSAGE_FORWARDED)
+		g_string_append_printf (accessible_text, ", %s", _("Forwarded"));
+
+	e_virtual_tree_util_renderer_take_accessible_text (renderer,
+		g_string_free (accessible_text, FALSE));
 }
 
 static void
@@ -796,6 +807,8 @@ attachment_icon_data_func (EVirtualTree *tree,
 	g_object_set (renderer, "icon-name",
 		(flags & CAMEL_MESSAGE_ATTACHMENTS) ? "mail-attachment" : NULL,
 		NULL);
+	e_virtual_tree_util_renderer_set_accessible_text (renderer,
+		(flags & CAMEL_MESSAGE_ATTACHMENTS) ? _("Has attachments") : NULL);
 }
 
 static void
@@ -815,6 +828,8 @@ flagged_icon_data_func (EVirtualTree *tree,
 	g_object_set (renderer, "icon-name",
 		(flags & CAMEL_MESSAGE_FLAGGED) ? "emblem-important" : NULL,
 		NULL);
+	e_virtual_tree_util_renderer_set_accessible_text (renderer,
+		(flags & CAMEL_MESSAGE_FLAGGED) ? _("Important") : NULL);
 }
 
 static void
@@ -974,6 +989,7 @@ followup_flag_status_data_func (EVirtualTree *tree,
 {
 	EMessageListNode *node = E_MESSAGE_LIST_NODE (row_object);
 	const gchar *icon_name = NULL;
+	const gchar *accessible_text = NULL;
 
 	if (node->row) {
 		const gchar *flag;
@@ -982,16 +998,20 @@ followup_flag_status_data_func (EVirtualTree *tree,
 
 		flag = camel_folder_view_row_get_followup_flag (node->row);
 		if (flag && *flag) {
-			if (camel_folder_view_row_get_followup_completed (node->row))
+			if (camel_folder_view_row_get_followup_completed (node->row)) {
 				icon_name = "stock_mail-flag-for-followup-done";
-			else
+				accessible_text = _("Completed");
+			} else {
 				icon_name = "stock_mail-flag-for-followup";
+				accessible_text = _("Follow-up");
+			}
 		}
 
 		camel_folder_view_row_unlock (node->row);
 	}
 
 	g_object_set (renderer, "icon-name", icon_name, NULL);
+	e_virtual_tree_util_renderer_set_accessible_text (renderer, accessible_text);
 }
 
 static void
@@ -1006,21 +1026,29 @@ score_data_func (EVirtualTree *tree,
 	if (node->row) {
 		gint score = camel_folder_view_row_get_score (node->row);
 		const gchar *icon_name = NULL;
+		const gchar *accessible_text = NULL;
 
-		if (score <= -3)
+		if (score <= -3) {
 			icon_name = "stock_score-lowest";
-		else if (score <= -1)
+			accessible_text = _("Score: Lowest");
+		} else if (score <= -1) {
 			icon_name = "stock_score-lower";
-		else if (score >= 3)
+			accessible_text = _("Score: Lower");
+		} else if (score >= 3) {
 			icon_name = "stock_score-highest";
-		else if (score >= 1)
+			accessible_text = _("Score: Highest");
+		} else if (score >= 1) {
 			icon_name = "stock_score-higher";
-		else
+			accessible_text = _("Score: Higher");
+		} else {
 			icon_name = "stock_score-normal";
+		}
 
 		g_object_set (renderer, "icon-name", icon_name, NULL);
+		e_virtual_tree_util_renderer_set_accessible_text (renderer, accessible_text);
 	} else {
 		g_object_set (renderer, "icon-name", NULL, NULL);
+		e_virtual_tree_util_renderer_set_accessible_text (renderer, NULL);
 	}
 }
 

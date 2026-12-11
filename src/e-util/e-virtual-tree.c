@@ -529,6 +529,7 @@ G_DEFINE_FINAL_TYPE (ECellAreaLines, e_cell_area_lines, GTK_TYPE_CELL_AREA)
 #define LINE_DATA_KEY "evtree-line"
 #define EXPAND_DATA_KEY "evtree-expand"
 #define SPAN_DATA_KEY "evtree-span"
+#define ACCESSIBLE_TEXT_DATA_KEY "evtree-accessible-text"
 
 static guint
 renderer_get_line (GtkCellRenderer *renderer)
@@ -1580,6 +1581,10 @@ GArray *	_e_virtual_tree_get_display_column_order
 const gchar *	_e_virtual_tree_get_column_title	(EVirtualTree *self,
 							 guint column_index);
 gchar *		_e_virtual_tree_get_cell_text		(EVirtualTree *self,
+							 guint row_index,
+							 guint column_index);
+gchar *		_e_virtual_tree_get_cell_accessible_text
+							(EVirtualTree *self,
 							 guint row_index,
 							 guint column_index);
 gboolean	_e_virtual_tree_get_cell_toggle		(EVirtualTree *self,
@@ -5706,6 +5711,24 @@ e_virtual_tree_column_set_accessible_name (EVirtualTree *self,
 }
 
 void
+e_virtual_tree_util_renderer_set_accessible_text (GtkCellRenderer *renderer,
+						  const gchar *text)
+{
+	g_return_if_fail (GTK_IS_CELL_RENDERER (renderer));
+
+	g_object_set_data_full (G_OBJECT (renderer), ACCESSIBLE_TEXT_DATA_KEY, g_strdup (text), g_free);
+}
+
+void
+e_virtual_tree_util_renderer_take_accessible_text (GtkCellRenderer *renderer,
+						   gchar *text)
+{
+	g_return_if_fail (GTK_IS_CELL_RENDERER (renderer));
+
+	g_object_set_data_full (G_OBJECT (renderer), ACCESSIBLE_TEXT_DATA_KEY, text, g_free);
+}
+
+void
 e_virtual_tree_column_clear_renderers (EVirtualTree *self,
 				       guint column_index)
 {
@@ -7588,10 +7611,11 @@ _e_virtual_tree_get_column_title (EVirtualTree *self,
 	return col_info->title;
 }
 
-gchar *
-_e_virtual_tree_get_cell_text (EVirtualTree *self,
-			       guint row_index,
-			       guint column_index)
+static gchar *
+virtual_tree_get_cell_text (EVirtualTree *self,
+			    guint row_index,
+			    guint column_index,
+			    gboolean with_accessible_text)
 {
 	ColumnInfo *col_info;
 	GObject *row_object;
@@ -7615,6 +7639,7 @@ _e_virtual_tree_get_cell_text (EVirtualTree *self,
 
 	for (ii = 0; ii < col_info->renderers->len; ii++) {
 		RendererInfo *ri;
+		const gchar *accessible_text = NULL;
 		gchar *text = NULL;
 
 		if (is_rtl)
@@ -7624,24 +7649,47 @@ _e_virtual_tree_get_cell_text (EVirtualTree *self,
 
 		ri = g_ptr_array_index (col_info->renderers, idx);
 
+		e_virtual_tree_util_renderer_set_accessible_text (ri->renderer, NULL);
+
 		if (ri->func)
 			ri->func (self, ri->renderer, row_object, row_index, ri->user_data);
 
-		if (!GTK_IS_CELL_RENDERER_TEXT (ri->renderer))
-			continue;
-
-		g_object_get (ri->renderer, "text", &text, NULL);
-		if (text && *text) {
+		if (with_accessible_text)
+			accessible_text = g_object_get_data (G_OBJECT (ri->renderer), ACCESSIBLE_TEXT_DATA_KEY);
+		if (accessible_text && *accessible_text) {
 			if (result->len > 0)
 				g_string_append_c (result, ' ');
-			g_string_append (result, text);
+			g_string_append (result, accessible_text);
+		} else if (GTK_IS_CELL_RENDERER_TEXT (ri->renderer)) {
+			g_object_get (ri->renderer, "text", &text, NULL);
+			if (text && *text) {
+				if (result->len > 0)
+					g_string_append_c (result, ' ');
+				g_string_append (result, text);
+			}
+			g_free (text);
 		}
-		g_free (text);
 	}
 
 	g_object_unref (row_object);
 
 	return g_string_free (result, result->len == 0);
+}
+
+gchar *
+_e_virtual_tree_get_cell_text (EVirtualTree *self,
+			       guint row_index,
+			       guint column_index)
+{
+	return virtual_tree_get_cell_text (self, row_index, column_index, FALSE);
+}
+
+gchar *
+_e_virtual_tree_get_cell_accessible_text (EVirtualTree *self,
+					  guint row_index,
+					  guint column_index)
+{
+	return virtual_tree_get_cell_text (self, row_index, column_index, TRUE);
 }
 
 gboolean

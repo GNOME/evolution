@@ -90,6 +90,12 @@ void			e_virtual_tree_column_set_accessible_name
 							(EVirtualTree *self,
 							 guint column_index,
 							 const gchar *name);
+void			e_virtual_tree_util_renderer_set_accessible_text
+							(GtkCellRenderer *renderer,
+							 const gchar *text);
+void			e_virtual_tree_util_renderer_take_accessible_text
+							(GtkCellRenderer *renderer,
+							 gchar *text);
 void			e_virtual_tree_column_clear_renderers
 							(EVirtualTree *self,
 							 guint column_index);
