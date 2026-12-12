@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: evolution master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
-"POT-Creation-Date: 2026-12-08 13:48+0000\n"
-"PO-Revision-Date: 2026-12-08 15:54+0100\n"
+"POT-Creation-Date: 2026-12-11 09:59+0000\n"
+"PO-Revision-Date: 2026-12-12 10:09+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenščina <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -3950,7 +3950,7 @@ msgstr "Stiki"
 #: ../src/addressbook/gui/widgets/eab-contact-formatter.c:1110
 #: ../src/e-util/e-collection-account-wizard.c:863 ../src/e-util/e-webdav-browser.c:533
 #: ../src/modules/calendar/e-cal-shell-view-actions.c:195
-#: ../src/modules/calendar/e-cal-shell-view.c:724
+#: ../src/modules/calendar/e-cal-shell-view.c:726
 #: ../src/plugins/publish-calendar/publish-calendar.ui.h:22
 msgid "Calendar"
 msgstr "Koledar"
@@ -3965,7 +3965,7 @@ msgstr "Pošta"
 #: ../src/e-util/e-webdav-browser.c:519 ../src/modules/calendar/e-cal-shell-content.c:1936
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:201
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:218
-#: ../src/modules/calendar/e-memo-shell-view.c:363
+#: ../src/modules/calendar/e-memo-shell-view.c:365
 msgid "Memos"
 msgstr "Opomniki"
 
@@ -3976,7 +3976,7 @@ msgstr "Opomniki"
 #: ../src/modules/calendar/e-cal-shell-content.c:1909
 #: ../src/modules/calendar/e-task-shell-view-actions.c:252
 #: ../src/modules/calendar/e-task-shell-view-actions.c:269
-#: ../src/modules/calendar/e-task-shell-view.c:561
+#: ../src/modules/calendar/e-task-shell-view.c:563
 msgid "Tasks"
 msgstr "Naloge"
 
@@ -4473,7 +4473,7 @@ msgstr "Stik »{0}« v imeniku »{1}« že obstaja. ALi želite raje dodati kopi
 #: ../src/e-util/gal-view-instance-save-as-dialog.c:250 ../src/mail/e-mail-config-window.c:294
 #: ../src/mail/e-mail-label-dialog.c:162 ../src/mail/e-mail-reader.c:5440
 #: ../src/mail/e-mail-tag-editor.c:140 ../src/mail/e-mail-viewer.c:593
-#: ../src/mail/em-composer-utils.c:4511 ../src/mail/em-folder-selector.c:606
+#: ../src/mail/em-composer-utils.c:4512 ../src/mail/em-folder-selector.c:606
 #: ../src/mail/mail-config.ui.h:2 ../src/mail/mail.error.xml.h:16
 #: ../src/mail/mail-send-recv.c:866 ../src/mail/mail-send-recv.c:947
 #: ../src/mail/mail-vfolder-ui.c:136 ../src/mail/mail-vfolder-ui.c:257
@@ -5463,7 +5463,7 @@ msgstr "Spletni naslov"
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:2981
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3501
 #: ../src/calendar/gui/caltypes.xml.in.h:14 ../src/calendar/gui/e-cal-table-events.c:23
-#: ../src/calendar/gui/e-cal-table-tasks.c:31 ../src/mail/e-message-list.c:2697
+#: ../src/calendar/gui/e-cal-table-tasks.c:31 ../src/mail/e-message-list.c:2725
 #: ../src/plugins/publish-calendar/publish-calendar.c:848
 #: ../src/plugins/publish-calendar/publish-calendar.ui.h:23
 #: ../src/plugins/save-calendar/csv-format.c:361
@@ -5682,8 +5682,8 @@ msgstr "_Kategorije …"
 #: ../src/mail/e-mail-notes.c:918 ../src/mail/e-mail-reader.c:4121
 #: ../src/mail/e-mail-reader-utils.c:800 ../src/mail/e-mail-viewer.c:567
 #: ../src/mail/e-mail-viewer.c:1564 ../src/mail/e-mail-viewer.c:2511
-#: ../src/mail/e-mail-viewer.c:2524 ../src/mail/em-composer-utils.c:4304
-#: ../src/mail/em-composer-utils.c:4327 ../src/mail/mail-send-recv.c:589
+#: ../src/mail/e-mail-viewer.c:2524 ../src/mail/em-composer-utils.c:4305
+#: ../src/mail/em-composer-utils.c:4328 ../src/mail/mail-send-recv.c:589
 #: ../src/mail/mail-send-recv.c:1485
 #: ../src/modules/accounts-window/e-accounts-window-editors.c:160
 #: ../src/modules/mail/e-mail-attachment-handler.c:543 ../src/plugins/face/face.c:159
@@ -7791,7 +7791,7 @@ msgstr "Zahteva dejanje"
 #: ../src/calendar/gui/comp-util.c:1959 ../src/calendar/gui/e-cal-table-events.c:28
 #: ../src/calendar/gui/e-cal-table-memos.c:25 ../src/calendar/gui/e-cal-table-tasks.c:29
 #: ../src/calendar/gui/e-meeting-list-view.c:672 ../src/calendar/gui/tasktypes.xml.in.h:8
-#: ../src/mail/e-message-list.c:2529 ../src/mail/e-message-list.c:2530
+#: ../src/mail/e-message-list.c:2557 ../src/mail/e-message-list.c:2558
 #: ../src/mail/filtertypes.xml.in.h:36 ../src/mail/searchtypes.xml.in.h:38
 #: ../src/mail/vfoldertypes.xml.in.h:38
 msgid "Status"
@@ -9046,8 +9046,8 @@ msgstr "Opomnik – %s"
 #: ../src/calendar/gui/e-comp-editor-page-attachments.c:157
 #: ../src/em-format/e-mail-formatter-attachment.c:374 ../src/e-util/e-attachment-bar.c:140
 #: ../src/e-util/e-attachment-bar.c:145 ../src/e-util/e-attachment-paned.c:156
-#: ../src/e-util/e-attachment-paned.c:161 ../src/mail/e-message-list.c:2540
-#: ../src/mail/e-message-list.c:2541
+#: ../src/e-util/e-attachment-paned.c:161 ../src/mail/e-message-list.c:2568
+#: ../src/mail/e-message-list.c:2569
 msgid "Attachment"
 msgid_plural "Attachments"
 msgstr[0] "Prilog"
@@ -10168,7 +10168,8 @@ msgid "RSVP"
 msgstr "Povratnica"
 
 #: ../src/calendar/gui/e-meeting-store.c:174 ../src/calendar/gui/e-meeting-store.c:197
-#: ../src/calendar/gui/tasktypes.xml.in.h:14 ../src/plugins/save-calendar/csv-format.c:351
+#: ../src/calendar/gui/tasktypes.xml.in.h:14 ../src/mail/e-message-list.c:1003
+#: ../src/plugins/save-calendar/csv-format.c:351
 msgid "Completed"
 msgstr "Končano"
 
@@ -13135,7 +13136,7 @@ msgid "Play the attachment in embedded audio player"
 msgstr "Predvajaj prilogo v vgrajenem predvajalniku zvoka"
 
 #: ../src/em-format/e-mail-formatter-headers.c:97 ../src/em-format/e-mail-part-headers.c:29
-#: ../src/mail/e-mail-tag-editor.c:176 ../src/mail/e-message-list.c:2557
+#: ../src/mail/e-mail-tag-editor.c:176 ../src/mail/e-message-list.c:2585
 #: ../src/modules/mail/em-mailer-prefs.c:56
 msgid "From"
 msgstr "Od"
@@ -13180,13 +13181,13 @@ msgid "Format part as an RFC822 message"
 msgstr "Oblikuj del kot sporočilo RFC822"
 
 #: ../src/em-format/e-mail-formatter-print.c:37 ../src/e-util/e-attachment-tree-view.c:182
-#: ../src/mail/e-message-list.c:2577
+#: ../src/mail/e-message-list.c:2605
 msgid "Size"
 msgstr "Velikost"
 
 #: ../src/em-format/e-mail-formatter-quote-headers.c:171
 #: ../src/em-format/e-mail-part-headers.c:34 ../src/mail/e-mail-tag-editor.c:181
-#: ../src/mail/e-message-list.c:2563 ../src/mail/filtertypes.xml.in.h:16
+#: ../src/mail/e-message-list.c:2591 ../src/mail/filtertypes.xml.in.h:16
 #: ../src/mail/searchtypes.xml.in.h:17 ../src/mail/vfoldertypes.xml.in.h:17
 #: ../src/modules/mail/em-mailer-prefs.c:61 ../src/smime/gui/certificate-manager.c:1556
 msgid "Subject"
@@ -13397,7 +13398,7 @@ msgid "Format part as markdown text"
 msgstr "Oblikuj del kot besedilo Markdown"
 
 #: ../src/em-format/e-mail-formatter-utils.c:201 ../src/em-format/e-mail-formatter-utils.c:226
-#: ../src/em-format/e-mail-part-headers.c:31 ../src/mail/e-message-list.c:2584
+#: ../src/em-format/e-mail-part-headers.c:31 ../src/mail/e-message-list.c:2612
 #: ../src/mail/searchtypes.xml.in.h:11 ../src/mail/vfoldertypes.xml.in.h:11
 #: ../src/modules/mail/em-mailer-prefs.c:58
 msgid "To"
@@ -13533,7 +13534,7 @@ msgid "Reply-To"
 msgstr "Odgovori-na"
 
 #: ../src/em-format/e-mail-part-headers.c:35 ../src/e-util/e-dateedit.c:579
-#: ../src/e-util/e-dateedit.c:601 ../src/mail/e-message-list.c:2571
+#: ../src/e-util/e-dateedit.c:601 ../src/mail/e-message-list.c:2599
 #: ../src/modules/mail/em-mailer-prefs.c:62
 msgid "Date"
 msgstr "Datum"
@@ -17020,7 +17021,7 @@ msgstr "_Postavitev"
 #. Translators: This is for "Toolbar Icon Size: Default"
 #: ../src/e-util/e-ui-customize-dialog.c:2752 ../src/e-util/e-ui-customize-dialog.c:2801
 #: ../src/mail/e-mail-reader.c:3157 ../src/mail/e-mail-viewer.c:1641
-#: ../src/mail/em-composer-utils.c:4591
+#: ../src/mail/em-composer-utils.c:4592
 #: ../src/modules/appearance-settings/evolution-appearance-settings.c:358
 msgid "_Default"
 msgstr "_Privzeto"
@@ -17063,28 +17064,28 @@ msgstr "Orodna vrstica"
 msgid "Enter a URL here"
 msgstr "Vnesite naslov URL"
 
-#: ../src/e-util/e-virtual-tree.c:7141 ../src/e-util/e-virtual-tree.c:7249
+#: ../src/e-util/e-virtual-tree.c:7164 ../src/e-util/e-virtual-tree.c:7272
 msgid "Sort _Ascending"
 msgstr "Razvrsti _naraščajoče"
 
-#: ../src/e-util/e-virtual-tree.c:7143 ../src/e-util/e-virtual-tree.c:7250
+#: ../src/e-util/e-virtual-tree.c:7166 ../src/e-util/e-virtual-tree.c:7273
 msgid "Sort _Descending"
 msgstr "Razvrsti _padajoče"
 
-#: ../src/e-util/e-virtual-tree.c:7145 ../src/e-util/e-virtual-tree.c:7251
+#: ../src/e-util/e-virtual-tree.c:7168 ../src/e-util/e-virtual-tree.c:7274
 msgid "_Unsort"
 msgstr "Pre_kliči razvrstitev"
 
-#: ../src/e-util/e-virtual-tree.c:7147 ../src/e-util/e-virtual-tree.c:7256
+#: ../src/e-util/e-virtual-tree.c:7170 ../src/e-util/e-virtual-tree.c:7279
 msgid "_Remove This Column"
 msgstr "_Odstrani ta stolpec"
 
-#: ../src/e-util/e-virtual-tree.c:7149 ../src/e-util/e-virtual-tree.c:7283
+#: ../src/e-util/e-virtual-tree.c:7172 ../src/e-util/e-virtual-tree.c:7306
 #: ../src/shell/e-shell-view.c:1126
 msgid "Custo_mize Current View…"
 msgstr "_Prilagodi trenutni pogled …"
 
-#: ../src/e-util/e-virtual-tree.c:7279
+#: ../src/e-util/e-virtual-tree.c:7302
 msgid "Available _Columns"
 msgstr "_Razpoložljivi stolpci"
 
@@ -18098,7 +18099,7 @@ msgid "Do Not Quote"
 msgstr "Ne navajaj"
 
 #: ../src/mail/e-mail-config-composing-page.c:152 ../src/mail/e-mail-config-composing-page.c:569
-#: ../src/mail/em-composer-utils.c:4631 ../src/mail/em-folder-properties.c:727
+#: ../src/mail/em-composer-utils.c:4632 ../src/mail/em-folder-properties.c:727
 msgid "Use global setting"
 msgstr "Uporabi sistemske nastavitve"
 
@@ -18131,12 +18132,12 @@ msgstr "Jezik za odgovarjanje in posredovanje besedila"
 msgid "_Format messages in:"
 msgstr "_Oblikuj sporočila v:"
 
-#: ../src/mail/e-mail-config-composing-page.c:585 ../src/mail/em-composer-utils.c:4610
+#: ../src/mail/e-mail-config-composing-page.c:585 ../src/mail/em-composer-utils.c:4611
 #: ../src/mail/mail-config.ui.h:24
 msgid "Start _typing at the bottom"
 msgstr "Odgovor začni _dnu izvornega sporočila"
 
-#: ../src/mail/e-mail-config-composing-page.c:592 ../src/mail/em-composer-utils.c:4614
+#: ../src/mail/e-mail-config-composing-page.c:592 ../src/mail/em-composer-utils.c:4615
 #: ../src/mail/mail-config.ui.h:25
 msgid "_Keep signature above the original message"
 msgstr "Pri odgovarjanju _ohrani podpis nad izvirnim sporočilom"
@@ -18848,7 +18849,7 @@ msgstr[2] "Sporočili bosta prikazani v mapi vsiljene pošte."
 msgstr[3] "Sporočila bodo prikazana v mapi vsiljene pošte."
 
 #: ../src/mail/e-mail-reader.c:1978 ../src/mail/e-mail-reader.c:2409
-#: ../src/mail/e-mail-reader.c:2451 ../src/mail/em-composer-utils.c:5172
+#: ../src/mail/e-mail-reader.c:2451 ../src/mail/em-composer-utils.c:5173
 msgid "_Do not ask me again."
 msgstr "_Ne vprašaj več"
 
@@ -19305,7 +19306,7 @@ msgid "Checks selected messages for duplicates"
 msgstr "Preveri izbrana sporočila za dvojnike"
 
 #: ../src/mail/e-mail-reader.c:3604 ../src/mail/e-mail-viewer.c:1884
-#: ../src/mail/em-composer-utils.c:4569 ../src/mail/mail.error.xml.h:28
+#: ../src/mail/em-composer-utils.c:4570 ../src/mail/mail.error.xml.h:28
 #: ../src/modules/calendar/e-cal-shell-view-actions.c:1675
 #: ../src/modules/mail/e-mail-attachment-handler.c:903
 msgid "Reply to _All"
@@ -19333,7 +19334,7 @@ msgid "Reply to the mailing list, or to all recipients"
 msgstr "Ali je odgovor namenjen dopisnemu seznamu ali vsem prejemnikom"
 
 #: ../src/mail/e-mail-reader.c:3625 ../src/mail/e-mail-viewer.c:1877
-#: ../src/mail/em-composer-utils.c:4564 ../src/mail/mail.error.xml.h:26
+#: ../src/mail/em-composer-utils.c:4565 ../src/mail/mail.error.xml.h:26
 #: ../src/modules/mail/e-mail-attachment-handler.c:910
 msgid "Reply to _List"
 msgstr "Odgovori na _seznam"
@@ -19770,7 +19771,7 @@ msgstr "Branje vsebine datoteke ni uspelo"
 msgid "No folder selected."
 msgstr "Ni izbrane mape"
 
-#: ../src/mail/e-message-list.c:479 ../src/mail/e-message-list.c:1432
+#: ../src/mail/e-message-list.c:479 ../src/mail/e-message-list.c:1460
 msgid "Generating message list…"
 msgstr "Ustvarjanje seznama sporočil …"
 
@@ -19792,133 +19793,177 @@ msgstr ""
 msgid "There are no messages in this folder."
 msgstr "V tej mapi ni sporočil ..."
 
-#: ../src/mail/e-message-list.c:1584
+#. Past tense, as in "has been read".
+#: ../src/mail/e-message-list.c:783 ../src/mail/filtertypes.xml.in.h:40
+#: ../src/mail/mail-dialogs.ui.h:8 ../src/mail/searchtypes.xml.in.h:43
+#: ../src/mail/vfoldertypes.xml.in.h:43
+msgid "Read"
+msgstr "Prebrano"
+
+#: ../src/mail/e-message-list.c:783
+msgid "Unread"
+msgstr "Neprebrano"
+
+#: ../src/mail/e-message-list.c:785
+msgid "Answered"
+msgstr "Odgovorjeno"
+
+#: ../src/mail/e-message-list.c:787
+msgid "Forwarded"
+msgstr "Posredovano"
+
+#: ../src/mail/e-message-list.c:811
+msgid "Has attachments"
+msgstr "Ima priloge"
+
+#: ../src/mail/e-message-list.c:832 ../src/mail/filtertypes.xml.in.h:39
+#: ../src/mail/searchtypes.xml.in.h:42 ../src/mail/vfoldertypes.xml.in.h:42
+msgid "Important"
+msgstr "Pomembno"
+
+#: ../src/mail/e-message-list.c:1006 ../src/mail/e-message-list.c:1612
 msgid "Follow-up"
 msgstr "Navezava"
 
-#: ../src/mail/e-message-list.c:2454
+#: ../src/mail/e-message-list.c:1033
+msgid "Score: Lowest"
+msgstr "Ocena: najnižja"
+
+#: ../src/mail/e-message-list.c:1036
+msgid "Score: Lower"
+msgstr "Ocena: nižja"
+
+#: ../src/mail/e-message-list.c:1039
+msgid "Score: Highest"
+msgstr "Ocena: najvišja"
+
+#: ../src/mail/e-message-list.c:1042
+msgid "Score: Higher"
+msgstr "Ocena: višja"
+
+#: ../src/mail/e-message-list.c:2482
 msgid "(Preview not available)"
 msgstr "(predogled ni na voljo)"
 
-#: ../src/mail/e-message-list.c:2551 ../src/mail/e-message-list.c:2552
+#: ../src/mail/e-message-list.c:2579 ../src/mail/e-message-list.c:2580
 msgid "Flagged"
 msgstr "Označeno z zastavico"
 
-#: ../src/mail/e-message-list.c:2591 ../src/mail/filtertypes.xml.in.h:13
+#: ../src/mail/e-message-list.c:2619 ../src/mail/filtertypes.xml.in.h:13
 #: ../src/mail/searchtypes.xml.in.h:14 ../src/mail/vfoldertypes.xml.in.h:14
 msgid "CC"
 msgstr "KP"
 
-#: ../src/mail/e-message-list.c:2598
+#: ../src/mail/e-message-list.c:2626
 msgid "Received"
 msgstr "Prejeto"
 
-#: ../src/mail/e-message-list.c:2604 ../src/mail/filtertypes.xml.in.h:1
+#: ../src/mail/e-message-list.c:2632 ../src/mail/filtertypes.xml.in.h:1
 #: ../src/mail/searchtypes.xml.in.h:1 ../src/mail/vfoldertypes.xml.in.h:1
 msgid "Sender"
 msgstr "Pošiljatelj"
 
-#: ../src/mail/e-message-list.c:2611
+#: ../src/mail/e-message-list.c:2639
 msgid "Sender EMail"
 msgstr "E-naslov pošiljatelja"
 
-#: ../src/mail/e-message-list.c:2618 ../src/mail/filtertypes.xml.in.h:12
+#: ../src/mail/e-message-list.c:2646 ../src/mail/filtertypes.xml.in.h:12
 #: ../src/mail/searchtypes.xml.in.h:10 ../src/mail/vfoldertypes.xml.in.h:10
 msgid "Recipients"
 msgstr "Prejemniki"
 
-#: ../src/mail/e-message-list.c:2625
+#: ../src/mail/e-message-list.c:2653
 msgid "Recipients EMail"
 msgstr "E-naslovi prejemnikov"
 
-#: ../src/mail/e-message-list.c:2632
+#: ../src/mail/e-message-list.c:2660
 msgid "Correspondents"
 msgstr "Dopisovalci"
 
-#: ../src/mail/e-message-list.c:2639
+#: ../src/mail/e-message-list.c:2667
 msgid "Subject Trimmed"
 msgstr "Zadeva okleščena"
 
-#: ../src/mail/e-message-list.c:2646 ../src/mail/em-folder-properties.c:1456
+#: ../src/mail/e-message-list.c:2674 ../src/mail/em-folder-properties.c:1456
 #: ../src/mail/mail-config.ui.h:134
 msgid "Labels"
 msgstr "Oznake"
 
-#: ../src/mail/e-message-list.c:2653
+#: ../src/mail/e-message-list.c:2681
 msgid "Mailing List"
 msgstr "Dopisni seznam"
 
-#: ../src/mail/e-message-list.c:2665 ../src/mail/e-message-list.c:2666
+#: ../src/mail/e-message-list.c:2693 ../src/mail/e-message-list.c:2694
 msgid "Flag Status"
 msgstr "Stanje zastavice"
 
-#: ../src/mail/e-message-list.c:2672
+#: ../src/mail/e-message-list.c:2700
 msgid "Follow Up Flag"
 msgstr "Zastavica navezave"
 
-#: ../src/mail/e-message-list.c:2679 ../src/mail/filtertypes.xml.in.h:47
+#: ../src/mail/e-message-list.c:2707 ../src/mail/filtertypes.xml.in.h:47
 #: ../src/mail/searchtypes.xml.in.h:49 ../src/mail/vfoldertypes.xml.in.h:50
 msgid "Follow Up Due By"
 msgstr "Nadaljnja obravnava ima rok"
 
-#: ../src/mail/e-message-list.c:2690 ../src/mail/e-message-list.c:2691
+#: ../src/mail/e-message-list.c:2718 ../src/mail/e-message-list.c:2719
 #: ../src/mail/filtertypes.xml.in.h:30 ../src/mail/searchtypes.xml.in.h:32
 #: ../src/mail/vfoldertypes.xml.in.h:32
 msgid "Score"
 msgstr "Točke"
 
-#: ../src/mail/e-message-list.c:2704
+#: ../src/mail/e-message-list.c:2732
 msgid "Body Preview"
 msgstr "Predogled telesa"
 
-#: ../src/mail/e-message-list.c:2711
+#: ../src/mail/e-message-list.c:2739
 msgid "User Header 1"
 msgstr "Uporabniška glava 1"
 
-#: ../src/mail/e-message-list.c:2718
+#: ../src/mail/e-message-list.c:2746
 msgid "User Header 2"
 msgstr "Uporabniška glava 2"
 
-#: ../src/mail/e-message-list.c:2725
+#: ../src/mail/e-message-list.c:2753
 msgid "User Header 3"
 msgstr "Uporabniška glava 3"
 
-#: ../src/mail/e-message-list.c:2732 ../src/plugins/save-calendar/csv-format.c:346
+#: ../src/mail/e-message-list.c:2760 ../src/plugins/save-calendar/csv-format.c:346
 msgid "UID"
 msgstr "UID"
 
-#: ../src/mail/e-message-list.c:2739
+#: ../src/mail/e-message-list.c:2767
 msgid "Messages"
 msgstr "Sporočila"
 
-#: ../src/mail/e-message-list.c:2783
+#: ../src/mail/e-message-list.c:2811
 msgid "Messages To"
 msgstr "Sporočila za"
 
-#: ../src/mail/e-message-list.c:2953 ../src/mail/em-folder-tree.c:2620
+#: ../src/mail/e-message-list.c:2981 ../src/mail/em-folder-tree.c:2620
 #, c-format
 msgid "Moving messages into folder %s"
 msgstr "Premikanje sporočil v mapo %s"
 
-#: ../src/mail/e-message-list.c:2955 ../src/mail/em-folder-tree.c:2624
+#: ../src/mail/e-message-list.c:2983 ../src/mail/em-folder-tree.c:2624
 #, c-format
 msgid "Copying messages into folder %s"
 msgstr "Kopiranje sporočil v mapo %s"
 
-#: ../src/mail/e-message-list.c:3117
+#: ../src/mail/e-message-list.c:3145
 msgid "Select all visible messages"
 msgstr "Izberi vsa vidna sporočila"
 
-#: ../src/mail/e-message-list.c:3276
+#: ../src/mail/e-message-list.c:3304
 msgid "Message List"
 msgstr "Seznam sporočil"
 
-#: ../src/mail/e-message-list.c:3277
+#: ../src/mail/e-message-list.c:3305
 msgid "List of email messages in the selected folder"
 msgstr "Seznam e-sporočil v izbrani mapi"
 
 #. Translators: The %d is replaced with the actual count of recipients, which is always more than one.
-#: ../src/mail/em-composer-utils.c:436
+#: ../src/mail/em-composer-utils.c:437
 #, c-format
 msgid "Are you sure you want to send a message with %d To and CC recipients?"
 msgid_plural "Are you sure you want to send a message with %d To and CC recipients?"
@@ -19928,7 +19973,7 @@ msgstr[2] "Ali ste prepričani, da želite poslati sporočilo %d prejemnikoma?"
 msgstr[3] "Ali ste prepričani, da želite poslati sporočilo %d prejemnikom?"
 
 #. Translators: The %d is replaced with the actual count of recipients, which is always more than one.
-#: ../src/mail/em-composer-utils.c:442
+#: ../src/mail/em-composer-utils.c:443
 #, c-format
 msgid ""
 "You are trying to send a message to %d recipients in To and CC fields. This would result in "
@@ -19961,7 +20006,7 @@ msgstr[3] ""
 "prejemniki med seboj ne poznajo oziroma je vsebina zasebna. Morda je priporočljivo prejemnike "
 "vpisati v polje skrite kopije SKP."
 
-#: ../src/mail/em-composer-utils.c:694
+#: ../src/mail/em-composer-utils.c:695
 #, c-format
 msgid "Attachment changed"
 msgid_plural "%d attachments changed"
@@ -19970,7 +20015,7 @@ msgstr[1] "%d priloga je bila spremenjena"
 msgstr[2] "%d prilogi sta bili spremenjeni"
 msgstr[3] "%d priloge so bile spremenjene"
 
-#: ../src/mail/em-composer-utils.c:699
+#: ../src/mail/em-composer-utils.c:700
 #, c-format
 msgid ""
 "Attachment “%s” changed after being added to the message. Do you want to send the message "
@@ -19979,7 +20024,7 @@ msgstr ""
 "Priloga »%s« se je spremenila zatem, ko je bila dodana sporočilu. Ali želite vseeno poslati "
 "sporočilo?"
 
-#: ../src/mail/em-composer-utils.c:702
+#: ../src/mail/em-composer-utils.c:703
 #, c-format
 msgid ""
 "One attachment changed after being added to the message. Do you want to send the message "
@@ -20002,7 +20047,7 @@ msgstr[3] ""
 
 #. This message is never removed from the camel operation, otherwise the GtkInfoBar
 #. hides itself and the user sees no feedback.
-#: ../src/mail/em-composer-utils.c:1129
+#: ../src/mail/em-composer-utils.c:1130
 msgid "Waiting for attachments to load…"
 msgstr "Poteka nalaganje prilog …"
 
@@ -20010,7 +20055,7 @@ msgstr "Poteka nalaganje prilog …"
 #. * when quoting messages.  Each ${Variable} gets replaced
 #. * with a value.  To see a full list of available variables,
 #. * see mail/em-composer-utils.c:attribvars array.
-#: ../src/mail/em-composer-utils.c:2342
+#: ../src/mail/em-composer-utils.c:2343
 msgid ""
 "On ${AbbrevWeekdayName}, ${Year}-${Month}-${Day} at ${24Hour}:${Minute} ${TimeZone}, ${Sender} "
 "wrote:"
@@ -20018,75 +20063,75 @@ msgstr ""
 "Dne ${Day}.${Month}.${Year} (${AbbrevWeekdayName}) ob ${24Hour}:${Minute} ${TimeZone} je $"
 "{Sender} napisal(a):"
 
-#: ../src/mail/em-composer-utils.c:2348
+#: ../src/mail/em-composer-utils.c:2349
 msgid "-------- Forwarded Message --------"
 msgstr "-------- Posredovano sporočilo --------"
 
-#: ../src/mail/em-composer-utils.c:2353
+#: ../src/mail/em-composer-utils.c:2354
 msgid "-----Original Message-----"
 msgstr "-------- Izvirno sporočilo --------"
 
 #. Translators: This is a reply attribution in the message reply subject. The %s is replaced with the subject of the original message. Both 'Re'-s in the 'reply-attribution' translation context should translate into the same string, the same as the ':' separator.
-#: ../src/mail/em-composer-utils.c:3237
+#: ../src/mail/em-composer-utils.c:3238
 #, c-format
 msgctxt "reply-attribution"
 msgid "Re: %s"
 msgstr "Odg: %s"
 
-#: ../src/mail/em-composer-utils.c:3883
+#: ../src/mail/em-composer-utils.c:3884
 msgid "an unknown sender"
 msgstr "neznan pošiljatelj"
 
-#: ../src/mail/em-composer-utils.c:4509
+#: ../src/mail/em-composer-utils.c:4510
 msgid "Alternative Reply"
 msgstr "Alternativni odgovor"
 
-#: ../src/mail/em-composer-utils.c:4512 ../src/modules/calendar/e-cal-shell-view-actions.c:1668
+#: ../src/mail/em-composer-utils.c:4513 ../src/modules/calendar/e-cal-shell-view-actions.c:1668
 msgid "_Reply"
 msgstr "Odgovo_ri"
 
-#: ../src/mail/em-composer-utils.c:4530
+#: ../src/mail/em-composer-utils.c:4531
 msgid "Recipients:"
 msgstr "Prejemniki:"
 
-#: ../src/mail/em-composer-utils.c:4559
+#: ../src/mail/em-composer-utils.c:4560
 msgid "Reply to _Sender"
 msgstr "_Odgovori pošiljatelju"
 
-#: ../src/mail/em-composer-utils.c:4582
+#: ../src/mail/em-composer-utils.c:4583
 msgid "Reply style:"
 msgstr "Slog odgovo_ra:"
 
-#: ../src/mail/em-composer-utils.c:4595
+#: ../src/mail/em-composer-utils.c:4596
 msgid "Attach_ment"
 msgstr "_Priloga"
 
-#: ../src/mail/em-composer-utils.c:4599
+#: ../src/mail/em-composer-utils.c:4600
 msgid "Inline (_Outlook style)"
 msgstr "Medvrstično (slog _Outlook)"
 
-#: ../src/mail/em-composer-utils.c:4603
+#: ../src/mail/em-composer-utils.c:4604
 msgid "_Quote"
 msgstr "_Citiraj"
 
-#: ../src/mail/em-composer-utils.c:4607
+#: ../src/mail/em-composer-utils.c:4608
 msgid "Do _Not Quote"
 msgstr "Ne citira_j"
 
 #. Translators: The text is followed by the format combo with values like 'Plain Text', 'HTML' and so on
-#: ../src/mail/em-composer-utils.c:4628
+#: ../src/mail/em-composer-utils.c:4629
 msgid "_Format message in"
 msgstr "_Oblikuj sporočila v"
 
-#: ../src/mail/em-composer-utils.c:4645
+#: ../src/mail/em-composer-utils.c:4646
 msgid "Apply t_emplate"
 msgstr "Uveljavi _predlogo"
 
-#: ../src/mail/em-composer-utils.c:4658
+#: ../src/mail/em-composer-utils.c:4659
 msgid "Preserve original message S_ubject"
 msgstr "Ohrani izvorno _Zadevo sporočila"
 
-#: ../src/mail/em-composer-utils.c:4724
+#: ../src/mail/em-composer-utils.c:4725
 #, c-format
 msgid "one recipient"
 msgid_plural "%d recipients"
@@ -20096,11 +20141,11 @@ msgstr[2] "%d prejemnika"
 msgstr[3] "%d prejemniki"
 
 #. FIXME GTK_WINDOW (composer)
-#: ../src/mail/em-composer-utils.c:5302
+#: ../src/mail/em-composer-utils.c:5303
 msgid "Posting destination"
 msgstr "Cilj objave"
 
-#: ../src/mail/em-composer-utils.c:5307
+#: ../src/mail/em-composer-utils.c:5308
 msgid "Choose folders to post the message to."
 msgstr "Izberite mape, v katere želite objaviti sporočilo."
 
@@ -20741,17 +20786,6 @@ msgstr "je manj ali enako"
 #: ../src/mail/vfoldertypes.xml.in.h:39
 msgid "Replied to"
 msgstr "Odgovorjeno na"
-
-#: ../src/mail/filtertypes.xml.in.h:39 ../src/mail/searchtypes.xml.in.h:42
-#: ../src/mail/vfoldertypes.xml.in.h:42
-msgid "Important"
-msgstr "Pomembno"
-
-#. Past tense, as in "has been read".
-#: ../src/mail/filtertypes.xml.in.h:40 ../src/mail/mail-dialogs.ui.h:8
-#: ../src/mail/searchtypes.xml.in.h:43 ../src/mail/vfoldertypes.xml.in.h:43
-msgid "Read"
-msgstr "Prebrano"
 
 #: ../src/mail/filtertypes.xml.in.h:42 ../src/mail/searchtypes.xml.in.h:44
 #: ../src/mail/vfoldertypes.xml.in.h:45
@@ -24869,24 +24903,24 @@ msgstr "Brez kategorije"
 msgid "Show events with no category set"
 msgstr "Pokaži dogodke brez kategorije"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:703
+#: ../src/modules/calendar/e-cal-shell-view.c:705
 msgid "Calendar Context Menu"
 msgstr "Kontekstni meni koledarja"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:704
+#: ../src/modules/calendar/e-cal-shell-view.c:706
 msgid "Event Context Menu"
 msgstr "Kontekstni meni dogodka"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:705 ../src/modules/calendar/e-memo-shell-view.c:346
+#: ../src/modules/calendar/e-cal-shell-view.c:707 ../src/modules/calendar/e-memo-shell-view.c:348
 msgid "Memo Context Menu"
 msgstr "Kontekstni meni opomnika"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:706 ../src/modules/calendar/e-task-shell-view.c:542
+#: ../src/modules/calendar/e-cal-shell-view.c:708 ../src/modules/calendar/e-task-shell-view.c:544
 msgid "Task Context Menu"
 msgstr "Kontekstni meni opravila"
 
 #. Translators: It refers to a context menu shown when there is no event below the cursor nor selected; the opposite is the "Event Context Menu" text
-#: ../src/modules/calendar/e-cal-shell-view.c:708
+#: ../src/modules/calendar/e-cal-shell-view.c:710
 msgid "No Event Context Menu"
 msgstr "Kontekstni meni za nič dogodkov"
 
@@ -25129,15 +25163,15 @@ msgstr "Predogled seznama opomnikov pred tiskanjem"
 msgid "Show memos with no category set"
 msgstr "Pokaži beležke brez dodeljene kategorije"
 
-#: ../src/modules/calendar/e-memo-shell-view.c:236
+#: ../src/modules/calendar/e-memo-shell-view.c:238
 msgid "Delete Memos"
 msgstr "Izbriši opomnike"
 
-#: ../src/modules/calendar/e-memo-shell-view.c:238
+#: ../src/modules/calendar/e-memo-shell-view.c:240
 msgid "Delete Memo"
 msgstr "Izbriši opomnik"
 
-#: ../src/modules/calendar/e-memo-shell-view.c:347
+#: ../src/modules/calendar/e-memo-shell-view.c:349
 msgid "Memo List Context Menu"
 msgstr "Kontekstni meni seznama opomnikov"
 
@@ -25344,15 +25378,15 @@ msgstr ""
 "Filtri za naloge, ki imajo, ali pa tudi ne, datum začetka ali pa je ta datum pred časom, ki ga "
 "določa filter."
 
-#: ../src/modules/calendar/e-task-shell-view.c:380
+#: ../src/modules/calendar/e-task-shell-view.c:382
 msgid "Delete Tasks"
 msgstr "Izbriši naloge"
 
-#: ../src/modules/calendar/e-task-shell-view.c:382
+#: ../src/modules/calendar/e-task-shell-view.c:384
 msgid "Delete Task"
 msgstr "Izbriši nalogo"
 
-#: ../src/modules/calendar/e-task-shell-view.c:543
+#: ../src/modules/calendar/e-task-shell-view.c:545
 msgid "Task List Context Menu"
 msgstr "Kontekstni meni seznama opravil"
 
@@ -28005,40 +28039,40 @@ msgstr ""
 "Če se v besedilu sporočila pojavijo ključne besede, ki nakazujejo, da bi sporočilo moralo "
 "imeti prilogo, te pa ni, vstavek pokaže opozorilo."
 
-#: ../src/plugins/bbdb/bbdb.c:701 ../src/plugins/bbdb/bbdb.c:824
+#: ../src/plugins/bbdb/bbdb.c:704 ../src/plugins/bbdb/bbdb.c:827
 #: ../src/plugins/bbdb/org-gnome-evolution-bbdb.eplug.xml.h:1
 msgid "Automatic Contacts"
 msgstr "Samodejni stiki"
 
 #. Enable BBDB checkbox
-#: ../src/plugins/bbdb/bbdb.c:716
+#: ../src/plugins/bbdb/bbdb.c:719
 msgid "Create _address book entries when sending mails"
 msgstr "_Ustvari vnose v imeniku pri odgovarjanju na sporočila"
 
 #. File Under setting
-#: ../src/plugins/bbdb/bbdb.c:727
+#: ../src/plugins/bbdb/bbdb.c:730
 msgid "Set File _under as “First Last”, instead of “Last, First”"
 msgstr "Zavedi pod naj sledi _obliki »Ime Priimek« in ne »Priimek, Ime«"
 
-#: ../src/plugins/bbdb/bbdb.c:738
+#: ../src/plugins/bbdb/bbdb.c:741
 msgid "Select Address book for Automatic Contacts"
 msgstr "Izberite imenik za samodejne stike"
 
-#: ../src/plugins/bbdb/bbdb.c:758
+#: ../src/plugins/bbdb/bbdb.c:761
 msgid "Instant Messaging Contacts"
 msgstr "Stiki hipnega sporočanja"
 
 #. Enable Gaim Checkbox
-#: ../src/plugins/bbdb/bbdb.c:773
+#: ../src/plugins/bbdb/bbdb.c:776
 msgid "_Synchronize contact info and images from Pidgin buddy list"
 msgstr "_Uskladi podatke in slike stikov s seznama stikov programa Pidgin"
 
-#: ../src/plugins/bbdb/bbdb.c:783
+#: ../src/plugins/bbdb/bbdb.c:786
 msgid "Select Address book for Pidgin buddy list"
 msgstr "Izberite imenik za seznam stikov Pidgin"
 
 #. Synchronize now button.
-#: ../src/plugins/bbdb/bbdb.c:799
+#: ../src/plugins/bbdb/bbdb.c:802
 msgid "Synchronize with _buddy list now"
 msgstr "Uskladi s _seznamom prijateljev"
 
