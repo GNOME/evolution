@@ -28,8 +28,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: evolution\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
-"POT-Creation-Date: 2026-12-10 16:31+0000\n"
-"PO-Revision-Date: 2026-12-12 05:55-0300\n"
+"POT-Creation-Date: 2026-12-11 09:59+0000\n"
+"PO-Revision-Date: 2026-12-12 20:14-0300\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
@@ -6005,7 +6005,7 @@ msgstr "Endereços Web"
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3501
 #: ../src/calendar/gui/caltypes.xml.in.h:14
 #: ../src/calendar/gui/e-cal-table-events.c:23
-#: ../src/calendar/gui/e-cal-table-tasks.c:31 ../src/mail/e-message-list.c:2697
+#: ../src/calendar/gui/e-cal-table-tasks.c:31 ../src/mail/e-message-list.c:2725
 #: ../src/plugins/publish-calendar/publish-calendar.c:848
 #: ../src/plugins/publish-calendar/publish-calendar.ui.h:23
 #: ../src/plugins/save-calendar/csv-format.c:361
@@ -8452,8 +8452,8 @@ msgstr "Precisa de ação"
 #: ../src/calendar/gui/e-cal-table-memos.c:25
 #: ../src/calendar/gui/e-cal-table-tasks.c:29
 #: ../src/calendar/gui/e-meeting-list-view.c:672
-#: ../src/calendar/gui/tasktypes.xml.in.h:8 ../src/mail/e-message-list.c:2529
-#: ../src/mail/e-message-list.c:2530 ../src/mail/filtertypes.xml.in.h:36
+#: ../src/calendar/gui/tasktypes.xml.in.h:8 ../src/mail/e-message-list.c:2557
+#: ../src/mail/e-message-list.c:2558 ../src/mail/filtertypes.xml.in.h:36
 #: ../src/mail/searchtypes.xml.in.h:38 ../src/mail/vfoldertypes.xml.in.h:38
 msgid "Status"
 msgstr "Estado"
@@ -9765,8 +9765,8 @@ msgstr "Memorandos — %s"
 #: ../src/em-format/e-mail-formatter-attachment.c:374
 #: ../src/e-util/e-attachment-bar.c:140 ../src/e-util/e-attachment-bar.c:145
 #: ../src/e-util/e-attachment-paned.c:156
-#: ../src/e-util/e-attachment-paned.c:161 ../src/mail/e-message-list.c:2540
-#: ../src/mail/e-message-list.c:2541
+#: ../src/e-util/e-attachment-paned.c:161 ../src/mail/e-message-list.c:2568
+#: ../src/mail/e-message-list.c:2569
 msgid "Attachment"
 msgid_plural "Attachments"
 msgstr[0] "Anexo"
@@ -10939,7 +10939,7 @@ msgstr "RSVP"
 
 #: ../src/calendar/gui/e-meeting-store.c:174
 #: ../src/calendar/gui/e-meeting-store.c:197
-#: ../src/calendar/gui/tasktypes.xml.in.h:14
+#: ../src/calendar/gui/tasktypes.xml.in.h:14 ../src/mail/e-message-list.c:1003
 #: ../src/plugins/save-calendar/csv-format.c:351
 msgid "Completed"
 msgstr "Concluída"
@@ -13977,7 +13977,7 @@ msgstr "Reproduzir o anexo no reprodutor de áudio embutido"
 
 #: ../src/em-format/e-mail-formatter-headers.c:97
 #: ../src/em-format/e-mail-part-headers.c:29
-#: ../src/mail/e-mail-tag-editor.c:176 ../src/mail/e-message-list.c:2557
+#: ../src/mail/e-mail-tag-editor.c:176 ../src/mail/e-message-list.c:2585
 #: ../src/modules/mail/em-mailer-prefs.c:56
 msgid "From"
 msgstr "De"
@@ -14022,13 +14022,13 @@ msgid "Format part as an RFC822 message"
 msgstr "Formatar parte como uma mensagem RFC822"
 
 #: ../src/em-format/e-mail-formatter-print.c:37
-#: ../src/e-util/e-attachment-tree-view.c:182 ../src/mail/e-message-list.c:2577
+#: ../src/e-util/e-attachment-tree-view.c:182 ../src/mail/e-message-list.c:2605
 msgid "Size"
 msgstr "Tamanho"
 
 #: ../src/em-format/e-mail-formatter-quote-headers.c:171
 #: ../src/em-format/e-mail-part-headers.c:34
-#: ../src/mail/e-mail-tag-editor.c:181 ../src/mail/e-message-list.c:2563
+#: ../src/mail/e-mail-tag-editor.c:181 ../src/mail/e-message-list.c:2591
 #: ../src/mail/filtertypes.xml.in.h:16 ../src/mail/searchtypes.xml.in.h:17
 #: ../src/mail/vfoldertypes.xml.in.h:17
 #: ../src/modules/mail/em-mailer-prefs.c:61
@@ -14270,7 +14270,7 @@ msgstr "Formatar parte como texto markdown"
 
 #: ../src/em-format/e-mail-formatter-utils.c:201
 #: ../src/em-format/e-mail-formatter-utils.c:226
-#: ../src/em-format/e-mail-part-headers.c:31 ../src/mail/e-message-list.c:2584
+#: ../src/em-format/e-mail-part-headers.c:31 ../src/mail/e-message-list.c:2612
 #: ../src/mail/searchtypes.xml.in.h:11 ../src/mail/vfoldertypes.xml.in.h:11
 #: ../src/modules/mail/em-mailer-prefs.c:58
 msgid "To"
@@ -14412,7 +14412,7 @@ msgid "Reply-To"
 msgstr "Responder para"
 
 #: ../src/em-format/e-mail-part-headers.c:35 ../src/e-util/e-dateedit.c:579
-#: ../src/e-util/e-dateedit.c:601 ../src/mail/e-message-list.c:2571
+#: ../src/e-util/e-dateedit.c:601 ../src/mail/e-message-list.c:2599
 #: ../src/modules/mail/em-mailer-prefs.c:62
 msgid "Date"
 msgstr "Data"
@@ -18056,28 +18056,28 @@ msgstr "Barra de ferramentas"
 msgid "Enter a URL here"
 msgstr "Digite uma URL aqui"
 
-#: ../src/e-util/e-virtual-tree.c:7141 ../src/e-util/e-virtual-tree.c:7249
+#: ../src/e-util/e-virtual-tree.c:7164 ../src/e-util/e-virtual-tree.c:7272
 msgid "Sort _Ascending"
 msgstr "Ordem _crescente"
 
-#: ../src/e-util/e-virtual-tree.c:7143 ../src/e-util/e-virtual-tree.c:7250
+#: ../src/e-util/e-virtual-tree.c:7166 ../src/e-util/e-virtual-tree.c:7273
 msgid "Sort _Descending"
 msgstr "Ordem _decrescente"
 
-#: ../src/e-util/e-virtual-tree.c:7145 ../src/e-util/e-virtual-tree.c:7251
+#: ../src/e-util/e-virtual-tree.c:7168 ../src/e-util/e-virtual-tree.c:7274
 msgid "_Unsort"
 msgstr "_Desordenar"
 
-#: ../src/e-util/e-virtual-tree.c:7147 ../src/e-util/e-virtual-tree.c:7256
+#: ../src/e-util/e-virtual-tree.c:7170 ../src/e-util/e-virtual-tree.c:7279
 msgid "_Remove This Column"
 msgstr "Remover esta _coluna"
 
-#: ../src/e-util/e-virtual-tree.c:7149 ../src/e-util/e-virtual-tree.c:7283
+#: ../src/e-util/e-virtual-tree.c:7172 ../src/e-util/e-virtual-tree.c:7306
 #: ../src/shell/e-shell-view.c:1126
 msgid "Custo_mize Current View…"
 msgstr "Personali_zar visão atual…"
 
-#: ../src/e-util/e-virtual-tree.c:7279
+#: ../src/e-util/e-virtual-tree.c:7302
 msgid "Available _Columns"
 msgstr "Colunas _disponíveis"
 
@@ -20832,7 +20832,7 @@ msgstr "Falha ao ler o conteúdo do arquivo"
 msgid "No folder selected."
 msgstr "Nenhuma pasta selecionada."
 
-#: ../src/mail/e-message-list.c:479 ../src/mail/e-message-list.c:1432
+#: ../src/mail/e-message-list.c:479 ../src/mail/e-message-list.c:1460
 msgid "Generating message list…"
 msgstr "Gerando lista de mensagens…"
 
@@ -20856,129 +20856,173 @@ msgstr ""
 msgid "There are no messages in this folder."
 msgstr "Não há mensagens nesta pasta."
 
-#: ../src/mail/e-message-list.c:1584
+#. Past tense, as in "has been read".
+#: ../src/mail/e-message-list.c:783 ../src/mail/filtertypes.xml.in.h:40
+#: ../src/mail/mail-dialogs.ui.h:8 ../src/mail/searchtypes.xml.in.h:43
+#: ../src/mail/vfoldertypes.xml.in.h:43
+msgid "Read"
+msgstr "Lida"
+
+#: ../src/mail/e-message-list.c:783
+msgid "Unread"
+msgstr "Não lido"
+
+#: ../src/mail/e-message-list.c:785
+msgid "Answered"
+msgstr "Respondida"
+
+#: ../src/mail/e-message-list.c:787
+msgid "Forwarded"
+msgstr "Encaminhado"
+
+#: ../src/mail/e-message-list.c:811
+msgid "Has attachments"
+msgstr "Têm anexos"
+
+#: ../src/mail/e-message-list.c:832 ../src/mail/filtertypes.xml.in.h:39
+#: ../src/mail/searchtypes.xml.in.h:42 ../src/mail/vfoldertypes.xml.in.h:42
+msgid "Important"
+msgstr "Importante"
+
+#: ../src/mail/e-message-list.c:1006 ../src/mail/e-message-list.c:1612
 msgid "Follow-up"
 msgstr "Lembrete"
 
-#: ../src/mail/e-message-list.c:2454
+#: ../src/mail/e-message-list.c:1033
+msgid "Score: Lowest"
+msgstr "Nível: mínimo"
+
+#: ../src/mail/e-message-list.c:1036
+msgid "Score: Lower"
+msgstr "Nível: menor"
+
+#: ../src/mail/e-message-list.c:1039
+msgid "Score: Highest"
+msgstr "Nível: máximo"
+
+#: ../src/mail/e-message-list.c:1042
+msgid "Score: Higher"
+msgstr "Nível: maior"
+
+#: ../src/mail/e-message-list.c:2482
 msgid "(Preview not available)"
 msgstr "(Pré-visualização não disponível)"
 
-#: ../src/mail/e-message-list.c:2551 ../src/mail/e-message-list.c:2552
+#: ../src/mail/e-message-list.c:2579 ../src/mail/e-message-list.c:2580
 msgid "Flagged"
 msgstr "Marcada"
 
-#: ../src/mail/e-message-list.c:2591 ../src/mail/filtertypes.xml.in.h:13
+#: ../src/mail/e-message-list.c:2619 ../src/mail/filtertypes.xml.in.h:13
 #: ../src/mail/searchtypes.xml.in.h:14 ../src/mail/vfoldertypes.xml.in.h:14
 msgid "CC"
 msgstr "CC"
 
-#: ../src/mail/e-message-list.c:2598
+#: ../src/mail/e-message-list.c:2626
 msgid "Received"
 msgstr "Recebida"
 
-#: ../src/mail/e-message-list.c:2604 ../src/mail/filtertypes.xml.in.h:1
+#: ../src/mail/e-message-list.c:2632 ../src/mail/filtertypes.xml.in.h:1
 #: ../src/mail/searchtypes.xml.in.h:1 ../src/mail/vfoldertypes.xml.in.h:1
 msgid "Sender"
 msgstr "Remetente"
 
-#: ../src/mail/e-message-list.c:2611
+#: ../src/mail/e-message-list.c:2639
 msgid "Sender EMail"
 msgstr "E-mail do remetente"
 
-#: ../src/mail/e-message-list.c:2618 ../src/mail/filtertypes.xml.in.h:12
+#: ../src/mail/e-message-list.c:2646 ../src/mail/filtertypes.xml.in.h:12
 #: ../src/mail/searchtypes.xml.in.h:10 ../src/mail/vfoldertypes.xml.in.h:10
 msgid "Recipients"
 msgstr "Destinatários"
 
-#: ../src/mail/e-message-list.c:2625
+#: ../src/mail/e-message-list.c:2653
 msgid "Recipients EMail"
 msgstr "E-mail dos destinatários"
 
-#: ../src/mail/e-message-list.c:2632
+#: ../src/mail/e-message-list.c:2660
 msgid "Correspondents"
 msgstr "Correspondentes"
 
-#: ../src/mail/e-message-list.c:2639
+#: ../src/mail/e-message-list.c:2667
 msgid "Subject Trimmed"
 msgstr "Assunto cortado"
 
-#: ../src/mail/e-message-list.c:2646 ../src/mail/em-folder-properties.c:1456
+#: ../src/mail/e-message-list.c:2674 ../src/mail/em-folder-properties.c:1456
 #: ../src/mail/mail-config.ui.h:134
 msgid "Labels"
 msgstr "Rótulo"
 
-#: ../src/mail/e-message-list.c:2653
+#: ../src/mail/e-message-list.c:2681
 msgid "Mailing List"
 msgstr "Lista de discussão"
 
-#: ../src/mail/e-message-list.c:2665 ../src/mail/e-message-list.c:2666
+#: ../src/mail/e-message-list.c:2693 ../src/mail/e-message-list.c:2694
 msgid "Flag Status"
 msgstr "Marcar estado"
 
-#: ../src/mail/e-message-list.c:2672
+#: ../src/mail/e-message-list.c:2700
 msgid "Follow Up Flag"
 msgstr "Marca de acompanhamento"
 
-#: ../src/mail/e-message-list.c:2679 ../src/mail/filtertypes.xml.in.h:47
+#: ../src/mail/e-message-list.c:2707 ../src/mail/filtertypes.xml.in.h:47
 #: ../src/mail/searchtypes.xml.in.h:49 ../src/mail/vfoldertypes.xml.in.h:50
 msgid "Follow Up Due By"
 msgstr "Acompanhar devido a"
 
-#: ../src/mail/e-message-list.c:2690 ../src/mail/e-message-list.c:2691
+#: ../src/mail/e-message-list.c:2718 ../src/mail/e-message-list.c:2719
 #: ../src/mail/filtertypes.xml.in.h:30 ../src/mail/searchtypes.xml.in.h:32
 #: ../src/mail/vfoldertypes.xml.in.h:32
 msgid "Score"
 msgstr "Pontuação"
 
-#: ../src/mail/e-message-list.c:2704
+#: ../src/mail/e-message-list.c:2732
 msgid "Body Preview"
 msgstr "Visualizar corpo"
 
-#: ../src/mail/e-message-list.c:2711
+#: ../src/mail/e-message-list.c:2739
 msgid "User Header 1"
 msgstr "Cabeçalho de usuário 1"
 
-#: ../src/mail/e-message-list.c:2718
+#: ../src/mail/e-message-list.c:2746
 msgid "User Header 2"
 msgstr "Cabeçalho de usuário 2"
 
-#: ../src/mail/e-message-list.c:2725
+#: ../src/mail/e-message-list.c:2753
 msgid "User Header 3"
 msgstr "Cabeçalho de usuário 3"
 
-#: ../src/mail/e-message-list.c:2732
+#: ../src/mail/e-message-list.c:2760
 #: ../src/plugins/save-calendar/csv-format.c:346
 msgid "UID"
 msgstr "UID"
 
-#: ../src/mail/e-message-list.c:2739
+#: ../src/mail/e-message-list.c:2767
 msgid "Messages"
 msgstr "Mensagens"
 
-#: ../src/mail/e-message-list.c:2783
+#: ../src/mail/e-message-list.c:2811
 msgid "Messages To"
 msgstr "Mensagens para"
 
-#: ../src/mail/e-message-list.c:2953 ../src/mail/em-folder-tree.c:2620
+#: ../src/mail/e-message-list.c:2981 ../src/mail/em-folder-tree.c:2620
 #, c-format
 msgid "Moving messages into folder %s"
 msgstr "Movendo mensagens para pasta %s"
 
-#: ../src/mail/e-message-list.c:2955 ../src/mail/em-folder-tree.c:2624
+#: ../src/mail/e-message-list.c:2983 ../src/mail/em-folder-tree.c:2624
 #, c-format
 msgid "Copying messages into folder %s"
 msgstr "Copiando mensagens para pasta %s"
 
-#: ../src/mail/e-message-list.c:3117
+#: ../src/mail/e-message-list.c:3145
 msgid "Select all visible messages"
 msgstr "Seleciona todas as mensagens visíveis"
 
-#: ../src/mail/e-message-list.c:3276
+#: ../src/mail/e-message-list.c:3304
 msgid "Message List"
 msgstr "Lista de mensagens"
 
-#: ../src/mail/e-message-list.c:3277
+#: ../src/mail/e-message-list.c:3305
 msgid "List of email messages in the selected folder"
 msgstr "Lista de mensagens de e-mails na pasta selecionada"
 
@@ -21795,17 +21839,6 @@ msgstr "é menor ou igual a"
 #: ../src/mail/vfoldertypes.xml.in.h:39
 msgid "Replied to"
 msgstr "Em resposta a"
-
-#: ../src/mail/filtertypes.xml.in.h:39 ../src/mail/searchtypes.xml.in.h:42
-#: ../src/mail/vfoldertypes.xml.in.h:42
-msgid "Important"
-msgstr "Importante"
-
-#. Past tense, as in "has been read".
-#: ../src/mail/filtertypes.xml.in.h:40 ../src/mail/mail-dialogs.ui.h:8
-#: ../src/mail/searchtypes.xml.in.h:43 ../src/mail/vfoldertypes.xml.in.h:43
-msgid "Read"
-msgstr "Lida"
 
 #: ../src/mail/filtertypes.xml.in.h:42 ../src/mail/searchtypes.xml.in.h:44
 #: ../src/mail/vfoldertypes.xml.in.h:45
@@ -32252,23 +32285,8 @@ msgstr "Certificado importado"
 #~ msgid "Seen"
 #~ msgstr "Lida"
 
-#~ msgid "Answered"
-#~ msgstr "Respondida"
-
-#~ msgid "Forwarded"
-#~ msgstr "Encaminhado"
-
-#~ msgid "Lowest"
-#~ msgstr "Mínima"
-
 #~ msgid "Lower"
 #~ msgstr "Menor"
-
-#~ msgid "Higher"
-#~ msgstr "Maior"
-
-#~ msgid "Highest"
-#~ msgstr "Máxima"
 
 #~ msgid "Generating message list"
 #~ msgstr "Gerando lista de mensagens"
