@@ -28,8 +28,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: evolution\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
-"POT-Creation-Date: 2026-12-04 11:56+0000\n"
-"PO-Revision-Date: 2026-12-06 08:38-0300\n"
+"POT-Creation-Date: 2026-12-10 16:31+0000\n"
+"PO-Revision-Date: 2026-12-12 05:55-0300\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
@@ -1315,8 +1315,8 @@ msgid ""
 "it covers completely"
 msgstr ""
 "Se deve exibir um evento de múltiplos dias na área de todo o dia da visão de "
-"Dia/Semana útil também para dias preenchidos apenas parcialmente, e "
-"não só para dias em que eles completam por inteiro"
+"Dia/Semana útil também para dias preenchidos apenas parcialmente, e não só "
+"para dias em que eles completam por inteiro"
 
 #: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:201
 msgid "(Deprecated) First day of the week, from Sunday (0) to Saturday (6)"
@@ -4410,7 +4410,7 @@ msgstr "Contatos"
 #: ../src/e-util/e-collection-account-wizard.c:863
 #: ../src/e-util/e-webdav-browser.c:533
 #: ../src/modules/calendar/e-cal-shell-view-actions.c:195
-#: ../src/modules/calendar/e-cal-shell-view.c:724
+#: ../src/modules/calendar/e-cal-shell-view.c:726
 #: ../src/plugins/publish-calendar/publish-calendar.ui.h:22
 msgid "Calendar"
 msgstr "Agenda"
@@ -4430,7 +4430,7 @@ msgstr "Correio"
 #: ../src/modules/calendar/e-cal-shell-content.c:1936
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:201
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:218
-#: ../src/modules/calendar/e-memo-shell-view.c:363
+#: ../src/modules/calendar/e-memo-shell-view.c:365
 msgid "Memos"
 msgstr "Memorandos"
 
@@ -4443,7 +4443,7 @@ msgstr "Memorandos"
 #: ../src/modules/calendar/e-cal-shell-content.c:1909
 #: ../src/modules/calendar/e-task-shell-view-actions.c:252
 #: ../src/modules/calendar/e-task-shell-view-actions.c:269
-#: ../src/modules/calendar/e-task-shell-view.c:561
+#: ../src/modules/calendar/e-task-shell-view.c:563
 msgid "Tasks"
 msgstr "Tarefas"
 
@@ -4984,7 +4984,7 @@ msgstr ""
 #: ../src/e-util/gal-view-instance-save-as-dialog.c:250
 #: ../src/mail/e-mail-config-window.c:294 ../src/mail/e-mail-label-dialog.c:162
 #: ../src/mail/e-mail-reader.c:5440 ../src/mail/e-mail-tag-editor.c:140
-#: ../src/mail/e-mail-viewer.c:593 ../src/mail/em-composer-utils.c:4511
+#: ../src/mail/e-mail-viewer.c:593 ../src/mail/em-composer-utils.c:4512
 #: ../src/mail/em-folder-selector.c:606 ../src/mail/mail-config.ui.h:2
 #: ../src/mail/mail.error.xml.h:16 ../src/mail/mail-send-recv.c:866
 #: ../src/mail/mail-send-recv.c:947 ../src/mail/mail-vfolder-ui.c:136
@@ -6227,8 +6227,8 @@ msgstr "_Categorias…"
 #: ../src/mail/e-mail-notes.c:918 ../src/mail/e-mail-reader.c:4121
 #: ../src/mail/e-mail-reader-utils.c:800 ../src/mail/e-mail-viewer.c:567
 #: ../src/mail/e-mail-viewer.c:1564 ../src/mail/e-mail-viewer.c:2511
-#: ../src/mail/e-mail-viewer.c:2524 ../src/mail/em-composer-utils.c:4304
-#: ../src/mail/em-composer-utils.c:4327 ../src/mail/mail-send-recv.c:589
+#: ../src/mail/e-mail-viewer.c:2524 ../src/mail/em-composer-utils.c:4305
+#: ../src/mail/em-composer-utils.c:4328 ../src/mail/mail-send-recv.c:589
 #: ../src/mail/mail-send-recv.c:1485
 #: ../src/modules/accounts-window/e-accounts-window-editors.c:160
 #: ../src/modules/mail/e-mail-attachment-handler.c:543
@@ -7680,7 +7680,7 @@ msgid "_Save Changes"
 msgstr "_Salvar alterações"
 
 #: ../src/calendar/calendar.error.xml.h:40
-#: ../src/composer/mail-composer.error.xml.h:15
+#: ../src/composer/mail-composer.error.xml.h:22
 msgid "_Discard Changes"
 msgstr "_Descartar alterações"
 
@@ -7720,7 +7720,7 @@ msgstr ""
 "eles respondam."
 
 #: ../src/calendar/calendar.error.xml.h:49
-#: ../src/composer/mail-composer.error.xml.h:40 ../src/mail/mail.error.xml.h:8
+#: ../src/composer/mail-composer.error.xml.h:44 ../src/mail/mail.error.xml.h:8
 #: ../src/plugins/attachment-reminder/org-gnome-attachment-reminder.error.xml.h:5
 msgid "_Send"
 msgstr "_Enviar"
@@ -13691,6 +13691,10 @@ msgstr ""
 "ser que você decida salvar a mensagem na sua pasta de rascunhos. Isto "
 "permitirá que você continue a mensagem mais tarde."
 
+#: ../src/composer/mail-composer.error.xml.h:15
+msgid "_Discard Message"
+msgstr "_Descartar mensagem"
+
 #. Response codes were chosen somewhat arbitrarily.
 #: ../src/composer/mail-composer.error.xml.h:17
 msgid "_Continue Editing"
@@ -13706,10 +13710,34 @@ msgstr ""
 "Você tem certeza de que deseja descartar a mensagem que você está redigindo?"
 
 #: ../src/composer/mail-composer.error.xml.h:20
+msgid ""
+"Are you sure you want to discard the changes to the draft, titled “{0}”, you "
+"are editing?"
+msgstr ""
+"Você tem certeza de que deseja descartar as mudanças no rascunho, intitulada "
+"“{0}”, que você está redigindo?"
+
+#: ../src/composer/mail-composer.error.xml.h:21
+msgid ""
+"Closing this composer window will discard the changes you made to the draft. "
+"Its last saved version will remain in your Drafts folder."
+msgstr ""
+"Fechar esta janela do compositor fará com que todas as mudanças feitas por "
+"você ao rascunho sejam descartadas. A última versão salva continuará na sua "
+"pasta de rascunhos."
+
+#: ../src/composer/mail-composer.error.xml.h:23
+msgid ""
+"Are you sure you want to discard the changes to the draft you are editing?"
+msgstr ""
+"Você tem certeza de que deseja descartar as mudanças feitas ao rascunho que "
+"você está redigindo?"
+
+#: ../src/composer/mail-composer.error.xml.h:24
 msgid "Could not create message."
 msgstr "Não foi possível criar a mensagem."
 
-#: ../src/composer/mail-composer.error.xml.h:21
+#: ../src/composer/mail-composer.error.xml.h:25
 msgid ""
 "You may need to select different mail options.\n"
 "\n"
@@ -13719,62 +13747,62 @@ msgstr ""
 "\n"
 "Erro detalhado: {0}"
 
-#: ../src/composer/mail-composer.error.xml.h:24
+#: ../src/composer/mail-composer.error.xml.h:28
 msgid "Could not read signature file “{0}”."
 msgstr "Não foi possível ler o arquivo de assinatura “{0}”."
 
-#: ../src/composer/mail-composer.error.xml.h:25
+#: ../src/composer/mail-composer.error.xml.h:29
 msgid "All accounts have been removed."
 msgstr "Todas as contas foram removidas."
 
-#: ../src/composer/mail-composer.error.xml.h:26
+#: ../src/composer/mail-composer.error.xml.h:30
 msgid "You need to configure an account before you can compose mail."
 msgstr "Você deve configurar uma conta antes de poder redigir uma mensagem."
 
-#: ../src/composer/mail-composer.error.xml.h:27
+#: ../src/composer/mail-composer.error.xml.h:31
 msgid "An error occurred while saving to your Outbox folder."
 msgstr "Ocorreu um erro ao salvar na sua pasta de saída."
 
-#: ../src/composer/mail-composer.error.xml.h:28
+#: ../src/composer/mail-composer.error.xml.h:32
 msgid "The reported error was “{0}”. The message has not been sent."
 msgstr "O erro informado foi “{0}”. A mensagem pode não ter sido enviada."
 
-#: ../src/composer/mail-composer.error.xml.h:29
+#: ../src/composer/mail-composer.error.xml.h:33
 msgid "An error occurred while saving to your Drafts folder."
 msgstr "Ocorreu um erro ao salvar na sua pasta de rascunhos."
 
-#: ../src/composer/mail-composer.error.xml.h:30
+#: ../src/composer/mail-composer.error.xml.h:34
 msgid ""
 "The reported error was “{0}”. The message has most likely not been saved."
 msgstr "O erro informado foi “{0}”. A mensagem pode não ter sido salva."
 
-#: ../src/composer/mail-composer.error.xml.h:31
+#: ../src/composer/mail-composer.error.xml.h:35
 msgid "An error occurred while sending. How do you want to proceed?"
 msgstr "Ocorreu um erro ao enviar. O que você gostaria de fazer?"
 
-#: ../src/composer/mail-composer.error.xml.h:32
+#: ../src/composer/mail-composer.error.xml.h:36
 #: ../src/mail/mail.error.xml.h:181
 msgid "The reported error was “{0}”."
 msgstr "O erro informado foi “{0}”."
 
-#: ../src/composer/mail-composer.error.xml.h:33
+#: ../src/composer/mail-composer.error.xml.h:37
 msgid "_Save to Outbox"
 msgstr "_Salvar para caixa de saída"
 
-#: ../src/composer/mail-composer.error.xml.h:34
+#: ../src/composer/mail-composer.error.xml.h:38
 #: ../src/e-util/e-collection-account-wizard.c:718
 msgid "_Try Again"
 msgstr "_Tentar novamente"
 
-#: ../src/composer/mail-composer.error.xml.h:35
+#: ../src/composer/mail-composer.error.xml.h:39
 msgid "Your message was sent, but an error occurred during post-processing."
 msgstr "Sua mensagem foi enviada, mas um erro ocorreu durante o processamento."
 
-#: ../src/composer/mail-composer.error.xml.h:36
+#: ../src/composer/mail-composer.error.xml.h:40
 msgid "Saving message to Outbox."
 msgstr "Salvando mensagem na caixa de saída."
 
-#: ../src/composer/mail-composer.error.xml.h:37
+#: ../src/composer/mail-composer.error.xml.h:41
 msgid ""
 "The message will be saved to your local Outbox folder, because the "
 "destination service is currently unavailable. You can send the message by "
@@ -13784,11 +13812,11 @@ msgstr ""
 "de destino estar indisponível no momento. Você pode enviar a mensagem "
 "clicando no botão Enviar/receber na barra de ferramentas do Evolution."
 
-#: ../src/composer/mail-composer.error.xml.h:38
+#: ../src/composer/mail-composer.error.xml.h:42
 msgid "Are you sure you want to send the message?"
 msgstr "Você tem certeza de que deseja enviar a mensagem?"
 
-#: ../src/composer/mail-composer.error.xml.h:39
+#: ../src/composer/mail-composer.error.xml.h:43
 msgid ""
 "A keyboard accelerator to send the message has been pressed. Either cancel "
 "sending the message, if it was done by an accident, or send the message."
@@ -13796,11 +13824,11 @@ msgstr ""
 "Um atalho para enviar a mensagem foi pressionado. Cancele o envio da "
 "mensagem, se o atalho foi pressionado por acidente, ou envie a mensagem."
 
-#: ../src/composer/mail-composer.error.xml.h:41
+#: ../src/composer/mail-composer.error.xml.h:45
 msgid "Are you sure you want to change the composer format?"
 msgstr "Você tem certeza de que deseja alterar o formato do redator?"
 
-#: ../src/composer/mail-composer.error.xml.h:42
+#: ../src/composer/mail-composer.error.xml.h:46
 msgid ""
 "Switching to Plain Text format will cause the text to lose all the HTML "
 "formatting. Do you want to continue?"
@@ -13808,23 +13836,23 @@ msgstr ""
 "Alternar para formato texto plano causará toda a formatação do texto ser "
 "perdida. Você deseja continuar?"
 
-#: ../src/composer/mail-composer.error.xml.h:43
+#: ../src/composer/mail-composer.error.xml.h:47
 msgid "_Don’t lose formatting"
 msgstr "_Não perder a formatação"
 
-#: ../src/composer/mail-composer.error.xml.h:44
+#: ../src/composer/mail-composer.error.xml.h:48
 msgid "Lose _formatting"
 msgstr "Perder a _formatação"
 
-#: ../src/composer/mail-composer.error.xml.h:45
+#: ../src/composer/mail-composer.error.xml.h:49
 msgid "An error occurred while saving to your Templates folder."
 msgstr "Ocorreu um erro ao salvar na sua pasta de Modelos."
 
-#: ../src/composer/mail-composer.error.xml.h:46
+#: ../src/composer/mail-composer.error.xml.h:50
 msgid "Are you sure you want to convert the message into a meeting?"
 msgstr "Você tem certeza de que deseja converter a mensagem em uma reunião?"
 
-#: ../src/composer/mail-composer.error.xml.h:47
+#: ../src/composer/mail-composer.error.xml.h:51
 msgid ""
 "By converting the message into the meeting the composed message will be "
 "closed and the changes being done discarded."
@@ -13832,15 +13860,15 @@ msgstr ""
 "Ao converter a mensagem na reunião, a mensagem redigida será fechada e as "
 "alterações feitas descartadas."
 
-#: ../src/composer/mail-composer.error.xml.h:48
+#: ../src/composer/mail-composer.error.xml.h:52
 msgid "Convert to _Meeting"
 msgstr "Converter em u_ma reunião"
 
-#: ../src/composer/mail-composer.error.xml.h:49
+#: ../src/composer/mail-composer.error.xml.h:53
 msgid "Are you sure you want to convert the event into a message?"
 msgstr "Você tem certeza de que deseja converter o evento em uma mensagem?"
 
-#: ../src/composer/mail-composer.error.xml.h:50
+#: ../src/composer/mail-composer.error.xml.h:54
 msgid ""
 "By converting the event into the message the editing window will be closed "
 "and the changes being done discarded."
@@ -13848,15 +13876,15 @@ msgstr ""
 "Ao converter o evento na mensagem, a janela de edição será fechada e as "
 "alterações feitas descartadas."
 
-#: ../src/composer/mail-composer.error.xml.h:51
+#: ../src/composer/mail-composer.error.xml.h:55
 msgid "Convert to _Message"
 msgstr "Converter para _mensagem"
 
-#: ../src/composer/mail-composer.error.xml.h:52
+#: ../src/composer/mail-composer.error.xml.h:56
 msgid "Are you sure you want to convert the memo into a message?"
 msgstr "Você tem certeza de que deseja converter o memorando em uma mensagem?"
 
-#: ../src/composer/mail-composer.error.xml.h:53
+#: ../src/composer/mail-composer.error.xml.h:57
 msgid ""
 "By converting the memo into the message the editing window will be closed "
 "and the changes being done discarded."
@@ -13864,11 +13892,11 @@ msgstr ""
 "Ao converter o memorando na mensagem, a janela de edição será fechada e as "
 "alterações feitas descartadas."
 
-#: ../src/composer/mail-composer.error.xml.h:54
+#: ../src/composer/mail-composer.error.xml.h:58
 msgid "Are you sure you want to convert the task into a message?"
 msgstr "Você tem certeza de que deseja converter a tarefa em uma mensagem?"
 
-#: ../src/composer/mail-composer.error.xml.h:55
+#: ../src/composer/mail-composer.error.xml.h:59
 msgid ""
 "By converting the task into the message the editing window will be closed "
 "and the changes being done discarded."
@@ -13876,11 +13904,11 @@ msgstr ""
 "Ao converter a tarefa na mensagem, a janela de edição será fechada e as "
 "alterações feitas descartadas."
 
-#: ../src/composer/mail-composer.error.xml.h:56
+#: ../src/composer/mail-composer.error.xml.h:60
 msgid "Something has gone wrong when editing the message"
 msgstr "Alguma coisa deu errado ao editar a mensagem"
 
-#: ../src/composer/mail-composer.error.xml.h:57
+#: ../src/composer/mail-composer.error.xml.h:61
 msgid ""
 "A WebKitWebProcess crashed when editing the message. You can try again by "
 "closing the composer window and opening a new one. If the issue persists, "
@@ -13890,15 +13918,15 @@ msgstr ""
 "fechando a janela do compositor e abrindo uma nova. Se o problema persistir, "
 "envie um relatório de bug no GNOME GitLab."
 
-#: ../src/composer/mail-composer.error.xml.h:58
+#: ../src/composer/mail-composer.error.xml.h:62
 msgid "An error occurred while creating message composer."
 msgstr "Ocorreu um erro ao criar o redator de mensagem."
 
-#: ../src/composer/mail-composer.error.xml.h:59
+#: ../src/composer/mail-composer.error.xml.h:63
 msgid "Message Redirection"
 msgstr "Redirecionar mensagem"
 
-#: ../src/composer/mail-composer.error.xml.h:60
+#: ../src/composer/mail-composer.error.xml.h:64
 msgid ""
 "This message is a redirection, which allows you to change the recipients, "
 "subject and other message attributes, but not the contents of the message."
@@ -13906,11 +13934,11 @@ msgstr ""
 "Esta mensagem é uma redireção, que permite-lhe mudar os destinatários, "
 "assunto e outros atributos, mas não o conteúdo da mensagem."
 
-#: ../src/composer/mail-composer.error.xml.h:61
+#: ../src/composer/mail-composer.error.xml.h:65
 msgid "Not adding OpenPGP public key into the mail."
 msgstr "Não adicionando a chave pública OpenPGP no e-mail."
 
-#: ../src/composer/mail-composer.error.xml.h:62
+#: ../src/composer/mail-composer.error.xml.h:66
 msgid "The OpenPGP public key for “{0}” is too large for the transfer."
 msgstr ""
 "A chave pública OpenPGP para “{0}” é demasiado longa para a transferência."
@@ -17983,7 +18011,7 @@ msgstr "_Disposição"
 #. Translators: This is for "Toolbar Icon Size: Default"
 #: ../src/e-util/e-ui-customize-dialog.c:2752
 #: ../src/e-util/e-ui-customize-dialog.c:2801 ../src/mail/e-mail-reader.c:3157
-#: ../src/mail/e-mail-viewer.c:1641 ../src/mail/em-composer-utils.c:4591
+#: ../src/mail/e-mail-viewer.c:1641 ../src/mail/em-composer-utils.c:4592
 #: ../src/modules/appearance-settings/evolution-appearance-settings.c:358
 msgid "_Default"
 msgstr "_Padrão"
@@ -19097,7 +19125,7 @@ msgstr "Não faça citação"
 
 #: ../src/mail/e-mail-config-composing-page.c:152
 #: ../src/mail/e-mail-config-composing-page.c:569
-#: ../src/mail/em-composer-utils.c:4631 ../src/mail/em-folder-properties.c:727
+#: ../src/mail/em-composer-utils.c:4632 ../src/mail/em-folder-properties.c:727
 msgid "Use global setting"
 msgstr "Usar configuração global"
 
@@ -19133,12 +19161,12 @@ msgid "_Format messages in:"
 msgstr "_Formatar mensagens em:"
 
 #: ../src/mail/e-mail-config-composing-page.c:585
-#: ../src/mail/em-composer-utils.c:4610 ../src/mail/mail-config.ui.h:24
+#: ../src/mail/em-composer-utils.c:4611 ../src/mail/mail-config.ui.h:24
 msgid "Start _typing at the bottom"
 msgstr "Iniciar digi_tando embaixo"
 
 #: ../src/mail/e-mail-config-composing-page.c:592
-#: ../src/mail/em-composer-utils.c:4614 ../src/mail/mail-config.ui.h:25
+#: ../src/mail/em-composer-utils.c:4615 ../src/mail/mail-config.ui.h:25
 msgid "_Keep signature above the original message"
 msgstr "_Manter assinatura sobre a mensagem original"
 
@@ -19866,7 +19894,7 @@ msgstr[0] "A mensagem será exibida na pasta Lixo Eletrônico."
 msgstr[1] "As mensagens serão exibidas na pasta Lixo Eletrônico."
 
 #: ../src/mail/e-mail-reader.c:1978 ../src/mail/e-mail-reader.c:2409
-#: ../src/mail/e-mail-reader.c:2451 ../src/mail/em-composer-utils.c:5172
+#: ../src/mail/e-mail-reader.c:2451 ../src/mail/em-composer-utils.c:5173
 msgid "_Do not ask me again."
 msgstr "_Não me pergunte novamente."
 
@@ -20333,7 +20361,7 @@ msgid "Checks selected messages for duplicates"
 msgstr "Marca as mensagens selecionadas para duplicação"
 
 #: ../src/mail/e-mail-reader.c:3604 ../src/mail/e-mail-viewer.c:1884
-#: ../src/mail/em-composer-utils.c:4569 ../src/mail/mail.error.xml.h:28
+#: ../src/mail/em-composer-utils.c:4570 ../src/mail/mail.error.xml.h:28
 #: ../src/modules/calendar/e-cal-shell-view-actions.c:1675
 #: ../src/modules/mail/e-mail-attachment-handler.c:903
 msgid "Reply to _All"
@@ -20363,7 +20391,7 @@ msgid "Reply to the mailing list, or to all recipients"
 msgstr "Redige uma resposta à lista de discussão, ou a todos os destinatários"
 
 #: ../src/mail/e-mail-reader.c:3625 ../src/mail/e-mail-viewer.c:1877
-#: ../src/mail/em-composer-utils.c:4564 ../src/mail/mail.error.xml.h:26
+#: ../src/mail/em-composer-utils.c:4565 ../src/mail/mail.error.xml.h:26
 #: ../src/modules/mail/e-mail-attachment-handler.c:910
 msgid "Reply to _List"
 msgstr "Responder à _lista"
@@ -20955,7 +20983,7 @@ msgid "List of email messages in the selected folder"
 msgstr "Lista de mensagens de e-mails na pasta selecionada"
 
 #. Translators: The %d is replaced with the actual count of recipients, which is always more than one.
-#: ../src/mail/em-composer-utils.c:436
+#: ../src/mail/em-composer-utils.c:437
 #, c-format
 msgid "Are you sure you want to send a message with %d To and CC recipients?"
 msgid_plural ""
@@ -20968,7 +20996,7 @@ msgstr[1] ""
 "Para e CC?"
 
 #. Translators: The %d is replaced with the actual count of recipients, which is always more than one.
-#: ../src/mail/em-composer-utils.c:442
+#: ../src/mail/em-composer-utils.c:443
 #, c-format
 msgid ""
 "You are trying to send a message to %d recipients in To and CC fields. This "
@@ -20995,14 +21023,14 @@ msgstr[1] ""
 "se eles não sabem um do outro ou se a privacidade é uma preocupação. "
 "Considere adicionar destinatários para o campo CCO."
 
-#: ../src/mail/em-composer-utils.c:694
+#: ../src/mail/em-composer-utils.c:695
 #, c-format
 msgid "Attachment changed"
 msgid_plural "%d attachments changed"
 msgstr[0] "Anexo alterado"
 msgstr[1] "%d anexos alterados"
 
-#: ../src/mail/em-composer-utils.c:699
+#: ../src/mail/em-composer-utils.c:700
 #, c-format
 msgid ""
 "Attachment “%s” changed after being added to the message. Do you want to "
@@ -21011,7 +21039,7 @@ msgstr ""
 "Anexo “%s” mudou depois de ser adicionado à mensagem. Você deseja enviar a "
 "mensagem mesmo assim?"
 
-#: ../src/mail/em-composer-utils.c:702
+#: ../src/mail/em-composer-utils.c:703
 #, c-format
 msgid ""
 "One attachment changed after being added to the message. Do you want to send "
@@ -21028,7 +21056,7 @@ msgstr[1] ""
 
 #. This message is never removed from the camel operation, otherwise the GtkInfoBar
 #. hides itself and the user sees no feedback.
-#: ../src/mail/em-composer-utils.c:1129
+#: ../src/mail/em-composer-utils.c:1130
 msgid "Waiting for attachments to load…"
 msgstr "Aguardando os anexos carregarem…"
 
@@ -21036,7 +21064,7 @@ msgstr "Aguardando os anexos carregarem…"
 #. * when quoting messages.  Each ${Variable} gets replaced
 #. * with a value.  To see a full list of available variables,
 #. * see mail/em-composer-utils.c:attribvars array.
-#: ../src/mail/em-composer-utils.c:2342
+#: ../src/mail/em-composer-utils.c:2343
 msgid ""
 "On ${AbbrevWeekdayName}, ${Year}-${Month}-${Day} at ${24Hour}:${Minute} $"
 "{TimeZone}, ${Sender} wrote:"
@@ -21044,76 +21072,76 @@ msgstr ""
 "Em ${AbbrevWeekdayName}, ${Year}-${Month}-${Day} às ${24Hour}:${Minute} $"
 "{TimeZone}, ${Sender} escreveu:"
 
-#: ../src/mail/em-composer-utils.c:2348
+#: ../src/mail/em-composer-utils.c:2349
 msgid "-------- Forwarded Message --------"
 msgstr "-------- Mensagem encaminhada --------"
 
-#: ../src/mail/em-composer-utils.c:2353
+#: ../src/mail/em-composer-utils.c:2354
 msgid "-----Original Message-----"
 msgstr "-------- Mensagem original --------"
 
 #. Translators: This is a reply attribution in the message reply subject. The %s is replaced with the subject of the original message. Both 'Re'-s in the 'reply-attribution' translation context should translate into the same string, the same as the ':' separator.
-#: ../src/mail/em-composer-utils.c:3237
+#: ../src/mail/em-composer-utils.c:3238
 #, c-format
 msgctxt "reply-attribution"
 msgid "Re: %s"
 msgstr "Re: %s"
 
-#: ../src/mail/em-composer-utils.c:3883
+#: ../src/mail/em-composer-utils.c:3884
 msgid "an unknown sender"
 msgstr "um remetente desconhecido"
 
-#: ../src/mail/em-composer-utils.c:4509
+#: ../src/mail/em-composer-utils.c:4510
 msgid "Alternative Reply"
 msgstr "Resposta alternativa"
 
-#: ../src/mail/em-composer-utils.c:4512
+#: ../src/mail/em-composer-utils.c:4513
 #: ../src/modules/calendar/e-cal-shell-view-actions.c:1668
 msgid "_Reply"
 msgstr "_Responder"
 
-#: ../src/mail/em-composer-utils.c:4530
+#: ../src/mail/em-composer-utils.c:4531
 msgid "Recipients:"
 msgstr "Destinatários:"
 
-#: ../src/mail/em-composer-utils.c:4559
+#: ../src/mail/em-composer-utils.c:4560
 msgid "Reply to _Sender"
 msgstr "Responder ao _remetente"
 
-#: ../src/mail/em-composer-utils.c:4582
+#: ../src/mail/em-composer-utils.c:4583
 msgid "Reply style:"
 msgstr "Estilo de resposta:"
 
-#: ../src/mail/em-composer-utils.c:4595
+#: ../src/mail/em-composer-utils.c:4596
 msgid "Attach_ment"
 msgstr "Ane_xo"
 
-#: ../src/mail/em-composer-utils.c:4599
+#: ../src/mail/em-composer-utils.c:4600
 msgid "Inline (_Outlook style)"
 msgstr "Embutido (estilo _Outlook)"
 
-#: ../src/mail/em-composer-utils.c:4603
+#: ../src/mail/em-composer-utils.c:4604
 msgid "_Quote"
 msgstr "_Citar"
 
-#: ../src/mail/em-composer-utils.c:4607
+#: ../src/mail/em-composer-utils.c:4608
 msgid "Do _Not Quote"
 msgstr "_Não fazer citação"
 
 #. Translators: The text is followed by the format combo with values like 'Plain Text', 'HTML' and so on
-#: ../src/mail/em-composer-utils.c:4628
+#: ../src/mail/em-composer-utils.c:4629
 msgid "_Format message in"
 msgstr "_Formatar mensagem em"
 
-#: ../src/mail/em-composer-utils.c:4645
+#: ../src/mail/em-composer-utils.c:4646
 msgid "Apply t_emplate"
 msgstr "Aplicar mod_elo"
 
-#: ../src/mail/em-composer-utils.c:4658
+#: ../src/mail/em-composer-utils.c:4659
 msgid "Preserve original message S_ubject"
 msgstr "Preservar ass_unto da mensagem original"
 
-#: ../src/mail/em-composer-utils.c:4724
+#: ../src/mail/em-composer-utils.c:4725
 #, c-format
 msgid "one recipient"
 msgid_plural "%d recipients"
@@ -21121,11 +21149,11 @@ msgstr[0] "um destinatário"
 msgstr[1] "%d destinatários"
 
 #. FIXME GTK_WINDOW (composer)
-#: ../src/mail/em-composer-utils.c:5302
+#: ../src/mail/em-composer-utils.c:5303
 msgid "Posting destination"
 msgstr "Publicando destino"
 
-#: ../src/mail/em-composer-utils.c:5307
+#: ../src/mail/em-composer-utils.c:5308
 msgid "Choose folders to post the message to."
 msgstr "Escolha as pastas onde publicar a mensagem."
 
@@ -26036,26 +26064,26 @@ msgstr "Sem categoria"
 msgid "Show events with no category set"
 msgstr "Mostrar eventos sem categoria definida"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:703
+#: ../src/modules/calendar/e-cal-shell-view.c:705
 msgid "Calendar Context Menu"
 msgstr "Menu de contexto do calendário"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:704
+#: ../src/modules/calendar/e-cal-shell-view.c:706
 msgid "Event Context Menu"
 msgstr "Menu de contexto do evento"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:705
-#: ../src/modules/calendar/e-memo-shell-view.c:346
+#: ../src/modules/calendar/e-cal-shell-view.c:707
+#: ../src/modules/calendar/e-memo-shell-view.c:348
 msgid "Memo Context Menu"
 msgstr "Menu de contexto do Memorando"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:706
-#: ../src/modules/calendar/e-task-shell-view.c:542
+#: ../src/modules/calendar/e-cal-shell-view.c:708
+#: ../src/modules/calendar/e-task-shell-view.c:544
 msgid "Task Context Menu"
 msgstr "Menu de contexto da tarefa"
 
 #. Translators: It refers to a context menu shown when there is no event below the cursor nor selected; the opposite is the "Event Context Menu" text
-#: ../src/modules/calendar/e-cal-shell-view.c:708
+#: ../src/modules/calendar/e-cal-shell-view.c:710
 msgid "No Event Context Menu"
 msgstr "Nenhum menu de contexto de evento"
 
@@ -26296,15 +26324,15 @@ msgstr "Visualiza a lista de memorandos a ser impressa"
 msgid "Show memos with no category set"
 msgstr "Mostrar memorandos sem categoria definida"
 
-#: ../src/modules/calendar/e-memo-shell-view.c:236
+#: ../src/modules/calendar/e-memo-shell-view.c:238
 msgid "Delete Memos"
 msgstr "Excluir memorandos"
 
-#: ../src/modules/calendar/e-memo-shell-view.c:238
+#: ../src/modules/calendar/e-memo-shell-view.c:240
 msgid "Delete Memo"
 msgstr "Excluir memorando"
 
-#: ../src/modules/calendar/e-memo-shell-view.c:347
+#: ../src/modules/calendar/e-memo-shell-view.c:349
 msgid "Memo List Context Menu"
 msgstr "Menu de contexto da lista de memorandos"
 
@@ -26510,15 +26538,15 @@ msgstr ""
 "Filtros para tarefas que não têm uma data de início ou a data de início é "
 "anterior à hora em que o filtro está selecionado"
 
-#: ../src/modules/calendar/e-task-shell-view.c:380
+#: ../src/modules/calendar/e-task-shell-view.c:382
 msgid "Delete Tasks"
 msgstr "Tarefas apagadas"
 
-#: ../src/modules/calendar/e-task-shell-view.c:382
+#: ../src/modules/calendar/e-task-shell-view.c:384
 msgid "Delete Task"
 msgstr "Apagar tarefa"
 
-#: ../src/modules/calendar/e-task-shell-view.c:543
+#: ../src/modules/calendar/e-task-shell-view.c:545
 msgid "Task List Context Menu"
 msgstr "Menu de contexto da lista de tarefas"
 
@@ -29193,13 +29221,13 @@ msgstr "Exibe a parte como um contato do catálogo de endereço"
 msgid "Failed to retrieve message content"
 msgstr "Falha ao recuperar o conteúdo da mensagem"
 
-#: ../src/modules/webkit-editor/e-webkit-editor.c:5664
+#: ../src/modules/webkit-editor/e-webkit-editor.c:5666
 #, c-format
 msgid "Ctrl-click to go to the section “%s” of the message"
 msgstr "Ctrl-clique para ir para a seção “%s” da mensagem"
 
 #. Translators: The "%s" is replaced with a link, constructing a text like: "Ctrl-click to open a link “http://www.example.com”"
-#: ../src/modules/webkit-editor/e-webkit-editor.c:5667
+#: ../src/modules/webkit-editor/e-webkit-editor.c:5669
 #, c-format
 msgid "Ctrl-click to open a link “%s”"
 msgstr "Ctrl-clique para abrir um link “%s”"
@@ -29242,43 +29270,43 @@ msgstr "Lembrete de anexos"
 msgid "Reminds you when you forgot to add an attachment to a mail message."
 msgstr "Notifica quando você esquece de adicionar um anexo a uma mensagem."
 
-#: ../src/plugins/bbdb/bbdb.c:701 ../src/plugins/bbdb/bbdb.c:824
+#: ../src/plugins/bbdb/bbdb.c:704 ../src/plugins/bbdb/bbdb.c:827
 #: ../src/plugins/bbdb/org-gnome-evolution-bbdb.eplug.xml.h:1
 msgid "Automatic Contacts"
 msgstr "Contatos automáticos"
 
 #. Enable BBDB checkbox
-#: ../src/plugins/bbdb/bbdb.c:716
+#: ../src/plugins/bbdb/bbdb.c:719
 msgid "Create _address book entries when sending mails"
 msgstr "Cri_ar entradas no catálogo de endereços ao enviar mensagens"
 
 #. File Under setting
-#: ../src/plugins/bbdb/bbdb.c:727
+#: ../src/plugins/bbdb/bbdb.c:730
 msgid "Set File _under as “First Last”, instead of “Last, First”"
 msgstr ""
 "Define ”Arquivar _em” como “Nome Sobrenome”, em vez de “Sobrenome, Nome”"
 
-#: ../src/plugins/bbdb/bbdb.c:738
+#: ../src/plugins/bbdb/bbdb.c:741
 msgid "Select Address book for Automatic Contacts"
 msgstr "Selecionar o catálogo de endereços para contatos automáticos"
 
-#: ../src/plugins/bbdb/bbdb.c:758
+#: ../src/plugins/bbdb/bbdb.c:761
 msgid "Instant Messaging Contacts"
 msgstr "Contatos de mensagem instantânea"
 
 #. Enable Gaim Checkbox
-#: ../src/plugins/bbdb/bbdb.c:773
+#: ../src/plugins/bbdb/bbdb.c:776
 msgid "_Synchronize contact info and images from Pidgin buddy list"
 msgstr ""
 "_Sincronizar as informações e as imagens dos contatos da lista de amigos do "
 "Pidgin"
 
-#: ../src/plugins/bbdb/bbdb.c:783
+#: ../src/plugins/bbdb/bbdb.c:786
 msgid "Select Address book for Pidgin buddy list"
 msgstr "Selecionar catálogo de endereços da lista de amigos do Pidgin"
 
 #. Synchronize now button.
-#: ../src/plugins/bbdb/bbdb.c:799
+#: ../src/plugins/bbdb/bbdb.c:802
 msgid "Synchronize with _buddy list now"
 msgstr "Sincronizar com minha lista de ami_gos agora"
 
