@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: evolution\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
-"POT-Creation-Date: 2026-12-09 15:13+0000\n"
-"PO-Revision-Date: 2026-12-09 21:02+0200\n"
+"POT-Creation-Date: 2026-12-11 09:59+0000\n"
+"PO-Revision-Date: 2026-12-15 16:49+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -4377,7 +4377,7 @@ msgstr "Контакти"
 #: ../src/e-util/e-collection-account-wizard.c:863
 #: ../src/e-util/e-webdav-browser.c:533
 #: ../src/modules/calendar/e-cal-shell-view-actions.c:195
-#: ../src/modules/calendar/e-cal-shell-view.c:724
+#: ../src/modules/calendar/e-cal-shell-view.c:726
 #: ../src/plugins/publish-calendar/publish-calendar.ui.h:22
 msgid "Calendar"
 msgstr "Календар"
@@ -4397,7 +4397,7 @@ msgstr "Пошта"
 #: ../src/modules/calendar/e-cal-shell-content.c:1936
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:201
 #: ../src/modules/calendar/e-memo-shell-view-actions.c:218
-#: ../src/modules/calendar/e-memo-shell-view.c:363
+#: ../src/modules/calendar/e-memo-shell-view.c:365
 msgid "Memos"
 msgstr "Примітки"
 
@@ -4410,7 +4410,7 @@ msgstr "Примітки"
 #: ../src/modules/calendar/e-cal-shell-content.c:1909
 #: ../src/modules/calendar/e-task-shell-view-actions.c:252
 #: ../src/modules/calendar/e-task-shell-view-actions.c:269
-#: ../src/modules/calendar/e-task-shell-view.c:561
+#: ../src/modules/calendar/e-task-shell-view.c:563
 msgid "Tasks"
 msgstr "Завдання"
 
@@ -5959,7 +5959,7 @@ msgstr "Вебадреса"
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3501
 #: ../src/calendar/gui/caltypes.xml.in.h:14
 #: ../src/calendar/gui/e-cal-table-events.c:23
-#: ../src/calendar/gui/e-cal-table-tasks.c:31 ../src/mail/e-message-list.c:2697
+#: ../src/calendar/gui/e-cal-table-tasks.c:31 ../src/mail/e-message-list.c:2725
 #: ../src/plugins/publish-calendar/publish-calendar.c:848
 #: ../src/plugins/publish-calendar/publish-calendar.ui.h:23
 #: ../src/plugins/save-calendar/csv-format.c:361
@@ -8397,8 +8397,8 @@ msgstr "Необхідна дія"
 #: ../src/calendar/gui/e-cal-table-memos.c:25
 #: ../src/calendar/gui/e-cal-table-tasks.c:29
 #: ../src/calendar/gui/e-meeting-list-view.c:672
-#: ../src/calendar/gui/tasktypes.xml.in.h:8 ../src/mail/e-message-list.c:2529
-#: ../src/mail/e-message-list.c:2530 ../src/mail/filtertypes.xml.in.h:36
+#: ../src/calendar/gui/tasktypes.xml.in.h:8 ../src/mail/e-message-list.c:2557
+#: ../src/mail/e-message-list.c:2558 ../src/mail/filtertypes.xml.in.h:36
 #: ../src/mail/searchtypes.xml.in.h:38 ../src/mail/vfoldertypes.xml.in.h:38
 msgid "Status"
 msgstr "Стан"
@@ -9734,8 +9734,8 @@ msgstr "Примітка — %s"
 #: ../src/em-format/e-mail-formatter-attachment.c:374
 #: ../src/e-util/e-attachment-bar.c:140 ../src/e-util/e-attachment-bar.c:145
 #: ../src/e-util/e-attachment-paned.c:156
-#: ../src/e-util/e-attachment-paned.c:161 ../src/mail/e-message-list.c:2540
-#: ../src/mail/e-message-list.c:2541
+#: ../src/e-util/e-attachment-paned.c:161 ../src/mail/e-message-list.c:2568
+#: ../src/mail/e-message-list.c:2569
 msgid "Attachment"
 msgid_plural "Attachments"
 msgstr[0] "Долучення"
@@ -10909,7 +10909,7 @@ msgstr "Зацікавлена особа"
 
 #: ../src/calendar/gui/e-meeting-store.c:174
 #: ../src/calendar/gui/e-meeting-store.c:197
-#: ../src/calendar/gui/tasktypes.xml.in.h:14
+#: ../src/calendar/gui/tasktypes.xml.in.h:14 ../src/mail/e-message-list.c:1003
 #: ../src/plugins/save-calendar/csv-format.c:351
 msgid "Completed"
 msgstr "Завершено"
@@ -13665,7 +13665,6 @@ msgstr ""
 "ви можете продовжити написання повідомлення пізніше."
 
 #: ../src/composer/mail-composer.error.xml.h:15
-#| msgid "_Discard Changes"
 msgid "_Discard Message"
 msgstr "_Відкинути повідомлення"
 
@@ -13683,9 +13682,6 @@ msgid "Are you sure you want to discard the message you are composing?"
 msgstr "Ви дійсно бажаєте відкинути написане вами повідомлення?"
 
 #: ../src/composer/mail-composer.error.xml.h:20
-#| msgid ""
-#| "Are you sure you want to discard the message, titled “{0}”, you are "
-#| "composing?"
 msgid ""
 "Are you sure you want to discard the changes to the draft, titled “{0}”, you "
 "are editing?"
@@ -13698,12 +13694,11 @@ msgid ""
 "Closing this composer window will discard the changes you made to the draft. "
 "Its last saved version will remain in your Drafts folder."
 msgstr ""
-"Якщо ви закриєте це вікно створення повідомлення, внесені вами зміни до черне"
-"тки буде скасовано. Остання збережена версія залишиться у вашій теці «Чернетк"
-"и»."
+"Якщо ви закриєте це вікно створення повідомлення, внесені вами зміни до "
+"чернетки буде скасовано. Остання збережена версія залишиться у вашій теці "
+"«Чернетки»."
 
 #: ../src/composer/mail-composer.error.xml.h:23
-#| msgid "Are you sure you want to discard the message you are composing?"
 msgid ""
 "Are you sure you want to discard the changes to the draft you are editing?"
 msgstr "Ви дійсно бажаєте відкинути зміни у чернетці, яку ви редагуєте?"
@@ -13957,7 +13952,7 @@ msgstr "Програти долучення у вбудованим програ
 
 #: ../src/em-format/e-mail-formatter-headers.c:97
 #: ../src/em-format/e-mail-part-headers.c:29
-#: ../src/mail/e-mail-tag-editor.c:176 ../src/mail/e-message-list.c:2557
+#: ../src/mail/e-mail-tag-editor.c:176 ../src/mail/e-message-list.c:2585
 #: ../src/modules/mail/em-mailer-prefs.c:56
 msgid "From"
 msgstr "Від"
@@ -14002,13 +13997,13 @@ msgid "Format part as an RFC822 message"
 msgstr "Форматувати частину як лист RFC822"
 
 #: ../src/em-format/e-mail-formatter-print.c:37
-#: ../src/e-util/e-attachment-tree-view.c:182 ../src/mail/e-message-list.c:2577
+#: ../src/e-util/e-attachment-tree-view.c:182 ../src/mail/e-message-list.c:2605
 msgid "Size"
 msgstr "Розмір"
 
 #: ../src/em-format/e-mail-formatter-quote-headers.c:171
 #: ../src/em-format/e-mail-part-headers.c:34
-#: ../src/mail/e-mail-tag-editor.c:181 ../src/mail/e-message-list.c:2563
+#: ../src/mail/e-mail-tag-editor.c:181 ../src/mail/e-message-list.c:2591
 #: ../src/mail/filtertypes.xml.in.h:16 ../src/mail/searchtypes.xml.in.h:17
 #: ../src/mail/vfoldertypes.xml.in.h:17
 #: ../src/modules/mail/em-mailer-prefs.c:61
@@ -14247,7 +14242,7 @@ msgstr "Форматувати частину як текст markdown"
 
 #: ../src/em-format/e-mail-formatter-utils.c:201
 #: ../src/em-format/e-mail-formatter-utils.c:226
-#: ../src/em-format/e-mail-part-headers.c:31 ../src/mail/e-message-list.c:2584
+#: ../src/em-format/e-mail-part-headers.c:31 ../src/mail/e-message-list.c:2612
 #: ../src/mail/searchtypes.xml.in.h:11 ../src/mail/vfoldertypes.xml.in.h:11
 #: ../src/modules/mail/em-mailer-prefs.c:58
 msgid "To"
@@ -14389,7 +14384,7 @@ msgid "Reply-To"
 msgstr "Зворотна адреса"
 
 #: ../src/em-format/e-mail-part-headers.c:35 ../src/e-util/e-dateedit.c:579
-#: ../src/e-util/e-dateedit.c:601 ../src/mail/e-message-list.c:2571
+#: ../src/e-util/e-dateedit.c:601 ../src/mail/e-message-list.c:2599
 #: ../src/modules/mail/em-mailer-prefs.c:62
 msgid "Date"
 msgstr "Дата"
@@ -18056,28 +18051,28 @@ msgstr "Панель інструментів"
 msgid "Enter a URL here"
 msgstr "Введіть URL тут"
 
-#: ../src/e-util/e-virtual-tree.c:7141 ../src/e-util/e-virtual-tree.c:7249
+#: ../src/e-util/e-virtual-tree.c:7164 ../src/e-util/e-virtual-tree.c:7272
 msgid "Sort _Ascending"
 msgstr "Сортування за з_ростанням"
 
-#: ../src/e-util/e-virtual-tree.c:7143 ../src/e-util/e-virtual-tree.c:7250
+#: ../src/e-util/e-virtual-tree.c:7166 ../src/e-util/e-virtual-tree.c:7273
 msgid "Sort _Descending"
 msgstr "Сортування за с_паданням"
 
-#: ../src/e-util/e-virtual-tree.c:7145 ../src/e-util/e-virtual-tree.c:7251
+#: ../src/e-util/e-virtual-tree.c:7168 ../src/e-util/e-virtual-tree.c:7274
 msgid "_Unsort"
 msgstr "_Без впорядковування"
 
-#: ../src/e-util/e-virtual-tree.c:7147 ../src/e-util/e-virtual-tree.c:7256
+#: ../src/e-util/e-virtual-tree.c:7170 ../src/e-util/e-virtual-tree.c:7279
 msgid "_Remove This Column"
 msgstr "Ви_лучити цей стовпчик"
 
-#: ../src/e-util/e-virtual-tree.c:7149 ../src/e-util/e-virtual-tree.c:7283
+#: ../src/e-util/e-virtual-tree.c:7172 ../src/e-util/e-virtual-tree.c:7306
 #: ../src/shell/e-shell-view.c:1126
 msgid "Custo_mize Current View…"
 msgstr "З_мінити поточний вигляд…"
 
-#: ../src/e-util/e-virtual-tree.c:7279
+#: ../src/e-util/e-virtual-tree.c:7302
 msgid "Available _Columns"
 msgstr "Д_оступні стовпчики"
 
@@ -20855,7 +20850,7 @@ msgstr "Не вдалося прочитати вміст файла"
 msgid "No folder selected."
 msgstr "Не вибрано жодної теки."
 
-#: ../src/mail/e-message-list.c:479 ../src/mail/e-message-list.c:1432
+#: ../src/mail/e-message-list.c:479 ../src/mail/e-message-list.c:1460
 msgid "Generating message list…"
 msgstr "Створення списку повідомлень…"
 
@@ -20879,129 +20874,179 @@ msgstr ""
 msgid "There are no messages in this folder."
 msgstr "У теці немає повідомлень."
 
-#: ../src/mail/e-message-list.c:1584
+#. Past tense, as in "has been read".
+#: ../src/mail/e-message-list.c:783 ../src/mail/filtertypes.xml.in.h:40
+#: ../src/mail/mail-dialogs.ui.h:8 ../src/mail/searchtypes.xml.in.h:43
+#: ../src/mail/vfoldertypes.xml.in.h:43
+msgid "Read"
+msgstr "Прочитане"
+
+#: ../src/mail/e-message-list.c:783
+#| msgid "_Unread"
+msgid "Unread"
+msgstr "Непрочитане"
+
+#: ../src/mail/e-message-list.c:785
+msgid "Answered"
+msgstr "Дана відповідь"
+
+#: ../src/mail/e-message-list.c:787
+msgid "Forwarded"
+msgstr "Переслано"
+
+#: ../src/mail/e-message-list.c:811
+#| msgctxt "iCalImp"
+#| msgid "has attachments"
+msgid "Has attachments"
+msgstr "Має долучення"
+
+#: ../src/mail/e-message-list.c:832 ../src/mail/filtertypes.xml.in.h:39
+#: ../src/mail/searchtypes.xml.in.h:42 ../src/mail/vfoldertypes.xml.in.h:42
+msgid "Important"
+msgstr "Важливо"
+
+#: ../src/mail/e-message-list.c:1006 ../src/mail/e-message-list.c:1612
 msgid "Follow-up"
 msgstr "Відповісти"
 
-#: ../src/mail/e-message-list.c:2454
+#: ../src/mail/e-message-list.c:1033
+#| msgid "Lowest"
+msgid "Score: Lowest"
+msgstr "Оцінка: найнижча"
+
+#: ../src/mail/e-message-list.c:1036
+msgid "Score: Lower"
+msgstr "Оцінка: низька"
+
+#: ../src/mail/e-message-list.c:1039
+#| msgid "Highest"
+msgid "Score: Highest"
+msgstr "Оцінка: найвища"
+
+#: ../src/mail/e-message-list.c:1042
+#| msgid "Higher"
+msgid "Score: Higher"
+msgstr "Оцінка: висока"
+
+#: ../src/mail/e-message-list.c:2482
 msgid "(Preview not available)"
 msgstr "(попередній перегляд недоступний)"
 
-#: ../src/mail/e-message-list.c:2551 ../src/mail/e-message-list.c:2552
+#: ../src/mail/e-message-list.c:2579 ../src/mail/e-message-list.c:2580
 msgid "Flagged"
 msgstr "Позначено"
 
-#: ../src/mail/e-message-list.c:2591 ../src/mail/filtertypes.xml.in.h:13
+#: ../src/mail/e-message-list.c:2619 ../src/mail/filtertypes.xml.in.h:13
 #: ../src/mail/searchtypes.xml.in.h:14 ../src/mail/vfoldertypes.xml.in.h:14
 msgid "CC"
 msgstr "CC"
 
-#: ../src/mail/e-message-list.c:2598
+#: ../src/mail/e-message-list.c:2626
 msgid "Received"
 msgstr "Отримано"
 
-#: ../src/mail/e-message-list.c:2604 ../src/mail/filtertypes.xml.in.h:1
+#: ../src/mail/e-message-list.c:2632 ../src/mail/filtertypes.xml.in.h:1
 #: ../src/mail/searchtypes.xml.in.h:1 ../src/mail/vfoldertypes.xml.in.h:1
 msgid "Sender"
 msgstr "Відправник"
 
-#: ../src/mail/e-message-list.c:2611
+#: ../src/mail/e-message-list.c:2639
 msgid "Sender EMail"
 msgstr "Пошта відправника"
 
-#: ../src/mail/e-message-list.c:2618 ../src/mail/filtertypes.xml.in.h:12
+#: ../src/mail/e-message-list.c:2646 ../src/mail/filtertypes.xml.in.h:12
 #: ../src/mail/searchtypes.xml.in.h:10 ../src/mail/vfoldertypes.xml.in.h:10
 msgid "Recipients"
 msgstr "Отримувач"
 
-#: ../src/mail/e-message-list.c:2625
+#: ../src/mail/e-message-list.c:2653
 msgid "Recipients EMail"
 msgstr "Пошти отримувачів"
 
-#: ../src/mail/e-message-list.c:2632
+#: ../src/mail/e-message-list.c:2660
 msgid "Correspondents"
 msgstr "Кореспонденти"
 
-#: ../src/mail/e-message-list.c:2639
+#: ../src/mail/e-message-list.c:2667
 msgid "Subject Trimmed"
 msgstr "Тему скорочено"
 
-#: ../src/mail/e-message-list.c:2646 ../src/mail/em-folder-properties.c:1456
+#: ../src/mail/e-message-list.c:2674 ../src/mail/em-folder-properties.c:1456
 #: ../src/mail/mail-config.ui.h:134
 msgid "Labels"
 msgstr "Позначки"
 
-#: ../src/mail/e-message-list.c:2653
+#: ../src/mail/e-message-list.c:2681
 msgid "Mailing List"
 msgstr "Список листування"
 
-#: ../src/mail/e-message-list.c:2665 ../src/mail/e-message-list.c:2666
+#: ../src/mail/e-message-list.c:2693 ../src/mail/e-message-list.c:2694
 msgid "Flag Status"
 msgstr "Стан ознаки"
 
-#: ../src/mail/e-message-list.c:2672
+#: ../src/mail/e-message-list.c:2700
 msgid "Follow Up Flag"
 msgstr "Ознака «До виконання»"
 
-#: ../src/mail/e-message-list.c:2679 ../src/mail/filtertypes.xml.in.h:47
+#: ../src/mail/e-message-list.c:2707 ../src/mail/filtertypes.xml.in.h:47
 #: ../src/mail/searchtypes.xml.in.h:49 ../src/mail/vfoldertypes.xml.in.h:50
 msgid "Follow Up Due By"
 msgstr "До виконання строком до"
 
-#: ../src/mail/e-message-list.c:2690 ../src/mail/e-message-list.c:2691
+#: ../src/mail/e-message-list.c:2718 ../src/mail/e-message-list.c:2719
 #: ../src/mail/filtertypes.xml.in.h:30 ../src/mail/searchtypes.xml.in.h:32
 #: ../src/mail/vfoldertypes.xml.in.h:32
 msgid "Score"
 msgstr "Вага"
 
-#: ../src/mail/e-message-list.c:2704
+#: ../src/mail/e-message-list.c:2732
 msgid "Body Preview"
 msgstr "Попередній перегляд вмісту"
 
-#: ../src/mail/e-message-list.c:2711
+#: ../src/mail/e-message-list.c:2739
 msgid "User Header 1"
 msgstr "Заголовок користувача 1"
 
-#: ../src/mail/e-message-list.c:2718
+#: ../src/mail/e-message-list.c:2746
 msgid "User Header 2"
 msgstr "Заголовок користувача 2"
 
-#: ../src/mail/e-message-list.c:2725
+#: ../src/mail/e-message-list.c:2753
 msgid "User Header 3"
 msgstr "Заголовок користувача 3"
 
-#: ../src/mail/e-message-list.c:2732
+#: ../src/mail/e-message-list.c:2760
 #: ../src/plugins/save-calendar/csv-format.c:346
 msgid "UID"
 msgstr "UID"
 
-#: ../src/mail/e-message-list.c:2739
+#: ../src/mail/e-message-list.c:2767
 msgid "Messages"
 msgstr "Повідомлення"
 
-#: ../src/mail/e-message-list.c:2783
+#: ../src/mail/e-message-list.c:2811
 msgid "Messages To"
 msgstr "Лист до"
 
-#: ../src/mail/e-message-list.c:2953 ../src/mail/em-folder-tree.c:2620
+#: ../src/mail/e-message-list.c:2981 ../src/mail/em-folder-tree.c:2620
 #, c-format
 msgid "Moving messages into folder %s"
 msgstr "Переміщення повідомлень у теку %s"
 
-#: ../src/mail/e-message-list.c:2955 ../src/mail/em-folder-tree.c:2624
+#: ../src/mail/e-message-list.c:2983 ../src/mail/em-folder-tree.c:2624
 #, c-format
 msgid "Copying messages into folder %s"
 msgstr "Копіювання повідомлень у теку %s"
 
-#: ../src/mail/e-message-list.c:3117
+#: ../src/mail/e-message-list.c:3145
 msgid "Select all visible messages"
 msgstr "Вибрати всі видимі повідомлення"
 
-#: ../src/mail/e-message-list.c:3276
+#: ../src/mail/e-message-list.c:3304
 msgid "Message List"
 msgstr "Список повідомлень"
 
-#: ../src/mail/e-message-list.c:3277
+#: ../src/mail/e-message-list.c:3305
 msgid "List of email messages in the selected folder"
 msgstr "Список повідомлень електронної пошти у вибраній теці"
 
@@ -21846,17 +21891,6 @@ msgstr "менший за або дорівнює"
 #: ../src/mail/vfoldertypes.xml.in.h:39
 msgid "Replied to"
 msgstr "У відповідь до"
-
-#: ../src/mail/filtertypes.xml.in.h:39 ../src/mail/searchtypes.xml.in.h:42
-#: ../src/mail/vfoldertypes.xml.in.h:42
-msgid "Important"
-msgstr "Важливо"
-
-#. Past tense, as in "has been read".
-#: ../src/mail/filtertypes.xml.in.h:40 ../src/mail/mail-dialogs.ui.h:8
-#: ../src/mail/searchtypes.xml.in.h:43 ../src/mail/vfoldertypes.xml.in.h:43
-msgid "Read"
-msgstr "Прочитане"
 
 #: ../src/mail/filtertypes.xml.in.h:42 ../src/mail/searchtypes.xml.in.h:44
 #: ../src/mail/vfoldertypes.xml.in.h:45
@@ -26090,26 +26124,26 @@ msgstr "Без категорії"
 msgid "Show events with no category set"
 msgstr "Показувати записи подій без встановлено категорії"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:703
+#: ../src/modules/calendar/e-cal-shell-view.c:705
 msgid "Calendar Context Menu"
 msgstr "Контекстне меню календаря"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:704
+#: ../src/modules/calendar/e-cal-shell-view.c:706
 msgid "Event Context Menu"
 msgstr "Контекстне меню події"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:705
-#: ../src/modules/calendar/e-memo-shell-view.c:346
+#: ../src/modules/calendar/e-cal-shell-view.c:707
+#: ../src/modules/calendar/e-memo-shell-view.c:348
 msgid "Memo Context Menu"
 msgstr "Контекстне меню примітки"
 
-#: ../src/modules/calendar/e-cal-shell-view.c:706
-#: ../src/modules/calendar/e-task-shell-view.c:542
+#: ../src/modules/calendar/e-cal-shell-view.c:708
+#: ../src/modules/calendar/e-task-shell-view.c:544
 msgid "Task Context Menu"
 msgstr "Контекстне меню завдання"
 
 #. Translators: It refers to a context menu shown when there is no event below the cursor nor selected; the opposite is the "Event Context Menu" text
-#: ../src/modules/calendar/e-cal-shell-view.c:708
+#: ../src/modules/calendar/e-cal-shell-view.c:710
 msgid "No Event Context Menu"
 msgstr "Контекстне меню без події"
 
@@ -26352,15 +26386,15 @@ msgstr "Попередній перегляд списку приміток пе
 msgid "Show memos with no category set"
 msgstr "Показувати записи приміток без встановлено категорії"
 
-#: ../src/modules/calendar/e-memo-shell-view.c:236
+#: ../src/modules/calendar/e-memo-shell-view.c:238
 msgid "Delete Memos"
 msgstr "Вилучити примітки"
 
-#: ../src/modules/calendar/e-memo-shell-view.c:238
+#: ../src/modules/calendar/e-memo-shell-view.c:240
 msgid "Delete Memo"
 msgstr "Вилучити примітку"
 
-#: ../src/modules/calendar/e-memo-shell-view.c:347
+#: ../src/modules/calendar/e-memo-shell-view.c:349
 msgid "Memo List Context Menu"
 msgstr "Контекстне меню списку приміток"
 
@@ -26567,15 +26601,15 @@ msgstr ""
 "Лишає у списку завдання, у яких немає дати початку, або завдання, дата "
 "початку яких передує вибраному часу фільтрування"
 
-#: ../src/modules/calendar/e-task-shell-view.c:380
+#: ../src/modules/calendar/e-task-shell-view.c:382
 msgid "Delete Tasks"
 msgstr "Вилучити завдання"
 
-#: ../src/modules/calendar/e-task-shell-view.c:382
+#: ../src/modules/calendar/e-task-shell-view.c:384
 msgid "Delete Task"
 msgstr "Вилучити завдання"
 
-#: ../src/modules/calendar/e-task-shell-view.c:543
+#: ../src/modules/calendar/e-task-shell-view.c:545
 msgid "Task List Context Menu"
 msgstr "Контекстне меню списку завдань"
 
@@ -29315,41 +29349,41 @@ msgstr "Нагадування про долучення"
 msgid "Reminds you when you forgot to add an attachment to a mail message."
 msgstr "Нагадує, якщо Ви забули вкласти долучення до поштового повідомлення."
 
-#: ../src/plugins/bbdb/bbdb.c:701 ../src/plugins/bbdb/bbdb.c:824
+#: ../src/plugins/bbdb/bbdb.c:704 ../src/plugins/bbdb/bbdb.c:827
 #: ../src/plugins/bbdb/org-gnome-evolution-bbdb.eplug.xml.h:1
 msgid "Automatic Contacts"
 msgstr "Автоматичні контакти"
 
 #. Enable BBDB checkbox
-#: ../src/plugins/bbdb/bbdb.c:716
+#: ../src/plugins/bbdb/bbdb.c:719
 msgid "Create _address book entries when sending mails"
 msgstr ""
 "_Автоматично створювати записи у адресній книзі при надсиланні повідомлень"
 
 #. File Under setting
-#: ../src/plugins/bbdb/bbdb.c:727
+#: ../src/plugins/bbdb/bbdb.c:730
 msgid "Set File _under as “First Last”, instead of “Last, First”"
 msgstr "Встановити «Підшити _як» як «Ім'я Прізвище» замість «Прізвище, Ім'я»"
 
-#: ../src/plugins/bbdb/bbdb.c:738
+#: ../src/plugins/bbdb/bbdb.c:741
 msgid "Select Address book for Automatic Contacts"
 msgstr "Вибрати адресну книгу для автоматичних контактів"
 
-#: ../src/plugins/bbdb/bbdb.c:758
+#: ../src/plugins/bbdb/bbdb.c:761
 msgid "Instant Messaging Contacts"
 msgstr "Контакти миттєвих повідомлень"
 
 #. Enable Gaim Checkbox
-#: ../src/plugins/bbdb/bbdb.c:773
+#: ../src/plugins/bbdb/bbdb.c:776
 msgid "_Synchronize contact info and images from Pidgin buddy list"
 msgstr "_Синхронізувати інформацію та зображення зі списку контактів Pidgin"
 
-#: ../src/plugins/bbdb/bbdb.c:783
+#: ../src/plugins/bbdb/bbdb.c:786
 msgid "Select Address book for Pidgin buddy list"
 msgstr "Виберіть адресну книгу для списку контактів Pidgin"
 
 #. Synchronize now button.
-#: ../src/plugins/bbdb/bbdb.c:799
+#: ../src/plugins/bbdb/bbdb.c:802
 msgid "Synchronize with _buddy list now"
 msgstr "Синхронізувати зі списком _контактів зараз"
 
@@ -32268,23 +32302,8 @@ msgstr "Імпортований сертифікат"
 #~ msgid "Seen"
 #~ msgstr "Прочитано"
 
-#~ msgid "Answered"
-#~ msgstr "Дана відповідь"
-
-#~ msgid "Forwarded"
-#~ msgstr "Переслано"
-
-#~ msgid "Lowest"
-#~ msgstr "Найнижчий"
-
 #~ msgid "Lower"
 #~ msgstr "Низький"
-
-#~ msgid "Higher"
-#~ msgstr "Високий"
-
-#~ msgid "Highest"
-#~ msgstr "Найвищий"
 
 #~ msgid "Generating message list"
 #~ msgstr "Створення списку повідомлень"
