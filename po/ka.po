@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: evolution\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
-"POT-Creation-Date: 2026-12-10 16:31+0000\n"
-"PO-Revision-Date: 2026-12-11 07:25+0100\n"
+"POT-Creation-Date: 2026-12-11 09:59+0000\n"
+"PO-Revision-Date: 2026-12-15 07:30+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <(nothing)>\n"
 "Language: ka\n"
@@ -5199,7 +5199,7 @@ msgstr "UTC"
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:1397
 #: ../src/modules/calendar/e-calendar-preferences.ui.h:13
 msgid "Time _zone:"
-msgstr ""
+msgstr "დროის სარტ)ყელი:"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:2384
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3035
@@ -5263,7 +5263,7 @@ msgstr "ვებ-მისამართი"
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3501
 #: ../src/calendar/gui/caltypes.xml.in.h:14
 #: ../src/calendar/gui/e-cal-table-events.c:23
-#: ../src/calendar/gui/e-cal-table-tasks.c:31 ../src/mail/e-message-list.c:2697
+#: ../src/calendar/gui/e-cal-table-tasks.c:31 ../src/mail/e-message-list.c:2725
 #: ../src/plugins/publish-calendar/publish-calendar.c:848
 #: ../src/plugins/publish-calendar/publish-calendar.ui.h:23
 #: ../src/plugins/save-calendar/csv-format.c:361
@@ -5280,7 +5280,7 @@ msgstr "_იდენტიფიკაცია"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:2997
 msgid "Name _Prefix"
-msgstr ""
+msgstr "სახლის _პრეფიქსი"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:2998
 msgid "_First Name"
@@ -5320,11 +5320,11 @@ msgstr "ექს_პერტიზა"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3010
 msgid "Inte_rest"
-msgstr ""
+msgstr "ინტე_რესები"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3011
 msgid "Ho_bby"
-msgstr ""
+msgstr "ჰო_ბი"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3014
 msgid "_Organization"
@@ -5350,7 +5350,7 @@ msgstr "ორ_გ.-ის კატალოგი"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3021
 msgid "_Job"
-msgstr ""
+msgstr "სამსა_ხური"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3022
 msgid "_Title"
@@ -5378,7 +5378,7 @@ msgstr "ტელე_ფონი"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3030
 msgid "_SIP"
-msgstr ""
+msgstr "_SIP"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3031
 msgid "Inst_ant Messaging"
@@ -5398,7 +5398,7 @@ msgstr "_მდებარეობა"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3043
 msgid "_Geo"
-msgstr ""
+msgstr "_Geo"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3044
 msgid "_Time zone"
@@ -5418,7 +5418,7 @@ msgstr "_დაბადების დღე"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3050
 msgid "_Date of death"
-msgstr ""
+msgstr "_გარდაცვალების თარიღი"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3052
 msgid "Birth _place"
@@ -5457,7 +5457,7 @@ msgstr "ინდივიდუალური"
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3504
 msgctxt "Contact"
 msgid "_Kind:"
-msgstr ""
+msgstr "_ტიპი:"
 
 #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3597
 msgid "Address _book:"
@@ -5796,7 +5796,7 @@ msgstr "%Y"
 #: ../src/addressbook/gui/widgets/eab-contact-formatter.c:469
 msgctxt "partial-date"
 msgid "--/%d/%Y"
-msgstr ""
+msgstr "--/%d/%Y"
 
 #: ../src/addressbook/gui/widgets/eab-contact-formatter.c:796
 msgid "List Members:"
@@ -7589,8 +7589,8 @@ msgstr "საჭიროებს ქმედებას"
 #: ../src/calendar/gui/e-cal-table-memos.c:25
 #: ../src/calendar/gui/e-cal-table-tasks.c:29
 #: ../src/calendar/gui/e-meeting-list-view.c:672
-#: ../src/calendar/gui/tasktypes.xml.in.h:8 ../src/mail/e-message-list.c:2529
-#: ../src/mail/e-message-list.c:2530 ../src/mail/filtertypes.xml.in.h:36
+#: ../src/calendar/gui/tasktypes.xml.in.h:8 ../src/mail/e-message-list.c:2557
+#: ../src/mail/e-message-list.c:2558 ../src/mail/filtertypes.xml.in.h:36
 #: ../src/mail/searchtypes.xml.in.h:38 ../src/mail/vfoldertypes.xml.in.h:38
 msgid "Status"
 msgstr "სტატუსი"
@@ -8871,8 +8871,8 @@ msgstr ""
 #: ../src/em-format/e-mail-formatter-attachment.c:374
 #: ../src/e-util/e-attachment-bar.c:140 ../src/e-util/e-attachment-bar.c:145
 #: ../src/e-util/e-attachment-paned.c:156
-#: ../src/e-util/e-attachment-paned.c:161 ../src/mail/e-message-list.c:2540
-#: ../src/mail/e-message-list.c:2541
+#: ../src/e-util/e-attachment-paned.c:161 ../src/mail/e-message-list.c:2568
+#: ../src/mail/e-message-list.c:2569
 msgid "Attachment"
 msgid_plural "Attachments"
 msgstr[0] "მიმაგრებული ფაილი"
@@ -10028,7 +10028,7 @@ msgstr "RSVP"
 
 #: ../src/calendar/gui/e-meeting-store.c:174
 #: ../src/calendar/gui/e-meeting-store.c:197
-#: ../src/calendar/gui/tasktypes.xml.in.h:14
+#: ../src/calendar/gui/tasktypes.xml.in.h:14 ../src/mail/e-message-list.c:1003
 #: ../src/plugins/save-calendar/csv-format.c:351
 msgid "Completed"
 msgstr "დასრულებულია"
@@ -13003,7 +13003,7 @@ msgstr ""
 
 #: ../src/em-format/e-mail-formatter-headers.c:97
 #: ../src/em-format/e-mail-part-headers.c:29
-#: ../src/mail/e-mail-tag-editor.c:176 ../src/mail/e-message-list.c:2557
+#: ../src/mail/e-mail-tag-editor.c:176 ../src/mail/e-message-list.c:2585
 #: ../src/modules/mail/em-mailer-prefs.c:56
 msgid "From"
 msgstr "URI-დან"
@@ -13048,13 +13048,13 @@ msgid "Format part as an RFC822 message"
 msgstr ""
 
 #: ../src/em-format/e-mail-formatter-print.c:37
-#: ../src/e-util/e-attachment-tree-view.c:182 ../src/mail/e-message-list.c:2577
+#: ../src/e-util/e-attachment-tree-view.c:182 ../src/mail/e-message-list.c:2605
 msgid "Size"
 msgstr "ზომა"
 
 #: ../src/em-format/e-mail-formatter-quote-headers.c:171
 #: ../src/em-format/e-mail-part-headers.c:34
-#: ../src/mail/e-mail-tag-editor.c:181 ../src/mail/e-message-list.c:2563
+#: ../src/mail/e-mail-tag-editor.c:181 ../src/mail/e-message-list.c:2591
 #: ../src/mail/filtertypes.xml.in.h:16 ../src/mail/searchtypes.xml.in.h:17
 #: ../src/mail/vfoldertypes.xml.in.h:17
 #: ../src/modules/mail/em-mailer-prefs.c:61
@@ -13269,7 +13269,7 @@ msgstr ""
 
 #: ../src/em-format/e-mail-formatter-utils.c:201
 #: ../src/em-format/e-mail-formatter-utils.c:226
-#: ../src/em-format/e-mail-part-headers.c:31 ../src/mail/e-message-list.c:2584
+#: ../src/em-format/e-mail-part-headers.c:31 ../src/mail/e-message-list.c:2612
 #: ../src/mail/searchtypes.xml.in.h:11 ../src/mail/vfoldertypes.xml.in.h:11
 #: ../src/modules/mail/em-mailer-prefs.c:58
 msgid "To"
@@ -13411,7 +13411,7 @@ msgid "Reply-To"
 msgstr "უპასუხეთ"
 
 #: ../src/em-format/e-mail-part-headers.c:35 ../src/e-util/e-dateedit.c:579
-#: ../src/e-util/e-dateedit.c:601 ../src/mail/e-message-list.c:2571
+#: ../src/e-util/e-dateedit.c:601 ../src/mail/e-message-list.c:2599
 #: ../src/modules/mail/em-mailer-prefs.c:62
 msgid "Date"
 msgstr "თარიღი"
@@ -16975,28 +16975,28 @@ msgstr "ხელსაწყოთა ზოლი"
 msgid "Enter a URL here"
 msgstr ""
 
-#: ../src/e-util/e-virtual-tree.c:7141 ../src/e-util/e-virtual-tree.c:7249
+#: ../src/e-util/e-virtual-tree.c:7164 ../src/e-util/e-virtual-tree.c:7272
 msgid "Sort _Ascending"
 msgstr ""
 
-#: ../src/e-util/e-virtual-tree.c:7143 ../src/e-util/e-virtual-tree.c:7250
+#: ../src/e-util/e-virtual-tree.c:7166 ../src/e-util/e-virtual-tree.c:7273
 msgid "Sort _Descending"
 msgstr ""
 
-#: ../src/e-util/e-virtual-tree.c:7145 ../src/e-util/e-virtual-tree.c:7251
+#: ../src/e-util/e-virtual-tree.c:7168 ../src/e-util/e-virtual-tree.c:7274
 msgid "_Unsort"
 msgstr "დალაგების გა_უქმება"
 
-#: ../src/e-util/e-virtual-tree.c:7147 ../src/e-util/e-virtual-tree.c:7256
+#: ../src/e-util/e-virtual-tree.c:7170 ../src/e-util/e-virtual-tree.c:7279
 msgid "_Remove This Column"
 msgstr "ამ სვეტის _წაშლა"
 
-#: ../src/e-util/e-virtual-tree.c:7149 ../src/e-util/e-virtual-tree.c:7283
+#: ../src/e-util/e-virtual-tree.c:7172 ../src/e-util/e-virtual-tree.c:7306
 #: ../src/shell/e-shell-view.c:1126
 msgid "Custo_mize Current View…"
 msgstr ""
 
-#: ../src/e-util/e-virtual-tree.c:7279
+#: ../src/e-util/e-virtual-tree.c:7302
 msgid "Available _Columns"
 msgstr "_ხელმისაწვდომი სვეტები"
 
@@ -19689,7 +19689,7 @@ msgstr "ფაილის შემცველობის წაკითხ�
 msgid "No folder selected."
 msgstr "საქაღალდე არჩეული არაა."
 
-#: ../src/mail/e-message-list.c:479 ../src/mail/e-message-list.c:1432
+#: ../src/mail/e-message-list.c:479 ../src/mail/e-message-list.c:1460
 msgid "Generating message list…"
 msgstr ""
 
@@ -19709,129 +19709,173 @@ msgstr ""
 msgid "There are no messages in this folder."
 msgstr ""
 
-#: ../src/mail/e-message-list.c:1584
+#. Past tense, as in "has been read".
+#: ../src/mail/e-message-list.c:783 ../src/mail/filtertypes.xml.in.h:40
+#: ../src/mail/mail-dialogs.ui.h:8 ../src/mail/searchtypes.xml.in.h:43
+#: ../src/mail/vfoldertypes.xml.in.h:43
+msgid "Read"
+msgstr "წაკითხვა"
+
+#: ../src/mail/e-message-list.c:783
+msgid "Unread"
+msgstr "წაუკითხავი"
+
+#: ../src/mail/e-message-list.c:785
+msgid "Answered"
+msgstr "პასუხ გაცემული"
+
+#: ../src/mail/e-message-list.c:787
+msgid "Forwarded"
+msgstr "გადაგზავნილი"
+
+#: ../src/mail/e-message-list.c:811
+msgid "Has attachments"
+msgstr "აქვს მიმაგრებული ფაილები"
+
+#: ../src/mail/e-message-list.c:832 ../src/mail/filtertypes.xml.in.h:39
+#: ../src/mail/searchtypes.xml.in.h:42 ../src/mail/vfoldertypes.xml.in.h:42
+msgid "Important"
+msgstr "მნიშვნელოვანი"
+
+#: ../src/mail/e-message-list.c:1006 ../src/mail/e-message-list.c:1612
 msgid "Follow-up"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:2454
+#: ../src/mail/e-message-list.c:1033
+msgid "Score: Lowest"
+msgstr "ქულები: უმდაბლესი"
+
+#: ../src/mail/e-message-list.c:1036
+msgid "Score: Lower"
+msgstr ""
+
+#: ../src/mail/e-message-list.c:1039
+msgid "Score: Highest"
+msgstr "ქულები: უმაღლესი"
+
+#: ../src/mail/e-message-list.c:1042
+msgid "Score: Higher"
+msgstr ""
+
+#: ../src/mail/e-message-list.c:2482
 msgid "(Preview not available)"
 msgstr "(მინიატურა ხელმისაწვდომი არაა)"
 
-#: ../src/mail/e-message-list.c:2551 ../src/mail/e-message-list.c:2552
+#: ../src/mail/e-message-list.c:2579 ../src/mail/e-message-list.c:2580
 msgid "Flagged"
 msgstr "ალმის სტატუსი"
 
-#: ../src/mail/e-message-list.c:2591 ../src/mail/filtertypes.xml.in.h:13
+#: ../src/mail/e-message-list.c:2619 ../src/mail/filtertypes.xml.in.h:13
 #: ../src/mail/searchtypes.xml.in.h:14 ../src/mail/vfoldertypes.xml.in.h:14
 msgid "CC"
 msgstr "CC"
 
-#: ../src/mail/e-message-list.c:2598
+#: ../src/mail/e-message-list.c:2626
 msgid "Received"
 msgstr "მიღებულია"
 
-#: ../src/mail/e-message-list.c:2604 ../src/mail/filtertypes.xml.in.h:1
+#: ../src/mail/e-message-list.c:2632 ../src/mail/filtertypes.xml.in.h:1
 #: ../src/mail/searchtypes.xml.in.h:1 ../src/mail/vfoldertypes.xml.in.h:1
 msgid "Sender"
 msgstr "გამგზავნი"
 
-#: ../src/mail/e-message-list.c:2611
+#: ../src/mail/e-message-list.c:2639
 msgid "Sender EMail"
 msgstr "გამომგზავნის ელფოსტა"
 
-#: ../src/mail/e-message-list.c:2618 ../src/mail/filtertypes.xml.in.h:12
+#: ../src/mail/e-message-list.c:2646 ../src/mail/filtertypes.xml.in.h:12
 #: ../src/mail/searchtypes.xml.in.h:10 ../src/mail/vfoldertypes.xml.in.h:10
 msgid "Recipients"
 msgstr "მიმღები"
 
-#: ../src/mail/e-message-list.c:2625
+#: ../src/mail/e-message-list.c:2653
 msgid "Recipients EMail"
 msgstr "მიმღებების ელფოსტა"
 
-#: ../src/mail/e-message-list.c:2632
+#: ../src/mail/e-message-list.c:2660
 msgid "Correspondents"
 msgstr "კორესპონდენტები"
 
-#: ../src/mail/e-message-list.c:2639
+#: ../src/mail/e-message-list.c:2667
 msgid "Subject Trimmed"
 msgstr "თემა წაკვეთილია"
 
-#: ../src/mail/e-message-list.c:2646 ../src/mail/em-folder-properties.c:1456
+#: ../src/mail/e-message-list.c:2674 ../src/mail/em-folder-properties.c:1456
 #: ../src/mail/mail-config.ui.h:134
 msgid "Labels"
 msgstr "ჭდეები"
 
-#: ../src/mail/e-message-list.c:2653
+#: ../src/mail/e-message-list.c:2681
 msgid "Mailing List"
 msgstr "დაგზავნის სია"
 
-#: ../src/mail/e-message-list.c:2665 ../src/mail/e-message-list.c:2666
+#: ../src/mail/e-message-list.c:2693 ../src/mail/e-message-list.c:2694
 msgid "Flag Status"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:2672
+#: ../src/mail/e-message-list.c:2700
 msgid "Follow Up Flag"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:2679 ../src/mail/filtertypes.xml.in.h:47
+#: ../src/mail/e-message-list.c:2707 ../src/mail/filtertypes.xml.in.h:47
 #: ../src/mail/searchtypes.xml.in.h:49 ../src/mail/vfoldertypes.xml.in.h:50
 msgid "Follow Up Due By"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:2690 ../src/mail/e-message-list.c:2691
+#: ../src/mail/e-message-list.c:2718 ../src/mail/e-message-list.c:2719
 #: ../src/mail/filtertypes.xml.in.h:30 ../src/mail/searchtypes.xml.in.h:32
 #: ../src/mail/vfoldertypes.xml.in.h:32
 msgid "Score"
 msgstr "ქულები"
 
-#: ../src/mail/e-message-list.c:2704
+#: ../src/mail/e-message-list.c:2732
 msgid "Body Preview"
 msgstr "სხეულის გადახედვა"
 
-#: ../src/mail/e-message-list.c:2711
+#: ../src/mail/e-message-list.c:2739
 msgid "User Header 1"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:2718
+#: ../src/mail/e-message-list.c:2746
 msgid "User Header 2"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:2725
+#: ../src/mail/e-message-list.c:2753
 msgid "User Header 3"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:2732
+#: ../src/mail/e-message-list.c:2760
 #: ../src/plugins/save-calendar/csv-format.c:346
 msgid "UID"
 msgstr "UID"
 
-#: ../src/mail/e-message-list.c:2739
+#: ../src/mail/e-message-list.c:2767
 msgid "Messages"
 msgstr "შეტყობინებები"
 
-#: ../src/mail/e-message-list.c:2783
+#: ../src/mail/e-message-list.c:2811
 msgid "Messages To"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:2953 ../src/mail/em-folder-tree.c:2620
+#: ../src/mail/e-message-list.c:2981 ../src/mail/em-folder-tree.c:2620
 #, c-format
 msgid "Moving messages into folder %s"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:2955 ../src/mail/em-folder-tree.c:2624
+#: ../src/mail/e-message-list.c:2983 ../src/mail/em-folder-tree.c:2624
 #, c-format
 msgid "Copying messages into folder %s"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:3117
+#: ../src/mail/e-message-list.c:3145
 msgid "Select all visible messages"
 msgstr ""
 
-#: ../src/mail/e-message-list.c:3276
+#: ../src/mail/e-message-list.c:3304
 msgid "Message List"
 msgstr "შეტყობინებების სია"
 
-#: ../src/mail/e-message-list.c:3277
+#: ../src/mail/e-message-list.c:3305
 msgid "List of email messages in the selected folder"
 msgstr ""
 
@@ -20622,17 +20666,6 @@ msgstr "ნაკლებია ან ტოლია"
 #: ../src/mail/vfoldertypes.xml.in.h:39
 msgid "Replied to"
 msgstr ""
-
-#: ../src/mail/filtertypes.xml.in.h:39 ../src/mail/searchtypes.xml.in.h:42
-#: ../src/mail/vfoldertypes.xml.in.h:42
-msgid "Important"
-msgstr "მნიშვნელოვანი"
-
-#. Past tense, as in "has been read".
-#: ../src/mail/filtertypes.xml.in.h:40 ../src/mail/mail-dialogs.ui.h:8
-#: ../src/mail/searchtypes.xml.in.h:43 ../src/mail/vfoldertypes.xml.in.h:43
-msgid "Read"
-msgstr "წაკითხვა"
 
 #: ../src/mail/filtertypes.xml.in.h:42 ../src/mail/searchtypes.xml.in.h:44
 #: ../src/mail/vfoldertypes.xml.in.h:45
@@ -30353,20 +30386,8 @@ msgstr ""
 #~ msgid "Seen"
 #~ msgstr "ნანახი"
 
-#~ msgid "Answered"
-#~ msgstr "პასუხ გაცემული"
-
-#~ msgid "Forwarded"
-#~ msgstr "გადაგზავნილი"
-
-#~ msgid "Lowest"
-#~ msgstr "უმდაბლესი"
-
 #~ msgid "Lower"
 #~ msgstr "დაწევა"
-
-#~ msgid "Highest"
-#~ msgstr "უმაღლესი"
 
 #~ msgid "Yesterday %l:%M %p"
 #~ msgstr "გუშინ %l:%M %p"
