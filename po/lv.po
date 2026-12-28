@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: evolution gnome-50\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
 "POT-Creation-Date: 2026-05-20 16:46+0000\n"
-"PO-Revision-Date: 2026-12-28 23:30+0200\n"
+"PO-Revision-Date: 2026-12-28 23:45+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
 "Language: lv\n"
@@ -1159,7 +1159,7 @@ msgstr "Tas ietekmē dienas, darba nedēļas, nedēļas un mēneša skatu."
 msgid ""
 "Value to preselect when sending an event with attendees with reminders set."
 msgstr ""
-"Vērtība, ko iepriekš atlasīt, sūtot notikumu ar apmeklētājiem un iestatītiem "
+"Vērtība, ko iepriekš atlasīt, sūtot notikumu ar dalībniekiem un iestatītiem "
 "atgādinājumiem."
 
 #: ../data/org.gnome.evolution.calendar.gschema.xml.in.h:185
@@ -7559,7 +7559,7 @@ msgid ""
 "If you do not send a deletion notice, the organizer may not know the meeting "
 "has been deleted."
 msgstr ""
-"Ja nenosūtīsiet dzēšanas ziņu, organizētājs var nezināt, ka šī sapulce ir "
+"Ja nenosūtīsiet dzēšanas ziņu, organizators var nezināt, ka šī sanāksme ir "
 "izdzēsta."
 
 #: ../src/calendar/calendar.error.xml.h:7
@@ -7618,7 +7618,7 @@ msgid ""
 "If you do not send a deletion notice, the organizer may not know the task "
 "has been deleted."
 msgstr ""
-"Ja nenosūtīsiet dzēšanas ziņu, organizētājs var nezināt, ka šis uzdevums ir "
+"Ja nenosūtīsiet dzēšanas ziņu, organizators var nezināt, ka šis uzdevums ir "
 "izdzēsts."
 
 #: ../src/calendar/calendar.error.xml.h:17
@@ -7652,7 +7652,7 @@ msgid ""
 "If you do not send a deletion notice, the organizer may not know the memo "
 "has been deleted."
 msgstr ""
-"Ja nenosūtīsiet dzēšanas ziņu, organizētājs var nezināt, ka šis memo ir "
+"Ja nenosūtīsiet dzēšanas ziņu, organizators var nezināt, ka šis memo ir "
 "izdzēsts."
 
 #: ../src/calendar/calendar.error.xml.h:23
@@ -8332,14 +8332,14 @@ msgstr "Konfidenciāls"
 #: ../src/calendar/gui/memotypes.xml.in.h:6
 #: ../src/calendar/gui/tasktypes.xml.in.h:5
 msgid "Organizer"
-msgstr "Organizētājs"
+msgstr "Organizators"
 
 #: ../src/calendar/gui/caltypes.xml.in.h:13
 #: ../src/calendar/gui/e-meeting-list-view.c:612
 #: ../src/calendar/gui/e-meeting-time-sel.etspec.h:2
 #: ../src/calendar/gui/tasktypes.xml.in.h:6
 msgid "Attendee"
-msgstr "Apmeklētājs"
+msgstr "Dalībnieks"
 
 #: ../src/calendar/gui/caltypes.xml.in.h:16
 #: ../src/calendar/gui/memotypes.xml.in.h:14
@@ -8549,13 +8549,13 @@ msgstr "Nav kopsavilkuma"
 #: ../src/calendar/gui/comp-util.c:2246
 #, c-format
 msgid "Organizer: %s <%s>"
-msgstr "Organizētājs: %s <%s>"
+msgstr "Organizators: %s <%s>"
 
 #. Translators: It will display "Organizer: NameOfTheUser"
 #: ../src/calendar/gui/comp-util.c:2249
 #, c-format
 msgid "Organizer: %s"
-msgstr "Organizētājs: %s"
+msgstr "Organizators: %s"
 
 #. Translators: It will display "Location: PlaceOfTheMeeting"
 #. Translators: It will display "Location: LocationOfTheAppointment"
@@ -8695,13 +8695,13 @@ msgstr "Klasifikācija:"
 
 #: ../src/calendar/gui/comp-util.c:2984
 msgid "Organizer:"
-msgstr "Organizētājs:"
+msgstr "Organizators:"
 
 #: ../src/calendar/gui/comp-util.c:3026
 #: ../src/modules/itip-formatter/itip-view.c:2301
 #: ../src/modules/itip-formatter/itip-view.c:2544
 msgid "Attendees:"
-msgstr "Apmeklētāji:"
+msgstr "Dalībnieki:"
 
 #: ../src/calendar/gui/comp-util.c:3150
 msgid "Web Page:"
@@ -9105,7 +9105,7 @@ msgstr "Sūtīt manus atgādinājumus ar šo notikumu"
 #: ../src/calendar/gui/e-cal-dialogs.c:1437
 #: ../src/calendar/gui/e-cal-dialogs.c:1527
 msgid "Notify new attendees _only"
-msgstr "Paziņot _tikai jaunajiem apmeklētājiem"
+msgstr "Paziņot _tikai jaunajiem dalībniekiem"
 
 #: ../src/calendar/gui/e-calendar-view.c:334
 msgid "Cut selected events to the clipboard"
@@ -9563,8 +9563,8 @@ msgid ""
 "Changes made to the event will not be sent to the attendees, because you are "
 "not the organizer"
 msgstr ""
-"Notikumā veiktās izmaiņas netiks nosūtītas apmeklētājiem, jo neesat "
-"organizētājs"
+"Notikumā veiktās izmaiņas netiks nosūtītas dalībniekiem, jo neesat "
+"organizators"
 
 #: ../src/calendar/gui/e-comp-editor-event.c:569
 #: ../src/calendar/gui/e-comp-editor-task.c:619
@@ -9722,7 +9722,7 @@ msgid ""
 "Changes made to the memo will not be sent to the attendees, because you are "
 "not the organizer"
 msgstr ""
-"Memo veiktās izmaiņas netiks nosūtītas apmeklētājiem, jo neesat organizētājs"
+"Memo veiktās izmaiņas netiks nosūtītas dalībniekiem, jo neesat organizators"
 
 #: ../src/calendar/gui/e-comp-editor-memo.c:310
 #: ../src/calendar/gui/e-comp-editor-task.c:907
@@ -9813,19 +9813,19 @@ msgstr "Saraksta skats"
 #: ../src/calendar/gui/e-comp-editor-page-general.c:339
 #, c-format
 msgid "Cannot find attendee “%s” in the list of attendees"
-msgstr "Nevar atrast apmeklētāju „%s” apmeklētāju sarakstā"
+msgstr "Nevar atrast dalībnieku „%s” dalībnieku sarakstā"
 
 #: ../src/calendar/gui/e-comp-editor-page-general.c:346
 #, c-format
 msgid "Not enough rights to delete attendee “%s”"
-msgstr "Nepietiek tiesību, lai izdzēstu apmeklētāju „%s”"
+msgstr "Nepietiek tiesību, lai izdzēstu dalībnieku „%s”"
 
 #: ../src/calendar/gui/e-comp-editor-page-general.c:376
 msgid "Failed to delete selected attendee"
 msgid_plural "Failed to delete selected attendees"
-msgstr[0] "Neizdevās izdzēst atlasītos apmeklētājus"
-msgstr[1] "Neizdevās izdzēst atlasīto apmeklētāju"
-msgstr[2] "Neizdevās izdzēst atlasītos apmeklētājus"
+msgstr[0] "Neizdevās izdzēst atlasītos dalībniekus"
+msgstr[1] "Neizdevās izdzēst atlasīto dalībnieku"
+msgstr[2] "Neizdevās izdzēst atlasītos dalībniekus"
 
 #: ../src/calendar/gui/e-comp-editor-page-general.c:490
 msgid "Organizer address is not a valid user mail address"
@@ -9833,11 +9833,11 @@ msgstr "Organizatora adrese nav derīga lietotāja pasta adrese"
 
 #: ../src/calendar/gui/e-comp-editor-page-general.c:727
 msgid "A_ttendees"
-msgstr "Apmeklē_tāji"
+msgstr "Dalī_bnieki"
 
 #: ../src/calendar/gui/e-comp-editor-page-general.c:729
 msgid "Toggles whether the Attendees are displayed"
-msgstr "Pārslēdz, vai tiek rādīti apmeklētāji"
+msgstr "Pārslēdz, vai tiek rādīti dalībnieki"
 
 #: ../src/calendar/gui/e-comp-editor-page-general.c:736
 msgid "R_ole Field"
@@ -9869,7 +9869,7 @@ msgstr "_Tipa lauks"
 
 #: ../src/calendar/gui/e-comp-editor-page-general.c:759
 msgid "Toggles whether the Attendee Type is displayed"
-msgstr "Pārslēdz, vai rādīt apmeklētāja tipa lauku"
+msgstr "Pārslēdz, vai rādīt dalībnieka tipa lauku"
 
 #: ../src/calendar/gui/e-comp-editor-page-general.c:1056
 msgid "An organizer is required."
@@ -9878,7 +9878,7 @@ msgstr "Nepieciešams organizators."
 #: ../src/calendar/gui/e-comp-editor-page-general.c:1066
 #: ../src/calendar/gui/e-comp-editor-page-general.c:1208
 msgid "At least one attendee is required."
-msgstr "Ir nepieciešams vismaz viens apmeklētājs."
+msgstr "Ir nepieciešams vismaz viens dalībnieks."
 
 #: ../src/calendar/gui/e-comp-editor-page-general.c:1332
 msgid "Or_ganizer:"
@@ -10450,7 +10450,7 @@ msgstr "Grafik_s"
 
 #: ../src/calendar/gui/e-comp-editor-page-schedule.c:510
 msgid "Query free / busy information for the attendees"
-msgstr "Vaicāt brīvs/aizņemts informāciju apmeklētājiem"
+msgstr "Vaicāt brīvs/aizņemts informāciju dalībniekiem"
 
 #: ../src/calendar/gui/e-comp-editor-property-parts.c:93
 msgctxt "ECompEditor"
@@ -10608,8 +10608,8 @@ msgid ""
 "Changes made to the task will not be sent to the attendees, because you are "
 "not the organizer"
 msgstr ""
-"Uzdevumā veiktās izmaiņas netiks nosūtītas apmeklētājiem, jo neesat "
-"organizētājs"
+"Uzdevumā veiktās izmaiņas netiks nosūtītas dalībniekiem, jo neesat "
+"organizators"
 
 #: ../src/calendar/gui/e-comp-editor-task.c:630
 msgid "Due date is not a valid date"
@@ -10656,7 +10656,7 @@ msgstr "pielikums"
 
 #: ../src/calendar/gui/e-comp-editor.c:658
 msgid "Sending notifications to attendees…"
-msgstr "Sūta paziņojumus apmeklētājiem…"
+msgstr "Sūta paziņojumus dalībniekiem…"
 
 #: ../src/calendar/gui/e-comp-editor.c:1085
 #: ../src/e-util/e-webdav-browser.c:1957
@@ -10938,7 +10938,7 @@ msgstr "Vadītāji"
 
 #: ../src/calendar/gui/e-meeting-list-view.c:151
 msgid "Attendees"
-msgstr "Apmeklētāji"
+msgstr "Dalībnieki"
 
 #: ../src/calendar/gui/e-meeting-list-view.c:168
 #: ../src/calendar/gui/e-meeting-store.c:108
@@ -11110,7 +11110,7 @@ msgstr "Kopsavilkums: %s"
 
 #: ../src/calendar/gui/e-meeting-time-sel.etspec.h:1
 msgid "Click here to add an attendee"
-msgstr "Klikšķiniet, lai pievienotu apmeklētāju"
+msgstr "Klikšķiniet, lai pievienotu dalībnieku"
 
 #: ../src/calendar/gui/e-meeting-time-sel.etspec.h:3
 msgid "Member"
@@ -11358,11 +11358,11 @@ msgstr[2] "%u notikumi"
 #: ../src/calendar/gui/itip-utils.c:826 ../src/calendar/gui/itip-utils.c:898
 #: ../src/calendar/gui/itip-utils.c:1037
 msgid "An organizer must be set."
-msgstr "Jābūt norādītam organizētājam."
+msgstr "Jābūt norādītam organizatoram."
 
 #: ../src/calendar/gui/itip-utils.c:886
 msgid "At least one attendee is necessary"
-msgstr "Ir nepieciešams vismaz viens apmeklētājs"
+msgstr "Ir nepieciešams vismaz viens dalībnieks"
 
 #: ../src/calendar/gui/itip-utils.c:1137 ../src/calendar/gui/itip-utils.c:1318
 msgid "Event information"
@@ -11485,7 +11485,7 @@ msgstr "Nevar rezervēt resursu, kļūda: "
 
 #: ../src/calendar/gui/itip-utils.c:1575
 msgid "You must be an attendee of the event."
-msgstr "Jums jābūt šī notikuma apmeklētājam."
+msgstr "Jums jābūt šī notikuma dalībniekam."
 
 #: ../src/calendar/gui/itip-utils.c:2463
 msgid "Sending an event"
@@ -11587,7 +11587,7 @@ msgstr "Memo"
 
 #: ../src/calendar/gui/print.c:3688
 msgid "Attendees: "
-msgstr "Apmeklētāji: "
+msgstr "Dalībnieki: "
 
 #: ../src/calendar/gui/print.c:3727
 #, c-format
@@ -11863,13 +11863,13 @@ msgstr "URL"
 #: ../src/calendar/importers/icalendar-importer.c:1479
 msgctxt "iCalImp"
 msgid "Organizer"
-msgstr "Organizētājs"
+msgstr "Organizators"
 
 #. Translators: Appointment's attendees
 #: ../src/calendar/importers/icalendar-importer.c:1562
 msgctxt "iCalImp"
 msgid "Attendees"
-msgstr "Apmeklētāji"
+msgstr "Dalībnieki"
 
 #: ../src/calendar/importers/icalendar-importer.c:1581
 #: ../src/calendar/importers/icalendar-importer.c:1589
@@ -22672,7 +22672,7 @@ msgstr "Vēstuļu p_riekšskatījumā atiestatīt HTML vēstulēs norādītās k
 
 #: ../src/mail/mail-config.ui.h:124
 msgid "Loading Remote Content"
-msgstr "Ielādē attālo saturu"
+msgstr "Attālā satura ielāde"
 
 #: ../src/mail/mail-config.ui.h:125
 msgid "_Never load remote content from the Internet"
@@ -25084,7 +25084,7 @@ msgstr "Microsoft Global Catalog caur SSL/TLS"
 #. Page 1
 #: ../src/modules/book-config-ldap/evolution-book-config-ldap.c:618
 msgid "Connecting to LDAP"
-msgstr "Savienojas ar LDAP"
+msgstr "Savienojuma izveide ar LDAP"
 
 #: ../src/modules/book-config-ldap/evolution-book-config-ldap.c:635
 msgid "Server Information"
@@ -27324,7 +27324,7 @@ msgstr "Beigu laiks:"
 
 #: ../src/modules/itip-formatter/itip-view.c:1413
 msgid "Imported event will have removed the organizer and all the attendees."
-msgstr "Importētajam notikumam tiks noņemts organizators un visi apmeklētāji."
+msgstr "Importētajam notikumam tiks noņemts organizators un visi dalībnieki."
 
 #: ../src/modules/itip-formatter/itip-view.c:1461
 msgid "Ope_n Calendar"
@@ -27356,7 +27356,7 @@ msgstr "Sūtīt _informāciju"
 
 #: ../src/modules/itip-formatter/itip-view.c:1485
 msgid "_Update Attendee Status"
-msgstr "Atja_unināt apmeklētāju statusu"
+msgstr "Atja_unināt dalībnieku statusu"
 
 #: ../src/modules/itip-formatter/itip-view.c:1488
 #: ../src/smime/gui/certificate-manager.c:1603
@@ -27388,12 +27388,12 @@ msgstr "Slēpt aprakstu, ko sniedza sūtītājs"
 #. RSVP area
 #: ../src/modules/itip-formatter/itip-view.c:2425
 msgid "Send reply to organizer"
-msgstr "Atbildēt organizētājam"
+msgstr "Atbildēt organizatoram"
 
 #. Updates
 #: ../src/modules/itip-formatter/itip-view.c:2440
 msgid "Send _updates to attendees"
-msgstr "Nosūtīt atja_uninājumus apmeklētājiem"
+msgstr "Nosūtīt atja_uninājumus dalībniekiem"
 
 #. The recurrence check button
 #: ../src/modules/itip-formatter/itip-view.c:2443
@@ -27427,7 +27427,7 @@ msgstr "Sa_glabāt"
 #: ../src/modules/itip-formatter/itip-view.c:4383
 #: ../src/modules/itip-formatter/itip-view.c:6265
 msgid "Attendee status updated"
-msgstr "Apmeklētāja statuss atjaunots"
+msgstr "Dalībnieka statuss atjaunināts"
 
 #: ../src/modules/itip-formatter/itip-view.c:4715
 #, c-format
@@ -27673,7 +27673,7 @@ msgstr "Neizdevās aizsūtīt delegātam anulēšanas ziņu"
 #: ../src/modules/itip-formatter/itip-view.c:6256
 #, c-format
 msgid "Unable to update attendee. %s"
-msgstr "Neizdodas atjaunināt apmeklētāju. %s"
+msgstr "Neizdodas atjaunināt dalībnieku. %s"
 
 #: ../src/modules/itip-formatter/itip-view.c:6290
 msgid "The meeting is invalid and cannot be updated"
@@ -27681,12 +27681,12 @@ msgstr "Sanāksme ir nederīga un to nevar atjaunināt"
 
 #: ../src/modules/itip-formatter/itip-view.c:6375
 msgid "Attendee status could not be updated because the status is invalid"
-msgstr "Apmeklētāja statuss nevar tikt atjaunināts, jo statuss ir nederīgs"
+msgstr "Dalībnieka statuss nevar tikt atjaunināts, jo statuss ir nederīgs"
 
 #: ../src/modules/itip-formatter/itip-view.c:6451
 #: ../src/modules/itip-formatter/itip-view.c:6489
 msgid "Attendee status can not be updated because the item no longer exists"
-msgstr "Apmeklētāja statuss nevar tikt atjaunināts, jo vienums vairs neeksistē"
+msgstr "Dalībnieka statuss nevar tikt atjaunināts, jo vienums vairs neeksistē"
 
 #: ../src/modules/itip-formatter/itip-view.c:6550
 msgid "Meeting information sent"
@@ -27774,7 +27774,7 @@ msgstr "Pagaidām pieņemts"
 msgid ""
 "This response is not from a current attendee. Add the sender as an attendee?"
 msgstr ""
-"Šī atbilde nav no pašreizējā apmeklētāja. Pievienot sūtītāju kā apmeklētāju?"
+"Šī atbilde nav no pašreizējā dalībnieka. Pievienot sūtītāju kā dalībnieku?"
 
 #: ../src/modules/itip-formatter/org-gnome-itip-formatter.error.xml.h:2
 msgid "This meeting has been delegated"
@@ -30415,7 +30415,7 @@ msgstr "URL"
 
 #: ../src/plugins/save-calendar/csv-format.c:375
 msgid "Attendees List"
-msgstr "Apmeklētāju saraksts"
+msgstr "Dalībnieku saraksts"
 
 #: ../src/plugins/save-calendar/csv-format.c:377
 msgid "Modified"
