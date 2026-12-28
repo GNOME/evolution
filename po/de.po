@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: evolution master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
 "POT-Creation-Date: 2026-05-20 16:46+0000\n"
-"PO-Revision-Date: 2026-12-27 17:06+0100\n"
+"PO-Revision-Date: 2026-12-28 21:47+0100\n"
 "Last-Translator: Christian Kirbach <christian.kirbach@gmail.com>\n"
 "Language-Team: German <gnome-de@gnome.org>\n"
 "Language: de\n"
@@ -2988,8 +2988,8 @@ msgid ""
 "Controls how frequently local changes are synchronized with the remote mail "
 "server. The interval must be at least 30 seconds."
 msgstr ""
-"Legt fest, wie oft lokale Änderungen mit dem entfernten Mail-Server "
-"abgeglichen werden. Das Intervall muss mindestens 30 Sekunden betragen."
+"Legt fest, wie oft lokale Änderungen mit dem entfernten Mail-Server abgeglichen "
+"werden. Das Intervall muss mindestens 30 Sekunden betragen."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:283
 msgid "Allow expunge in virtual folders"
@@ -25051,7 +25051,7 @@ msgstr "Anonym"
 
 #: ../src/modules/book-config-ldap/evolution-book-config-ldap.c:732
 msgid "Username can be left empty"
-msgstr "Benutzername darf nicht leer sein"
+msgstr "Benutzername darf leer bleiben"
 
 #: ../src/modules/book-config-ldap/evolution-book-config-ldap.c:738
 msgid "Using email address"
@@ -25184,15 +25184,15 @@ msgid ""
 "Number of days which events will be synchronized in the past. Zero means all "
 "events."
 msgstr ""
-"Anzahl der Tage in der Vergangenheit, für die Termine abgeglichen werden. "
-"Null bedeutet alle Termine."
+"Anzahl der Tage in der Vergangenheit, für die Termine abgeglichen werden. Null "
+"bedeutet alle Termine."
 
 #: ../src/modules/cal-config-caldav/evolution-cal-config-caldav.c:339
 msgid ""
 "Number of days which memos will be synchronized in the past. Zero means all memos."
 msgstr ""
-"Anzahl der Tage in der Vergangenheit, für die Notizen abgeglichen werden. "
-"Null bedeutet alle Notizen."
+"Anzahl der Tage in der Vergangenheit, für die Notizen abgeglichen werden. Null "
+"bedeutet alle Notizen."
 
 #: ../src/modules/cal-config-caldav/evolution-cal-config-caldav.c:342
 msgid "Past event time limit (in days)"
