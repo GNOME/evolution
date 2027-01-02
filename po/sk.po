@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: evolution\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution/issues/\n"
 "POT-Creation-Date: 2026-12-11 09:59+0000\n"
-"PO-Revision-Date: 2026-12-29 08:48+0100\n"
+"PO-Revision-Date: 2027-01-02 11:47+0100\n"
 "Last-Translator: Peter Mráz <etkinator@gmail.com>\n"
 "Language-Team: Slovak <gnome-sk-list@gnome.org>\n"
 "Language: sk\n"
@@ -4392,12 +4392,12 @@ msgstr "Program na podporu spolupráce"
 
 #: ../data/org.gnome.Evolution.desktop.in.in.h:3
 msgid "Evolution Mail and Calendar"
-msgstr "Evolution - pošta a kalendár"
+msgstr "Evolution – pošta a kalendár"
 
 #: ../data/org.gnome.Evolution.desktop.in.in.h:4
 #: ../data/org.gnome.Evolution.metainfo.xml.in.in.h:2
 msgid "Manage your email, contacts and schedule"
-msgstr "Spravuje váš email, kontakty a časový plán"
+msgstr "Spravujte svoju poštu, kontakty a časový plán"
 
 #: ../data/org.gnome.Evolution.desktop.in.in.h:5
 msgid "email;calendar;contact;addressbook;task;"
@@ -4580,7 +4580,7 @@ msgstr "poznámka"
 #: ../data/org.gnome.Evolution.metainfo.xml.in.in.h:21
 #: ../src/modules/book-config-ldap/evolution-book-config-ldap.c:872
 msgid "contacts"
-msgstr "contaktov"
+msgstr "kontaktov"
 
 #: ../data/org.gnome.Evolution.metainfo.xml.in.in.h:22
 #, fuzzy
@@ -18889,14 +18889,10 @@ msgid "Sort _Descending"
 msgstr "Zoradiť _zostupne"
 
 #: ../src/e-util/e-virtual-tree.c:7168 ../src/e-util/e-virtual-tree.c:7274
-#, fuzzy
-#| msgid "_Unset"
 msgid "_Unsort"
-msgstr "_Zrušiť nastavenie"
+msgstr "_Zrušiť zoradenie"
 
 #: ../src/e-util/e-virtual-tree.c:7170 ../src/e-util/e-virtual-tree.c:7279
-#, fuzzy
-#| msgid "Remove This _Column"
 msgid "_Remove This Column"
 msgstr "Odstrániť tento _stĺpec"
 
@@ -18906,10 +18902,8 @@ msgid "Custo_mize Current View…"
 msgstr "Prispôsobiť aktuálny pohľad…"
 
 #: ../src/e-util/e-virtual-tree.c:7302
-#, fuzzy
-#| msgid "Available Groups:"
 msgid "Available _Columns"
-msgstr "Dostupné skupiny:"
+msgstr "Dostupné _stĺpce"
 
 #: ../src/e-util/e-virtual-tree-customize-popover.c:656
 #, fuzzy
@@ -18932,22 +18926,16 @@ msgid "C_lear All"
 msgstr "Vymazať všetko"
 
 #: ../src/e-util/e-virtual-tree-customize-popover.c:937
-#, fuzzy
-#| msgid "_Cc Field"
 msgid "_Fields"
-msgstr "Pole _kópia"
+msgstr "_Polia"
 
 #: ../src/e-util/e-virtual-tree-customize-popover.c:939
-#, fuzzy
-#| msgid "_Sort By"
 msgid "Sort by"
-msgstr "_Zoradiť podľa"
+msgstr "Zoradiť podľa"
 
 #: ../src/e-util/e-virtual-tree-customize-popover.c:941
-#, fuzzy
-#| msgid "Sort"
 msgid "_Sorting"
-msgstr "Zoradiť"
+msgstr "_Zoradenie"
 
 #: ../src/e-util/e-virtual-tree-customize-popover.c:944
 #, fuzzy
@@ -20082,11 +20070,11 @@ msgstr "_Ponechať podpis nad pôvodnou správou"
 
 #: ../src/mail/e-mail-config-composing-page.c:609
 msgid "Message Receipts"
-msgstr "Adresáti správy"
+msgstr "Potvrdenia o prečítaní"
 
 #: ../src/mail/e-mail-config-composing-page.c:618
 msgid "S_end message receipts:"
-msgstr "_Odoslať správu adresátom:"
+msgstr "_Odosielať potvrdenia o prečítaní:"
 
 #: ../src/mail/e-mail-config-composing-page.c:643
 msgid "Never"
@@ -20191,7 +20179,7 @@ msgstr "Zvolí priečinok pre uchovávanie odstránených správ."
 
 #: ../src/mail/e-mail-config-defaults-page.c:850
 msgid "Use a Real Folder for _Junk:"
-msgstr "Použiť reálny priečinok pre _Nevyžiadaná pošta:"
+msgstr "Použiť skutočný priečinok pre _nevyžiadanú poštu:"
 
 #: ../src/mail/e-mail-config-defaults-page.c:851
 msgid "Choose a folder for junk messages."
@@ -21443,10 +21431,8 @@ msgid "Ch_aracter Encoding"
 msgstr "Zn_aková sada"
 
 #: ../src/mail/e-mail-reader.c:3720
-#, fuzzy
-#| msgid "List of disabled plugins"
 msgid "List of Labels"
-msgstr "Zoznam zakázaných zásuvných modulov"
+msgstr "Zoznam menoviek"
 
 #: ../src/mail/e-mail-reader.c:3727
 msgid "Create a Search Folder from Mailing _List…"
@@ -26148,7 +26134,7 @@ msgstr "Podstrom"
 
 #: ../src/modules/book-config-ldap/evolution-book-config-ldap.c:820
 msgid "Search Scope:"
-msgstr "Rozah hľadania:"
+msgstr "Rozsah hľadania:"
 
 #: ../src/modules/book-config-ldap/evolution-book-config-ldap.c:825
 msgid ""
@@ -26725,7 +26711,7 @@ msgstr "Zobraziť čísla _týždňov"
 #: ../src/modules/calendar/e-calendar-preferences.ui.h:66
 msgid "Show r_ecurring events in italic in bottom left calendar"
 msgstr ""
-"Zobraziť opakujúce sa _udalosti skloneným písmom vľavom dolnom rohu kalendára"
+"Zobraziť opakujúce sa _udalosti kurzívou v kalendári vľavo dole"
 
 #: ../src/modules/calendar/e-calendar-preferences.ui.h:67
 msgid "Sc_roll Month View by a week"
@@ -28551,7 +28537,7 @@ msgstr "Z_achovať moju pripomienku"
 # The recurrence check button
 #: ../src/modules/itip-formatter/itip-view.c:2457
 msgid "_Inherit reminder"
-msgstr "_Zdeddiť pripomienku"
+msgstr "_Zdediť pripomienku"
 
 #: ../src/modules/itip-formatter/itip-view.c:2738
 msgid "The attendee was guessed, because the organizer did not provide any."
@@ -32369,83 +32355,62 @@ msgid "General"
 msgstr "Všeobecné"
 
 #: ../src/shell/e-shell-window-actions.c:115
-#, fuzzy
-#| msgid "Select all column names"
 msgctxt "shortcut window"
 msgid "Select Mail component"
-msgstr "Vyberie všetky názvy stĺpcov"
+msgstr "Prepnúť na poštu"
 
 # dialog title
 #: ../src/shell/e-shell-window-actions.c:116
-#, fuzzy
-#| msgid "Select Contacts from Address Book"
 msgctxt "shortcut window"
 msgid "Select Contacts component"
-msgstr "Výber kontaktov z adresára kontaktov"
+msgstr "Prepnúť na kontakty"
 
 #: ../src/shell/e-shell-window-actions.c:117
-#, fuzzy
-#| msgid "Select a Calendar"
 msgctxt "shortcut window"
 msgid "Select Calendar component"
-msgstr "Výber kalendára"
+msgstr "Prepnúť na kalendár"
 
 #: ../src/shell/e-shell-window-actions.c:118
-#, fuzzy
-#| msgid "Select a Task List"
 msgctxt "shortcut window"
 msgid "Select Tasks component"
-msgstr "Výber zoznamu úloh"
+msgstr "Prepnúť na úlohy"
 
 #: ../src/shell/e-shell-window-actions.c:119
-#, fuzzy
-#| msgid "Select a Memo List"
 msgctxt "shortcut window"
 msgid "Select Memos component"
-msgstr "Vybrať zoznam poznámok"
+msgstr "Prepnúť na poznámky"
 
 # tooltip
 #: ../src/shell/e-shell-window-actions.c:120
-#, fuzzy
-#| msgid "Create a new mail account"
 msgctxt "shortcut window"
 msgid "Create a new item in current component"
-msgstr "Vytvorí nový poštový účet"
+msgstr "Vytvoriť novú položku v aktuálnej časti aplikácie"
 
 #: ../src/shell/e-shell-window-actions.c:121
 msgctxt "shortcut window"
 msgid "Cycle focus between panes"
-msgstr "Cyklenie zamerania medzi panelmi"
+msgstr "Presunúť zameranie na ďalší panel"
 
 # tooltip
 #: ../src/shell/e-shell-window-actions.c:122
-#, fuzzy
-#| msgid "Open the Evolution User Guide"
 msgctxt "shortcut window"
 msgid "Open the Evolution user guide"
-msgstr "Otvorí používateľskú príručku pre Evolution"
+msgstr "Otvoriť používateľskú príručku aplikácie Evolution"
 
 #: ../src/shell/e-shell-window-actions.c:123
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Keyboard Shortcuts"
 msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
 msgstr "Klávesové skratky"
 
 #: ../src/shell/e-shell-window-actions.c:124
-#, fuzzy
-#| msgid "Clear Search"
 msgctxt "shortcut window"
 msgid "Focus search bar"
-msgstr "Vyčistiť hľadanie"
+msgstr "Presunúť kurzor do vyhľadávacieho poľa"
 
 #: ../src/shell/e-shell-window-actions.c:125
-#, fuzzy
-#| msgid "Clear Search"
 msgctxt "shortcut window"
 msgid "Clear search bar"
-msgstr "Vyčistiť hľadanie"
+msgstr "Vymazať obsah vyhľadávacieho poľa"
 
 #: ../src/shell/e-shell-window-actions.c:126
 msgctxt "shortcut window"
@@ -32453,23 +32418,19 @@ msgid "Preferences"
 msgstr "Nastavenia"
 
 #: ../src/shell/e-shell-window-actions.c:127
-#, fuzzy
-#| msgid "_Open in New Window"
 msgctxt "shortcut window"
 msgid "Open new window"
-msgstr "_Otvoriť v novom okne"
+msgstr "Otvoriť nové okno"
 
 #: ../src/shell/e-shell-window-actions.c:128
-#, fuzzy
-#| msgid "_Close Window"
 msgctxt "shortcut window"
 msgid "Close window"
-msgstr "Za_vrieť okno"
+msgstr "Zavrieť okno"
 
 #: ../src/shell/e-shell-window-actions.c:129
 msgctxt "shortcut window"
 msgid "Quit Evolution"
-msgstr "Ukončenie aplikácie Evolution"
+msgstr "Ukončiť aplikáciu Evolution"
 
 #: ../src/shell/e-shell-window-actions.c:131
 msgctxt "shortcut window"
@@ -32479,162 +32440,131 @@ msgstr "Pošta"
 #: ../src/shell/e-shell-window-actions.c:132
 msgctxt "shortcut window"
 msgid "Create a new message"
-msgstr "Vytvorenie novej správy"
+msgstr "Vytvoriť novú správu"
 
 #: ../src/shell/e-shell-window-actions.c:133
 msgctxt "shortcut window"
 msgid "Send and receive messages"
-msgstr "Odoslanie a prijatie správ"
+msgstr "Odoslať a prijať správy"
 
 # tooltip
 #: ../src/shell/e-shell-window-actions.c:134
 msgctxt "shortcut window"
 msgid "Apply filters to selection"
-msgstr "Aplikovanie filtrov na výber"
+msgstr "Použiť filtre na vybrané správy"
 
 #: ../src/shell/e-shell-window-actions.c:135
 msgctxt "shortcut window"
 msgid "Open selection in new window"
-msgstr "Otvorenie výberu v novom okne"
+msgstr "Otvoriť výber v novom okne"
 
 # dialog title
 #: ../src/shell/e-shell-window-actions.c:136
 msgctxt "shortcut window"
 msgid "Go to folder"
-msgstr "Prejdenie do priečinka"
+msgstr "Prejsť do priečinka"
 
 #: ../src/shell/e-shell-window-actions.c:137
-#, fuzzy
-#| msgid "Move contacts to"
 msgctxt "shortcut window"
 msgid "Move mails to folder"
-msgstr "Presunúť kontakty do"
+msgstr "Presunúť správy do priečinka"
 
 #: ../src/shell/e-shell-window-actions.c:138
-#, fuzzy
-#| msgid "Copy contacts to"
 msgctxt "shortcut window"
 msgid "Copy mails to folder"
-msgstr "Kopírovať kontakty do"
+msgstr "Skopírovať správy do priečinka"
 
 #: ../src/shell/e-shell-window-actions.c:139
-#, fuzzy
-#| msgid "Display the next unread message"
 msgctxt "shortcut window"
 msgid "Jump to the next unread message"
-msgstr "Zobrazí nasledujúcu neprečítanú správu"
+msgstr "Prejsť na nasledujúcu neprečítanú správu"
 
 #: ../src/shell/e-shell-window-actions.c:140
-#, fuzzy
-#| msgid "Display the previous unread message"
 msgctxt "shortcut window"
 msgid "Jump to the previous unread message"
-msgstr "Zobrazí predchádzajúcu neprečítanú správu"
+msgstr "Prejsť na predchádzajúcu neprečítanú správu"
 
 #: ../src/shell/e-shell-window-actions.c:141
 msgctxt "shortcut window"
 msgid "Scroll up"
-msgstr "Rolovanie nahor"
+msgstr "Posunúť nahor"
 
 #: ../src/shell/e-shell-window-actions.c:142
 msgctxt "shortcut window"
 msgid "Scroll down"
-msgstr "Rolovanie nadol"
+msgstr "Posunúť nadol"
 
 #: ../src/shell/e-shell-window-actions.c:144
-#, fuzzy
-#| msgctxt "New"
-#| msgid "_Mail Message"
 msgctxt "shortcut window"
 msgid "Mail Message"
-msgstr "_Poštová správa"
+msgstr "Poštová správa"
 
 #: ../src/shell/e-shell-window-actions.c:145
-#, fuzzy
-#| msgid "Mark the selected messages as junk"
 msgctxt "shortcut window"
 msgid "Mark selected messages as read"
-msgstr "Označí vybrané správy ako nevyžiadanú poštu"
+msgstr "Označiť vybrané správy ako prečítané"
 
 #: ../src/shell/e-shell-window-actions.c:146
-#, fuzzy
-#| msgid "Mark the selected messages as junk"
 msgctxt "shortcut window"
 msgid "Mark selected messages as unread"
-msgstr "Označí vybrané správy ako nevyžiadanú poštu"
+msgstr "Označiť vybrané správy ako neprečítané"
 
 #: ../src/shell/e-shell-window-actions.c:147
-#, fuzzy
-#| msgid "Mark the selected messages as junk"
 msgctxt "shortcut window"
 msgid "Mark selected messages as junk"
-msgstr "Označí vybrané správy ako nevyžiadanú poštu"
+msgstr "Označiť vybrané správy ako nevyžiadané"
 
 #: ../src/shell/e-shell-window-actions.c:148
-#, fuzzy
-#| msgid "Mark the selected messages as junk"
 msgctxt "shortcut window"
 msgid "Mark selected messages as not junk"
-msgstr "Označí vybrané správy ako nevyžiadanú poštu"
+msgstr "Označiť vybrané správy ako vyžiadané"
 
 #: ../src/shell/e-shell-window-actions.c:149
-#, fuzzy
-#| msgid "Flag the selected messages for follow-up"
 msgctxt "shortcut window"
 msgid "Flag selected messages for follow-up"
-msgstr "Označí vybrané správy pre sledovanie"
+msgstr "Označiť vybrané správy na vybavenie"
 
 # Preodoslané správy?
 #: ../src/shell/e-shell-window-actions.c:150
-#, fuzzy
-#| msgid "Forwarded messages"
 msgctxt "shortcut window"
 msgid "Forward selected messages"
-msgstr "Správy odoslané ďalej"
+msgstr "Odoslať vybrané správy ďalej"
 
 #: ../src/shell/e-shell-window-actions.c:151
 msgctxt "shortcut window"
 msgid "Reply to sender"
-msgstr "Odpovedanie odosielateľovi"
+msgstr "Odpovedať odosielateľovi"
 
 #: ../src/shell/e-shell-window-actions.c:152
 msgctxt "shortcut window"
 msgid "Reply to list"
-msgstr "Odpovedanie zoznamu"
+msgstr "Odpovedať do zoznamu"
 
 #: ../src/shell/e-shell-window-actions.c:153
 msgctxt "shortcut window"
 msgid "Reply to all recipients"
-msgstr "Odpoveď všetkým príjemcom"
+msgstr "Odpovedať všetkým príjemcom"
 
 #: ../src/shell/e-shell-window-actions.c:154
-#, fuzzy
-#| msgid "Alternative Reply"
 msgctxt "shortcut window"
 msgid "Alternative reply"
 msgstr "Alternatívna odpoveď"
 
 # Preodoslané správy?
 #: ../src/shell/e-shell-window-actions.c:155
-#, fuzzy
-#| msgid "Forwarded messages"
 msgctxt "shortcut window"
 msgid "Archive selected messages"
-msgstr "Správy odoslané ďalej"
+msgstr "Archivovať vybrané správy"
 
 #: ../src/shell/e-shell-window-actions.c:156
-#, fuzzy
-#| msgid "_Delete messages"
 msgctxt "shortcut window"
 msgid "Delete message"
-msgstr "O_dstrániť správy"
+msgstr "Odstrániť správu"
 
 #: ../src/shell/e-shell-window-actions.c:157
-#, fuzzy
-#| msgid "_Undelete Message"
 msgctxt "shortcut window"
 msgid "Undelete message"
-msgstr "Obnoviť odstrán_enú správu"
+msgstr "Obnoviť odstránenú správu"
 
 #: ../src/shell/e-shell-window-actions.c:159
 msgctxt "shortcut window"
@@ -32644,73 +32574,68 @@ msgstr "Kalendár"
 #: ../src/shell/e-shell-window-actions.c:160
 msgctxt "shortcut window"
 msgid "Create a new appointment"
-msgstr "Vytvorenie novej schôdzky"
+msgstr "Vytvoriť novú schôdzku"
 
 # tooltip
 #: ../src/shell/e-shell-window-actions.c:161
 msgctxt "shortcut window"
 msgid "Create a new meeting"
-msgstr "Vytvorenie nového stretnutia"
+msgstr "Vytvoriť nové stretnutie"
 
 #: ../src/shell/e-shell-window-actions.c:162
 msgctxt "shortcut window"
 msgid "Create a new task"
-msgstr "Vytvorenie novej úlohy"
+msgstr "Vytvoriť novú úlohu"
 
 #: ../src/shell/e-shell-window-actions.c:163
 msgctxt "shortcut window"
 msgid "Create a new memo"
-msgstr "Vytvorenie novej poznámky"
+msgstr "Vytvoriť novú poznámku"
 
 #: ../src/shell/e-shell-window-actions.c:164
 msgctxt "shortcut window"
 msgid "Go to today"
-msgstr "Prejdenie na dnešok"
+msgstr "Prejsť na dnešný deň"
 
 #: ../src/shell/e-shell-window-actions.c:165
 msgctxt "shortcut window"
 msgid "Go to date"
-msgstr "Prejdenie na dátum"
+msgstr "Prejsť na dátum"
 
 #: ../src/shell/e-shell-window-actions.c:166
 msgctxt "shortcut window"
 msgid "Day View"
-msgstr "Prehľad dňa"
+msgstr "Denné zobrazenie"
 
 #: ../src/shell/e-shell-window-actions.c:167
 msgctxt "shortcut window"
 msgid "Work Week View"
-msgstr "Prehľad pracovného týždňa"
+msgstr "Zobrazenie pracovného týždňa"
 
 #: ../src/shell/e-shell-window-actions.c:168
 msgctxt "shortcut window"
 msgid "Week View"
-msgstr "Prehľad týždňa"
+msgstr "Týždenné zobrazenie"
 
 #: ../src/shell/e-shell-window-actions.c:169
 msgctxt "shortcut window"
 msgid "Month View"
-msgstr "Prehľad mesiaca"
+msgstr "Mesačné zobrazenie"
 
 #: ../src/shell/e-shell-window-actions.c:170
-#, fuzzy
-#| msgid "_Day View"
 msgctxt "shortcut window"
 msgid "Year View"
-msgstr "_Deň"
+msgstr "Ročné zobrazenie"
 
 #: ../src/shell/e-shell-window-actions.c:171
 msgctxt "shortcut window"
 msgid "List View"
-msgstr "Pohľad zoznamu"
+msgstr "Zobrazenie zoznamu"
 
 #: ../src/shell/e-shell-window-actions.c:172
-#, fuzzy
-#| msgid "Deleting an event"
-#| msgid_plural "Deleting %d events"
 msgctxt "shortcut window"
 msgid "Delete event"
-msgstr "Odstraňuje sa %d udalostí"
+msgstr "Odstrániť udalosť"
 
 #: ../src/shell/e-shell-window-actions.c:174
 msgctxt "shortcut window"
@@ -32720,33 +32645,27 @@ msgstr "Kontakty"
 #: ../src/shell/e-shell-window-actions.c:175
 msgctxt "shortcut window"
 msgid "Create a new contact"
-msgstr "Vytvorenie nového kontaktu"
+msgstr "Vytvoriť nový kontakt"
 
 #: ../src/shell/e-shell-window-actions.c:176
 msgctxt "shortcut window"
 msgid "Create a new contact list"
-msgstr "Vytvorenie nového zoznamu kontaktov"
+msgstr "Vytvoriť nový zoznam kontaktov"
 
 #: ../src/shell/e-shell-window-actions.c:177
-#, fuzzy
-#| msgid "Move selected contacts to another address book"
 msgctxt "shortcut window"
 msgid "Move contacts to address book"
-msgstr "Presunie vybrané kontakty do iného adresára kontaktov"
+msgstr "Presunúť kontakty do adresára kontaktov"
 
 #: ../src/shell/e-shell-window-actions.c:178
-#, fuzzy
-#| msgid "Copy selected contacts to another address book"
 msgctxt "shortcut window"
 msgid "Copy contacts to address book"
-msgstr "Kopíruje vybrané kontakty do iného adresára kontaktov"
+msgstr "Skopírovať kontakty do adresára kontaktov"
 
 #: ../src/shell/e-shell-window-actions.c:179
-#, fuzzy
-#| msgid "_Delete Contact"
 msgctxt "shortcut window"
 msgid "Delete contact"
-msgstr "O_dstrániť kontakt"
+msgstr "Odstrániť kontakt"
 
 #: ../src/shell/e-shell-window-actions.c:219
 #, fuzzy
